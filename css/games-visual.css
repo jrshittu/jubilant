@@ -511,11 +511,7 @@
 }
 .scratchjr-master-builder button,
 .canva-award-builder button,
-.google-sites-certificate-builder button {
-  border: 0;
-  background: linear-gradient(110deg, var(--yellow), var(--orange));
-  color: #28162e;
-}
+.google-sites-certificate-builder button,
 .kodu-certificate-builder button {
   border: 0;
   background: linear-gradient(110deg, var(--yellow), var(--orange));
@@ -523,12 +519,13 @@
 }
 .scratchjr-master-builder button:disabled,
 .canva-award-builder button:disabled,
-.google-sites-certificate-builder button:disabled {
+.google-sites-certificate-builder button:disabled,
+.kodu-certificate-builder button:disabled {
   cursor: not-allowed;
   opacity: 0.58;
 }
-.kodu-certificate-builder button:disabled { cursor: not-allowed; opacity: 0.58; }
-#downloadGoogleSitesCertificate {
+#downloadGoogleSitesCertificate,
+#downloadKoduCertificate {
   width: 100%;
   min-height: 48px;
   padding: 10px 14px;
@@ -541,11 +538,13 @@
   box-shadow: 0 8px 20px rgba(255, 170, 80, 0.2);
   transition: transform 180ms ease, filter 180ms ease;
 }
-#downloadGoogleSitesCertificate:hover:not(:disabled) {
+#downloadGoogleSitesCertificate:hover:not(:disabled),
+#downloadKoduCertificate:hover:not(:disabled) {
   transform: translateY(-2px);
   filter: brightness(1.06);
 }
-#downloadGoogleSitesCertificate:disabled {
+#downloadGoogleSitesCertificate:disabled,
+#downloadKoduCertificate:disabled {
   border: 1px solid rgba(203, 210, 232, 0.28);
   background: rgba(203, 210, 232, 0.1);
   color: #d3d8e8;

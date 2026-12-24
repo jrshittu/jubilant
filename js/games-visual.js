@@ -479,6 +479,129 @@ const googleSitesQuestions = [
   },
 ];
 
+const koduQuestions = [
+  {
+    prompt: "What is the basic structure of a Kodu rule?",
+    choices: ["A page and a heading", "A WHEN condition and a DO action", "A score and a file name"],
+    answer: 1,
+    explanation: "Kodu rules connect a condition (WHEN) with the action or actions that happen (DO).",
+  },
+  {
+    prompt: "What does a WHEN block describe?",
+    choices: ["A condition that may be true", "A character's final score", "The name of the world"],
+    answer: 0,
+    explanation: "A WHEN block describes the situation or event that can activate a rule.",
+  },
+  {
+    prompt: "What does a DO block describe?",
+    choices: ["The world terrain", "The action Kodu should perform", "The quiz answer"],
+    answer: 1,
+    explanation: "A DO block contains the action that runs when the WHEN condition is true.",
+  },
+  {
+    prompt: "Which rule could collect a treasure?",
+    choices: ["WHEN bumped by treasure DO move", "WHEN sees player DO end game", "WHEN bumped treasure DO score points"],
+    answer: 2,
+    explanation: "A bump condition can detect treasure and a score action can add points.",
+  },
+  {
+    prompt: "What is a score used for?",
+    choices: ["Keeping track of progress or points", "Changing the terrain colour", "Renaming the character"],
+    answer: 0,
+    explanation: "Scores let a game record points earned through player actions.",
+  },
+  {
+    prompt: "What should a win condition clearly do?",
+    choices: ["Hide every character", "Tell the player the goal has been reached", "Delete the world"],
+    answer: 1,
+    explanation: "A win condition ends or changes the game when the player has met the goal.",
+  },
+  {
+    prompt: "Which Kodu tool shape changes the world?",
+    choices: ["The terrain and paint tools", "The score display", "The quiz menu"],
+    answer: 0,
+    explanation: "Terrain and paint tools create and change the playable world.",
+  },
+  {
+    prompt: "What is a checkpoint in a maze or race?",
+    choices: ["A safe place or progress marker", "A random camera effect", "A type of score text"],
+    answer: 0,
+    explanation: "Checkpoints mark progress or reset points in courses and mazes.",
+  },
+  {
+    prompt: "Why add obstacles to a game?",
+    choices: ["To create a challenge", "To remove player choices", "To hide the finish line"],
+    answer: 0,
+    explanation: "Obstacles add decisions and challenge while keeping the goal clear.",
+  },
+  {
+    prompt: "What makes a game rule easier to test?",
+    choices: ["Making several rules change the same thing", "Starting with a single clear rule", "Deleting every WHEN block"],
+    answer: 1,
+    explanation: "A single, simple rule is easier to observe and debug before adding complexity.",
+  },
+  {
+    prompt: "A character does not move. What should you check first?",
+    choices: ["The character's WHEN/DO movement rule", "The certificate name", "The page background"],
+    answer: 0,
+    explanation: "Movement problems usually start with the character's movement rule or control condition.",
+  },
+  {
+    prompt: "What can a timer help control?",
+    choices: ["Race duration or a limited challenge", "Character names", "Terrain colours"],
+    answer: 0,
+    explanation: "Timers can limit rounds, races, or the time available for a challenge.",
+  },
+  {
+    prompt: "What is fair play in a platform or obstacle game?",
+    choices: ["An impossible last jump", "A challenging route with a reachable solution", "Obstacles with no warning"],
+    answer: 1,
+    explanation: "Fair challenges are difficult enough to be interesting but remain possible to complete.",
+  },
+  {
+    prompt: "How can you help a player know where to go?",
+    choices: ["Remove every sign", "Use colour, signs, or clear landmarks", "Hide the start and goal"],
+    answer: 1,
+    explanation: "Clear visual guidance helps players understand the route and objective.",
+  },
+  {
+    prompt: "In a team capture-the-flag game, what needs to be programmed?",
+    choices: ["Only the flag's colour", "Team areas, flag pickup, and return rules", "The certificate layout"],
+    answer: 1,
+    explanation: "Capture-the-flag requires rules for teams, carrying flags, and returning them safely.",
+  },
+  {
+    prompt: "Why play-test a new level?",
+    choices: ["To check that goals and challenges work", "To make the world larger automatically", "To remove the score"],
+    answer: 0,
+    explanation: "Play-testing reveals confusing routes, unreachable goals, and overly difficult sections.",
+  },
+  {
+    prompt: "What should happen after a player reaches the goal?",
+    choices: ["A clear win message or level change", "A random sound with no explanation", "The character always disappears"],
+    answer: 0,
+    explanation: "A clear result tells the player that the goal was completed.",
+  },
+  {
+    prompt: "How can hazards be made safer in a cartoon game?",
+    choices: ["Use non-graphic effects and clear visual warnings", "Use realistic injuries", "Hide the hazard completely"],
+    answer: 0,
+    explanation: "Cartoon effects and visible warnings communicate danger without graphic imagery.",
+  },
+  {
+    prompt: "What is useful after a failed play-test?",
+    choices: ["Change one or two rules and test again", "Ignore the result", "Delete the win condition"],
+    answer: 0,
+    explanation: "Small changes make problems easier to identify and verify in the next test.",
+  },
+  {
+    prompt: "What makes a complete Kodu project?",
+    choices: ["A clear goal, working rules, and a tested world", "A large number of unused objects", "No way to play or win"],
+    answer: 0,
+    explanation: "A complete project gives players a goal and uses tested rules and a playable world.",
+  },
+];
+
 const scratchJrProjectCards = Array.from(
   document.querySelectorAll(".scratchjr-project[data-scratchjr-project]")
 );
@@ -708,13 +831,13 @@ function renderScratchJrProgress() {
         : "Hide ScratchJr quiz"
       : "Mark all 6 projects as done to unlock the quiz";
   scratchJrQuizStatus.textContent = scratchJrQuizPassed
-    ? `Quiz passed with ${scratchJrQuizScore}/20. The ScratchJr Master Badge is ${badgeUnlocked ? "unlocked" : "ready when all projects are marked done"}.`
+    ? `Quiz passed with ${scratchJrQuizScore}/20. The ScratchJr Story Creator Badge is ${badgeUnlocked ? "unlocked" : "ready when all projects are marked done"}.`
     : allProjectsDone
       ? "All six projects are done. Score at least 16/20 to pass the quiz."
       : `Mark ${scratchJrProjectCards.length - completedCount} more project${scratchJrProjectCards.length - completedCount === 1 ? "" : "s"} done to unlock the quiz.`;
 
   scratchJrBadgeInstructions.textContent = badgeUnlocked
-    ? "Your ScratchJr Master Badge is unlocked. Add your name to download it."
+    ? "Your ScratchJr Story Creator Badge is unlocked. Add your name to download it."
     : "Mark all six projects done and score at least 16/20 on the mastery quiz to unlock your badge.";
   scratchJrBadgeRecipient.textContent = learnerName || "Your name";
   scratchJrBadgeDate.textContent = new Date().toLocaleDateString(undefined, {
@@ -724,7 +847,7 @@ function renderScratchJrProgress() {
   });
   scratchJrBadgePreview.setAttribute(
     "aria-label",
-    badgeUnlocked ? "ScratchJr Master Badge preview" : "Locked ScratchJr Master Badge preview"
+    badgeUnlocked ? "ScratchJr Story Creator Badge preview" : "Locked ScratchJr Story Creator Badge preview"
   );
   downloadScratchJrBadge.disabled = !badgeUnlocked || !learnerName;
   scratchJrBadgeStatus.textContent = !allProjectsDone
@@ -732,7 +855,7 @@ function renderScratchJrProgress() {
     : !scratchJrQuizPassed
       ? "All six projects are done. Score at least 16/20 on the quiz to unlock the badge."
       : learnerName
-        ? "Your personalized ScratchJr Master Badge is ready to download."
+        ? "Your personalized ScratchJr Story Creator Badge is ready to download."
         : "Quiz passed! Enter your name to enable the download.";
 }
 
@@ -809,7 +932,7 @@ scratchJrQuizForm.addEventListener("submit", (event) => {
       console.error("Could not save ScratchJr quiz progress.", error);
     }
     scratchJrQuizResult.textContent =
-      `You passed with ${score}/20. Your ScratchJr Master Badge is unlocked below.`;
+      `You passed with ${score}/20. Your ScratchJr Story Creator Badge is unlocked below.`;
   } else {
     scratchJrQuizResult.textContent =
       `You scored ${score}/20. You need at least 16/20 to pass; review the feedback and try again.`;
@@ -845,7 +968,7 @@ downloadScratchJrBadge.addEventListener("click", () => {
   const link = document.createElement("a");
   const safeName = learnerName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   link.href = downloadUrl;
-  link.download = `buildwithzayn-scratchjr-master-${safeName || "learner"}.svg`;
+  link.download = `buildwithzayn-scratchjr-story-creator-${safeName || "learner"}.svg`;
   document.body.append(link);
   link.click();
   link.remove();
@@ -856,8 +979,8 @@ downloadScratchJrBadge.addEventListener("click", () => {
 function createScratchJrBadgeSvg(learnerName, awardDate) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="badgeTitle badgeDescription">
-  <title id="badgeTitle">ScratchJr Master Badge for ${escapeXml(learnerName)}</title>
-  <desc id="badgeDescription">Awarded for completing six ScratchJr projects and scoring at least 16 out of 20 on the mastery quiz.</desc>
+  <title id="badgeTitle">ScratchJr Story Creator Badge for ${escapeXml(learnerName)}</title>
+  <desc id="badgeDescription">Awarded for learning to create interactive stories using sequences, motion, and triggers.</desc>
   <defs>
     <linearGradient id="masterBackground" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#ff4d9d" />
@@ -879,11 +1002,11 @@ function createScratchJrBadgeSvg(learnerName, awardDate) {
   <circle cx="500" cy="315" r="98" fill="none" stroke="#ffffff" stroke-opacity="0.58" stroke-width="5" />
   <path d="M500 236 L520 286 L574 289 L532 323 L546 376 L500 346 L454 376 L468 323 L426 289 L480 286 Z" fill="#ffe797" />
   <text x="500" y="500" text-anchor="middle" fill="#a33c8a" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="5">CREATIVE CODER AWARD</text>
-  <text x="500" y="575" text-anchor="middle" fill="#353079" font-family="Arial, sans-serif" font-size="66" font-weight="800">SCRATCHJR MASTER</text>
+  <text x="500" y="575" text-anchor="middle" fill="#353079" font-family="Arial, sans-serif" font-size="60" font-weight="800">STORY CREATOR</text>
   <text x="500" y="660" text-anchor="middle" fill="#55516f" font-family="Arial, sans-serif" font-size="28">AWARDED TO</text>
   <text x="500" y="735" text-anchor="middle" fill="#a32d91" font-family="Arial, sans-serif" font-size="58" font-weight="700">${escapeXml(learnerName)}</text>
-  <text x="500" y="810" text-anchor="middle" fill="#37334f" font-family="Arial, sans-serif" font-size="24">For completing all six ScratchJr projects</text>
-  <text x="500" y="848" text-anchor="middle" fill="#37334f" font-family="Arial, sans-serif" font-size="24">and scoring 16/20 or higher on the mastery quiz.</text>
+  <text x="500" y="810" text-anchor="middle" fill="#37334f" font-family="Arial, sans-serif" font-size="24">For learning to create interactive stories</text>
+  <text x="500" y="848" text-anchor="middle" fill="#37334f" font-family="Arial, sans-serif" font-size="24">using sequences, motion, and triggers.</text>
   <text x="500" y="920" text-anchor="middle" fill="#55516f" font-family="Arial, sans-serif" font-size="23">${escapeXml(awardDate)}</text>
 </svg>`;
 }
@@ -990,13 +1113,13 @@ function renderCanvaProgress() {
         : "Hide Canva quiz"
       : "Mark all 7 projects done to unlock the quiz";
   canvaQuizStatus.textContent = canvaQuizPassed
-    ? `Quiz passed with ${canvaQuizScore}/20. Your Canva Creator Badge is unlocked.`
+    ? `Quiz passed with ${canvaQuizScore}/20. Your Super Creator Badge is unlocked.`
     : allProjectsDone
       ? "All seven projects are done. Score at least 16/20 to pass the quiz."
       : `Mark ${canvaProjectCards.length - completedCount} more project${canvaProjectCards.length - completedCount === 1 ? "" : "s"} done to unlock the quiz.`;
 
   canvaBadgeInstructions.textContent = badgeUnlocked
-    ? "Your Canva Creator Badge is unlocked. Add your name to download it."
+    ? "Your Super Creator Badge is unlocked. Add your name to download it."
     : "Mark all seven projects done and score at least 16/20 on the quiz to unlock your badge.";
   canvaBadgeRecipient.textContent = learnerName || "Your name";
   canvaBadgeDate.textContent = new Date().toLocaleDateString(undefined, {
@@ -1006,7 +1129,7 @@ function renderCanvaProgress() {
   });
   canvaBadgePreview.setAttribute(
     "aria-label",
-    badgeUnlocked ? "Canva Creator Badge preview" : "Locked Canva Creator Badge preview"
+    badgeUnlocked ? "Super Creator Badge preview" : "Locked Super Creator Badge preview"
   );
   downloadCanvaBadge.disabled = !badgeUnlocked || !learnerName;
   canvaBadgeStatus.textContent = !allProjectsDone
@@ -1014,7 +1137,7 @@ function renderCanvaProgress() {
     : !canvaQuizPassed
       ? "All seven projects are done. Score at least 16/20 on the quiz to unlock the badge."
       : learnerName
-        ? "Your personalized Canva Creator Badge is ready to download."
+        ? "Your personalized Super Creator Badge is ready to download."
         : "Quiz passed! Enter your name to enable the download.";
 }
 
@@ -1091,7 +1214,7 @@ canvaQuizForm.addEventListener("submit", (event) => {
       console.error("Could not save Canva quiz progress.", error);
     }
     canvaQuizResult.textContent =
-      `You passed with ${score}/20. Your Canva Creator Badge is unlocked below.`;
+      `You passed with ${score}/20. Your Super Creator Badge is unlocked below.`;
   } else {
     canvaQuizResult.textContent =
       `You scored ${score}/20. You need at least 16/20 to pass; review the feedback and try again.`;
@@ -1126,7 +1249,7 @@ downloadCanvaBadge.addEventListener("click", () => {
   const link = document.createElement("a");
   const safeName = learnerName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   link.href = downloadUrl;
-  link.download = `buildwithzayn-canva-creator-${safeName || "learner"}.svg`;
+  link.download = `buildwithzayn-super-creator-${safeName || "learner"}.svg`;
   document.body.append(link);
   link.click();
   link.remove();
@@ -1137,8 +1260,8 @@ downloadCanvaBadge.addEventListener("click", () => {
 function createCanvaBadgeSvg(learnerName, awardDate) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="badgeTitle badgeDescription">
-  <title id="badgeTitle">Canva Creator Badge for ${escapeXml(learnerName)}</title>
-  <desc id="badgeDescription">Awarded for completing seven Canva design projects and scoring at least 16 out of 20 on the design skills quiz.</desc>
+  <title id="badgeTitle">Super Creator Badge for ${escapeXml(learnerName)}</title>
+  <desc id="badgeDescription">Awarded for learning to communicate ideas through color, contrast, layout, and typography.</desc>
   <defs>
     <linearGradient id="canvaBadgeBackground" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#48dce1" />
@@ -1153,11 +1276,11 @@ function createCanvaBadgeSvg(learnerName, awardDate) {
   <circle cx="500" cy="320" r="98" fill="none" stroke="#ffffff" stroke-opacity="0.58" stroke-width="5" />
   <path d="M500 236 L520 286 L574 289 L532 323 L546 376 L500 346 L454 376 L468 323 L426 289 L480 286 Z" fill="#ffe797" />
   <text x="500" y="510" text-anchor="middle" fill="#a33c8a" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="5">CREATIVE DESIGN AWARD</text>
-  <text x="500" y="585" text-anchor="middle" fill="#353079" font-family="Arial, sans-serif" font-size="66" font-weight="800">CANVA CREATOR</text>
+  <text x="500" y="585" text-anchor="middle" fill="#353079" font-family="Arial, sans-serif" font-size="66" font-weight="800">SUPER CREATOR</text>
   <text x="500" y="670" text-anchor="middle" fill="#55516f" font-family="Arial, sans-serif" font-size="28">AWARDED TO</text>
   <text x="500" y="745" text-anchor="middle" fill="#a32d91" font-family="Arial, sans-serif" font-size="58" font-weight="700">${escapeXml(learnerName)}</text>
-  <text x="500" y="820" text-anchor="middle" fill="#37334f" font-family="Arial, sans-serif" font-size="24">For completing all seven Canva projects</text>
-  <text x="500" y="858" text-anchor="middle" fill="#37334f" font-family="Arial, sans-serif" font-size="24">and scoring 16/20 or higher on the design quiz.</text>
+  <text x="500" y="820" text-anchor="middle" fill="#37334f" font-family="Arial, sans-serif" font-size="24">For learning to communicate ideas through</text>
+  <text x="500" y="858" text-anchor="middle" fill="#37334f" font-family="Arial, sans-serif" font-size="24">color, contrast, layout, and typography.</text>
   <text x="500" y="930" text-anchor="middle" fill="#55516f" font-family="Arial, sans-serif" font-size="23">${escapeXml(awardDate)}</text>
 </svg>`;
 }
@@ -1264,13 +1387,13 @@ function renderGoogleSitesProgress() {
         : "Hide Google Sites quiz"
       : "Mark all 10 sites done to unlock the quiz";
   googleSitesQuizStatus.textContent = googleSitesQuizPassed
-    ? `Quiz passed with ${googleSitesQuizScore}/20. Your Website Creator Certificate is unlocked.`
+    ? `Quiz passed with ${googleSitesQuizScore}/20. Your Web Master Certificate is unlocked.`
     : allProjectsDone
       ? "All ten sites are done. Score at least 16/20 to pass the quiz."
       : `Mark ${googleSitesProjectCards.length - completedCount} more site${googleSitesProjectCards.length - completedCount === 1 ? "" : "s"} done to unlock the quiz.`;
 
   googleSitesCertificateInstructions.textContent = certificateUnlocked
-    ? "Your Website Creator Certificate is unlocked. Add your name to download it."
+    ? "Your Web Master Certificate is unlocked. Add your name to download it."
     : "Mark all ten sites done and score at least 16/20 on the quiz to unlock your certificate.";
   googleSitesCertificateRecipient.textContent = learnerName || "Your name";
   googleSitesCertificateDate.textContent = new Date().toLocaleDateString(undefined, {
@@ -1281,8 +1404,8 @@ function renderGoogleSitesProgress() {
   googleSitesCertificatePreview.setAttribute(
     "aria-label",
     certificateUnlocked
-      ? "Website Creator Certificate preview"
-      : "Locked Website Creator Certificate preview"
+      ? "Web Master Certificate preview"
+      : "Locked Web Master Certificate preview"
   );
   downloadGoogleSitesCertificate.disabled = !certificateUnlocked || !learnerName;
   googleSitesCertificateStatus.textContent = !allProjectsDone
@@ -1290,7 +1413,7 @@ function renderGoogleSitesProgress() {
     : !googleSitesQuizPassed
       ? "All ten sites are done. Score at least 16/20 on the quiz to unlock the certificate."
       : learnerName
-        ? "Your personalized Website Creator Certificate is ready to download."
+        ? "Your personalized Web Master Certificate is ready to download."
         : "Quiz passed! Enter your name to enable the download.";
 }
 
@@ -1367,7 +1490,7 @@ googleSitesQuizForm.addEventListener("submit", (event) => {
       console.error("Could not save Google Sites quiz progress.", error);
     }
     googleSitesQuizResult.textContent =
-      `You passed with ${score}/20. Your Website Creator Certificate is unlocked below.`;
+      `You passed with ${score}/20. Your Web Master Certificate is unlocked below.`;
   } else {
     googleSitesQuizResult.textContent =
       `You scored ${score}/20. You need at least 16/20 to pass; review the feedback and try again.`;
@@ -1403,7 +1526,7 @@ downloadGoogleSitesCertificate.addEventListener("click", () => {
   const link = document.createElement("a");
   const safeName = learnerName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   link.href = downloadUrl;
-  link.download = `buildwithzayn-website-creator-${safeName || "learner"}.svg`;
+  link.download = `buildwithzayn-web-master-${safeName || "learner"}.svg`;
   document.body.append(link);
   link.click();
   link.remove();
@@ -1415,8 +1538,8 @@ downloadGoogleSitesCertificate.addEventListener("click", () => {
 function createGoogleSitesCertificateSvg(learnerName, awardDate) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="certificateTitle certificateDescription">
-  <title id="certificateTitle">Website Creator Certificate for ${escapeXml(learnerName)}</title>
-  <desc id="certificateDescription">Awarded for completing ten Google Sites projects and scoring at least 16 out of 20 on the website skills quiz.</desc>
+  <title id="certificateTitle">Web Master Certificate for ${escapeXml(learnerName)}</title>
+  <desc id="certificateDescription">Awarded for learning to plan accessible websites with clear navigation, organized content, and responsible sharing.</desc>
   <defs>
     <linearGradient id="sitesCertificateBackground" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#48dce1" />
@@ -1430,16 +1553,293 @@ function createGoogleSitesCertificateSvg(learnerName, awardDate) {
   <circle cx="600" cy="235" r="72" fill="#8b4dff" stroke="#ffd166" stroke-width="12" />
   <path d="M600 187 L613 220 L648 222 L621 244 L630 279 L600 259 L570 279 L579 244 L552 222 L587 220 Z" fill="#ffe797" />
   <text x="600" y="365" text-anchor="middle" fill="#a33c8a" font-family="Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="5">CERTIFICATE OF ACHIEVEMENT</text>
-  <text x="600" y="430" text-anchor="middle" fill="#353079" font-family="Arial, sans-serif" font-size="52" font-weight="800">WEBSITE CREATOR</text>
+  <text x="600" y="430" text-anchor="middle" fill="#353079" font-family="Arial, sans-serif" font-size="58" font-weight="800">WEB MASTER</text>
   <text x="600" y="485" text-anchor="middle" fill="#55516f" font-family="Arial, sans-serif" font-size="24">AWARDED TO</text>
   <text x="600" y="550" text-anchor="middle" fill="#a32d91" font-family="Arial, sans-serif" font-size="48" font-weight="700">${escapeXml(learnerName)}</text>
-  <text x="600" y="625" text-anchor="middle" fill="#37334f" font-family="Arial, sans-serif" font-size="22">For completing all ten Google Sites projects</text>
-  <text x="600" y="660" text-anchor="middle" fill="#37334f" font-family="Arial, sans-serif" font-size="22">and scoring 16/20 or higher on the website skills quiz.</text>
+  <text x="600" y="625" text-anchor="middle" fill="#37334f" font-family="Arial, sans-serif" font-size="22">For learning to plan accessible websites with</text>
+  <text x="600" y="660" text-anchor="middle" fill="#37334f" font-family="Arial, sans-serif" font-size="22">clear navigation and organized content.</text>
   <text x="600" y="750" text-anchor="middle" fill="#55516f" font-family="Arial, sans-serif" font-size="22">${escapeXml(awardDate)}</text>
 </svg>`;
 }
 
 renderGoogleSitesProgress();
+
+const koduGameCards = Array.from(
+  document.querySelectorAll(".kodu-game[data-kodu-game]")
+);
+const koduGameProgress = document.getElementById("koduGameProgress");
+const koduQuizStatus = document.getElementById("koduQuizStatus");
+const koduQuizToggle = document.getElementById("koduQuizToggle");
+const koduQuizForm = document.getElementById("koduQuiz");
+const koduQuizSubmit = koduQuizForm.querySelector('button[type="submit"]');
+const koduQuizResult = koduQuizForm.querySelector("[data-quiz-result]");
+const koduCertificateInstructions = document.getElementById("koduCertificateInstructions");
+const koduCertificateName = document.getElementById("koduCertificateName");
+const koduCertificateRecipient = document.getElementById("koduCertificateRecipient");
+const koduCertificateDate = document.getElementById("koduCertificateDate");
+const koduCertificateStatus = document.getElementById("koduCertificateStatus");
+const koduCertificatePreview = document.getElementById("koduCertificatePreview");
+const downloadKoduCertificate = document.getElementById("downloadKoduCertificate");
+const koduGameStorageKey = "buildwithzayn-kodu-games-v1";
+const koduQuizScoreStorageKey = "buildwithzayn-kodu-quiz-score-v1";
+const completedKoduGames = new Set();
+let koduQuizScore = 0;
+let koduQuizPassed = false;
+
+try {
+  const savedGames = JSON.parse(localStorage.getItem(koduGameStorageKey) || "[]");
+  if (Array.isArray(savedGames)) {
+    savedGames.forEach((gameId) => {
+      if (Number.isInteger(gameId) && gameId >= 1 && gameId <= koduGameCards.length) {
+        completedKoduGames.add(gameId);
+      }
+    });
+  } else {
+    console.error("Saved Kodu game progress has an invalid format.");
+  }
+} catch (error) {
+  console.error("Could not read saved Kodu game progress.", error);
+}
+
+try {
+  const savedScore = Number(localStorage.getItem(koduQuizScoreStorageKey));
+  if (Number.isInteger(savedScore) && savedScore >= 16 && savedScore <= koduQuestions.length) {
+    koduQuizScore = savedScore;
+    koduQuizPassed = true;
+  } else if (localStorage.getItem(koduQuizScoreStorageKey) !== null) {
+    console.error("Saved Kodu quiz score is invalid.");
+  }
+} catch (error) {
+  console.error("Could not read saved Kodu quiz progress.", error);
+}
+
+buildQuizQuestions(koduQuizForm, koduQuizSubmit, koduQuestions, "kodu");
+
+koduGameCards.forEach((game) => {
+  const gameId = Number(game.dataset.koduGame);
+  const doneButton = game.querySelector("[data-kodu-done]");
+
+  doneButton.addEventListener("click", () => {
+    if (completedKoduGames.has(gameId)) {
+      completedKoduGames.delete(gameId);
+    } else {
+      completedKoduGames.add(gameId);
+    }
+
+    try {
+      localStorage.setItem(
+        koduGameStorageKey,
+        JSON.stringify([...completedKoduGames].sort((a, b) => a - b))
+      );
+    } catch (error) {
+      console.error("Could not save Kodu game progress.", error);
+    }
+
+    renderKoduProgress();
+  });
+});
+
+function renderKoduProgress() {
+  const completedCount = completedKoduGames.size;
+  const allGamesDone = completedCount === koduGameCards.length;
+  const certificateUnlocked = allGamesDone && koduQuizPassed;
+  const learnerName = koduCertificateName.value.trim();
+
+  koduGameProgress.textContent =
+    `${completedCount} of ${koduGameCards.length} games marked done.`;
+  koduGameCards.forEach((game) => {
+    const gameId = Number(game.dataset.koduGame);
+    const done = completedKoduGames.has(gameId);
+    const button = game.querySelector("[data-kodu-done]");
+    button.setAttribute("aria-pressed", String(done));
+    button.textContent = done ? "Marked done · undo" : "Mark as done";
+  });
+
+  koduQuizToggle.disabled = !allGamesDone || koduQuizPassed;
+  koduQuizToggle.textContent = koduQuizPassed
+    ? `Quiz passed · ${koduQuizScore}/20`
+    : allGamesDone
+      ? koduQuizForm.hidden
+        ? "Take Kodu quiz"
+        : "Hide Kodu quiz"
+      : "Mark all 10 games done to unlock the quiz";
+  koduQuizStatus.textContent = koduQuizPassed
+    ? `Quiz passed with ${koduQuizScore}/20. Your Game Master Certificate is unlocked.`
+    : allGamesDone
+      ? "All ten games are done. Score at least 16/20 to pass the quiz."
+      : `Mark ${koduGameCards.length - completedCount} more game${koduGameCards.length - completedCount === 1 ? "" : "s"} done to unlock the quiz.`;
+
+  koduCertificateInstructions.textContent = certificateUnlocked
+    ? "Your Game Master Certificate is unlocked. Add your name to download it."
+    : "Complete all ten games and score at least 16/20 on the quiz to unlock your certificate.";
+  koduCertificateRecipient.textContent = learnerName || "Your name";
+  koduCertificateDate.textContent = new Date().toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+  koduCertificatePreview.setAttribute(
+    "aria-label",
+    certificateUnlocked
+      ? "Game Master Certificate preview"
+      : "Locked Game Master Certificate preview"
+  );
+  downloadKoduCertificate.disabled = !certificateUnlocked || !learnerName;
+  koduCertificateStatus.textContent = !allGamesDone
+    ? `${completedCount} of 10 games done. Complete all ten games and pass the quiz to unlock your certificate.`
+    : !koduQuizPassed
+      ? "All ten games are done. Score at least 16/20 on the quiz to unlock the certificate."
+      : learnerName
+        ? "Your personalized Game Master Certificate is ready to download."
+        : "Quiz passed! Enter your name to enable the download.";
+}
+
+koduQuizToggle.addEventListener("click", () => {
+  koduQuizForm.hidden = !koduQuizForm.hidden;
+  koduQuizToggle.setAttribute("aria-expanded", String(!koduQuizForm.hidden));
+  renderKoduProgress();
+
+  if (!koduQuizForm.hidden) {
+    const heading = koduQuizForm.querySelector(".quiz-heading");
+    heading.tabIndex = -1;
+    heading.focus();
+  }
+});
+
+koduQuizForm.addEventListener("change", (event) => {
+  const question = event.target.closest(".quiz-question");
+  if (!question || koduQuizPassed) return;
+
+  question.classList.remove("is-unanswered", "is-correct", "is-incorrect");
+  question.removeAttribute("aria-invalid");
+  question.querySelector(".question-feedback").textContent = "";
+});
+
+koduQuizForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (koduQuizPassed) return;
+
+  const questions = Array.from(koduQuizForm.querySelectorAll(".quiz-question"));
+  const unanswered = questions.filter(
+    (question) => !question.querySelector('input[type="radio"]:checked')
+  );
+  questions.forEach((question) => {
+    question.classList.remove("is-correct", "is-incorrect", "is-unanswered");
+    question.removeAttribute("aria-invalid");
+    question.querySelector(".question-feedback").textContent = "";
+  });
+
+  if (unanswered.length > 0) {
+    unanswered.forEach((question) => {
+      question.classList.add("is-unanswered");
+      question.setAttribute("aria-invalid", "true");
+      question.querySelector(".question-feedback").textContent =
+        "Choose an answer before checking the quiz.";
+    });
+    koduQuizResult.textContent = "Answer all 20 questions before checking your score.";
+    unanswered[0].querySelector('input[type="radio"]').focus();
+    return;
+  }
+
+  let score = 0;
+  questions.forEach((question) => {
+    const selected = question.querySelector('input[type="radio"]:checked');
+    const isCorrect = selected.value === question.dataset.answer;
+    if (isCorrect) score += 1;
+
+    question.classList.add(isCorrect ? "is-correct" : "is-incorrect");
+    question.querySelector(".question-feedback").textContent =
+      `${isCorrect ? "Correct." : "Not quite."} ${question.dataset.explanation}`;
+  });
+
+  if (score >= 16) {
+    koduQuizPassed = true;
+    koduQuizScore = score;
+    questions.forEach((question) => {
+      question.querySelectorAll('input[type="radio"]').forEach((input) => {
+        input.disabled = true;
+      });
+    });
+    koduQuizSubmit.disabled = true;
+    try {
+      localStorage.setItem(koduQuizScoreStorageKey, String(score));
+    } catch (error) {
+      console.error("Could not save Kodu quiz progress.", error);
+    }
+    koduQuizResult.textContent =
+      `You passed with ${score}/20. Your Game Master Certificate is unlocked below.`;
+  } else {
+    koduQuizResult.textContent =
+      `You scored ${score}/20. You need at least 16/20 to pass; review the feedback and try again.`;
+  }
+
+  renderKoduProgress();
+});
+
+if (koduQuizPassed) {
+  koduQuizForm.dataset.passed = "true";
+  koduQuizResult.textContent = `Saved passing score: ${koduQuizScore}/20.`;
+  koduQuizForm.querySelectorAll('input[type="radio"]').forEach((input) => {
+    input.disabled = true;
+  });
+  koduQuizSubmit.disabled = true;
+}
+
+koduCertificateName.addEventListener("input", renderKoduProgress);
+downloadKoduCertificate.addEventListener("click", () => {
+  const learnerName = koduCertificateName.value.trim();
+  const certificateUnlocked =
+    completedKoduGames.size === koduGameCards.length && koduQuizPassed;
+  if (!learnerName || !certificateUnlocked) {
+    koduCertificateName.focus();
+    return;
+  }
+
+  const certificate = new Blob(
+    [createKoduCertificateSvg(learnerName, koduCertificateDate.textContent)],
+    { type: "image/svg+xml;charset=utf-8" }
+  );
+  const downloadUrl = URL.createObjectURL(certificate);
+  const link = document.createElement("a");
+  const safeName = learnerName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  link.href = downloadUrl;
+  link.download = `buildwithzayn-game-master-${safeName || "learner"}.svg`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+  koduCertificateStatus.textContent =
+    "Certificate downloaded! Celebrate your game design skills and quiz success.";
+});
+
+function createKoduCertificateSvg(learnerName, awardDate) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="certificateTitle certificateDescription">
+  <title id="certificateTitle">Game Master Certificate for ${escapeXml(learnerName)}</title>
+  <desc id="certificateDescription">Awarded for learning to design clear game rules and goals, balance challenges, and test gameplay.</desc>
+  <defs>
+    <linearGradient id="gameMasterCertificateBackground" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#48dce1" />
+      <stop offset="0.52" stop-color="#7787ff" />
+      <stop offset="1" stop-color="#ff4d9d" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="850" rx="72" fill="url(#gameMasterCertificateBackground)" />
+  <rect x="28" y="28" width="1144" height="794" rx="48" fill="#fff9ed" stroke="#ffd166" stroke-width="12" />
+  <text x="600" y="105" text-anchor="middle" fill="#282342" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="4">BUILDWITHZAYN</text>
+  <circle cx="600" cy="235" r="72" fill="#8b4dff" stroke="#ffd166" stroke-width="12" />
+  <path d="M600 187 L613 220 L648 222 L621 244 L630 279 L600 259 L570 279 L579 244 L552 222 L587 220 Z" fill="#ffe797" />
+  <text x="600" y="365" text-anchor="middle" fill="#a33c8a" font-family="Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="5">CERTIFICATE OF ACHIEVEMENT</text>
+  <text x="600" y="430" text-anchor="middle" fill="#353079" font-family="Arial, sans-serif" font-size="58" font-weight="800">GAME MASTER</text>
+  <text x="600" y="485" text-anchor="middle" fill="#55516f" font-family="Arial, sans-serif" font-size="24">AWARDED TO</text>
+  <text x="600" y="550" text-anchor="middle" fill="#a32d91" font-family="Arial, sans-serif" font-size="48" font-weight="700">${escapeXml(learnerName)}</text>
+  <text x="600" y="625" text-anchor="middle" fill="#37334f" font-family="Arial, sans-serif" font-size="22">For learning to design clear game rules,</text>
+  <text x="600" y="660" text-anchor="middle" fill="#37334f" font-family="Arial, sans-serif" font-size="22">balance goals, and test fair gameplay.</text>
+  <text x="600" y="750" text-anchor="middle" fill="#55516f" font-family="Arial, sans-serif" font-size="22">${escapeXml(awardDate)}</text>
+</svg>`;
+}
+
+renderKoduProgress();
 
 const scratchBadgeProgress = document.getElementById("scratchBadgeProgress");
 const scratchBadgeHeading = document.getElementById("scratchBadgeHeading");
@@ -1513,7 +1913,7 @@ function createScratchBadgeSvg(learnerName, awardDate) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="badgeTitle badgeDescription">
   <title id="badgeTitle">Scratch Champion badge for ${escapeXml(learnerName)}</title>
-  <desc id="badgeDescription">Junior Coder Award for completing all four steps of Programming Essentials in Scratch and exploring 17 projects.</desc>
+  <desc id="badgeDescription">Junior Coder Award for learning to use events, variables, and reusable blocks to make interactive projects.</desc>
   <defs>
     <linearGradient id="badgeBackground" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#ff4d9d" />
@@ -1538,8 +1938,8 @@ function createScratchBadgeSvg(learnerName, awardDate) {
   <text x="500" y="575" text-anchor="middle" fill="#353079" font-family="Arial, sans-serif" font-size="62" font-weight="800">SCRATCH CHAMPION!</text>
   <text x="500" y="660" text-anchor="middle" fill="#55516f" font-family="Arial, sans-serif" font-size="28">AWARDED TO</text>
   <text x="500" y="735" text-anchor="middle" fill="#a32d91" font-family="Arial, sans-serif" font-size="58" font-weight="700">${escapeXml(learnerName)}</text>
-  <text x="500" y="810" text-anchor="middle" fill="#37334f" font-family="Arial, sans-serif" font-size="22">For completing all four steps of Programming Essentials</text>
-  <text x="500" y="845" text-anchor="middle" fill="#37334f" font-family="Arial, sans-serif" font-size="22">in Scratch and exploring 17 projects.</text>
+  <text x="500" y="810" text-anchor="middle" fill="#37334f" font-family="Arial, sans-serif" font-size="22">For learning to build interactive projects</text>
+  <text x="500" y="845" text-anchor="middle" fill="#37334f" font-family="Arial, sans-serif" font-size="22">with events, variables, and reusable blocks.</text>
   <text x="500" y="915" text-anchor="middle" fill="#55516f" font-family="Arial, sans-serif" font-size="23">${escapeXml(awardDate)}</text>
 </svg>`;
 }
