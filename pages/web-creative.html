@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Explore HTML and CSS, GitHub, p5.js, and JavaScript projects with interactive quizzes and certificates." />
+    <title>Web &amp; Creative Code — BuildWithZayn</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/curriculum.css" />
+    <link rel="stylesheet" href="../css/games-visual.css" />
+    <link rel="stylesheet" href="../css/web-creative.css" />
+  </head>
+  <body>
+    <div class="journey-shell">
+      <header class="journey-header">
+        <a class="brand" href="../index.html" aria-label="BuildWithZayn home">
+          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>BuildWithZayn</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="../index.html">Home</a>
+          <a href="curriculum.html">Learning path</a>
+          <a class="nav-cta" href="foundations.html">Practice hub <span aria-hidden="true">→</span></a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="projects-intro web-intro" aria-labelledby="web-title">
+          <p class="eyebrow"><span aria-hidden="true"></span> Web &amp; creative code · start with HTML + CSS</p>
+          <h1 id="web-title">Code a little.<br /><em>Create a lot.</em></h1>
+          <p>Choose HTML &amp; CSS, p5.js Paint Studio, or Git &amp; GitHub from the track tabs.</p>
+          <div class="project-count"><strong>3</strong><span>learning tracks</span><i aria-hidden="true"></i><span>project quizzes &amp; certificates</span></div>
+        </section>
+
+        <nav class="web-tool-nav platform-nav" aria-label="Web and creative tools" role="tablist">
+          <button type="button" id="web-tool-html-css" role="tab" aria-controls="web-html-css" aria-selected="true">HTML &amp; CSS</button>
+          <button type="button" id="web-tool-p5-paint" role="tab" aria-controls="web-p5-paint" aria-selected="false" tabindex="-1">p5.js Paint Studio</button>
+          <button type="button" id="web-tool-git-github" role="tab" aria-controls="web-git-github" aria-selected="false" tabindex="-1">Git &amp; GitHub</button>
+        </nav>
+
+        <section id="web-html-css" role="tabpanel" aria-labelledby="web-tool-html-css">
+        <aside class="safety-banner" aria-label="Privacy and safety reminder">
+          <strong>Stay safe while you make</strong>
+          <p>Use fictional names and <b>fictional contact information</b>. Never share real phone numbers, home addresses, emails, passwords, payment details, or private photos. Share only what you are comfortable making public.</p>
+        </aside>
+
+        <p class="web-project-progress" id="webProjectProgress" role="status" aria-live="polite">0 of 11 projects marked done.</p>
+
+        <nav class="project-nav web-project-nav" id="webProjectNav" aria-label="Web and creative code projects" role="tablist"></nav>
+
+        <section class="web-project-panels" id="webProjectPanels">
+          <article class="web-project" data-web-project="0" role="tabpanel">
+            <div class="project-heading"><span class="project-index">00</span><span class="project-type">WARMUP · POSTER</span></div>
+            <h2>Find a Lost Cat Poster</h2>
+            <p class="brief"><strong>Brief:</strong> Build a bold lost-pet poster using a heading hierarchy, a picture, and a thick border. Use a fictional pet name and fictional contact details only—never real private information.</p>
+            <div class="concept-box"><strong>New concept · box model</strong><p><code>padding</code> adds inside space, <code>border</code> frames the box, and <code>margin</code> adds outside space.</p><pre><code>.poster { padding: 24px; border: 5px solid #222; margin: 20px; }</code></pre></div>
+            <h3>Must-have checklist</h3><ul class="checklist"><li>Uses <code>&lt;h1&gt;</code>, <code>&lt;h3&gt;</code>, <code>&lt;p&gt;</code>, and <code>&lt;img&gt;</code></li><li>Image has clear <code>alt</code> text</li><li>Poster has padding, a bold border, and margin</li><li>Uses fictional contact information</li></ul>
+            <div class="starter-code"><h3>Starter code</h3><div><h4>index.html</h4><pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;body&gt;
+  &lt;!-- TODO: Add a lost cat poster inside this section --&gt;
+  &lt;main class="poster"&gt;
+    &lt;h1&gt;Missing: Pixel&lt;/h1&gt;
+    &lt;h3&gt;Friendly orange cat&lt;/h3&gt;
+    &lt;img src="cat.jpg" alt="Fictional orange cat with a yellow collar" /&gt;
+    &lt;p&gt;Call the fictional helper: (555) 010-1234&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><div><h4>styles.css</h4><pre><code>body { font-family: sans-serif; }
+.poster {
+  /* TODO: Add padding, a border, and margin */
+  text-align: center;
+}</code></pre></div></div>
+            <div class="tiers"><h3>Tiers</h3><p><b>Bronze:</b> Complete the must-haves.</p><p><b>Silver:</b> Customize the poster colors, font, and spacing.</p><p><b>Gold:</b> Add a missing-poster tear-off strip or a creative reward line.</p></div>
+            <p class="peek-hint"><strong>Peek hint:</strong> Check the <code>margin</code>, <code>border</code>, and <code>padding</code> names before changing the layout.</p>
+            <button class="web-done-button" type="button" data-web-done aria-pressed="false">Mark as done</button>
+          </article>
+
+          <article class="web-project" data-web-project="1" role="tabpanel" hidden>
+            <div class="project-heading"><span class="project-index">01</span><span class="project-type">PORTFOLIO · ABOUT ME</span></div>
+            <h2>My Portfolio</h2>
+            <p class="brief"><strong>Brief:</strong> Make a personal portfolio with an introduction and project cards. Use fictional profile details and only share facts you are comfortable making public.</p>
+            <div class="concept-box"><strong>New concept · semantic tags + cards</strong><p>Use <code>header</code>, <code>main</code>, and <code>footer</code> for clear page landmarks. A class can style many cards.</p><pre><code>&lt;header&gt;...&lt;/header&gt;
+.card { padding: 18px; border-radius: 14px; }</code></pre></div>
+            <h3>Must-have checklist</h3><ul class="checklist"><li>Uses <code>header</code>, <code>main</code>, and <code>footer</code></li><li>Includes an about section and at least two project cards</li><li>At least two elements use a shared <code>class</code></li><li>Contains no real private contact information</li></ul>
+            <div class="starter-code"><h3>Starter code</h3><div><h4>index.html</h4><pre><code>&lt;header&gt;
+  &lt;h1&gt;My Creative Portfolio&lt;/h1&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;section&gt;&lt;h2&gt;About Me&lt;/h2&gt;&lt;p&gt;TODO: Add fictional details.&lt;/p&gt;&lt;/section&gt;
+  &lt;section class="project-grid"&gt;
+    &lt;article class="card"&gt;&lt;h3&gt;Project One&lt;/h3&gt;&lt;/article&gt;
+    &lt;!-- TODO: Add a second card --&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;Made with HTML &amp; CSS&lt;/footer&gt;</code></pre></div><div><h4>styles.css</h4><pre><code>.project-grid {
+  display: flex;
+  gap: 16px;
+}
+/* TODO: Style .card */
+.card { padding: 18px; }</code></pre></div></div>
+            <div class="tiers"><h3>Tiers</h3><p><b>Bronze:</b> Complete the must-haves.</p><p><b>Silver:</b> Add a color theme and distinct card styles.</p><p><b>Gold:</b> Add a “skills I’m learning” card or a personal project collage.</p></div>
+            <p class="peek-hint"><strong>Peek hint:</strong> Reuse the <code>.card</code> class on every card, then make each card unique with an extra class if needed.</p>
+            <button class="web-done-button" type="button" data-web-done aria-pressed="false">Mark as done</button>
+          </article>
+
+          <article class="web-project" data-web-project="2" role="tabpanel" hidden>
+            <div class="project-heading"><span class="project-index">02</span><span class="project-type">MOCK SHOP · PRODUCT PAGE</span></div>
+            <h2>Sell Me Something</h2>
+            <p class="brief"><strong>Brief:</strong> Make a playful product page for an imaginary item. Use a styled call-to-action link and never add real product sales or payment forms.</p>
+            <div class="concept-box"><strong>New concept · buttons + hover</strong><p>Style a link like a button, then change it when a pointer hovers over it.</p><pre><code>.cta { display: inline-block; padding: 12px 18px; }
+.cta:hover { background: #ffd166; }</code></pre></div>
+            <h3>Must-have checklist</h3><ul class="checklist"><li>Shows a fictional product, price, and short description</li><li>Uses an <code>&lt;a&gt;</code> styled as a CTA button</li><li>Includes a <code>:hover</code> style</li><li>Has no real checkout or payment form</li></ul>
+            <div class="starter-code"><h3>Starter code</h3><div><h4>index.html</h4><pre><code>&lt;main class="shop"&gt;
+  &lt;h1&gt;Cloud Catcher Kit&lt;/h1&gt;
+  &lt;p&gt;A fictional invention for collecting imaginary clouds.&lt;/p&gt;
+  &lt;!-- TODO: Add product image or illustration --&gt;
+  &lt;p&gt;Fictional price: 12 pretend coins&lt;/p&gt;
+  &lt;a class="cta" href="#details"&gt;See the details&lt;/a&gt;
+&lt;/main&gt;</code></pre></div><div><h4>styles.css</h4><pre><code>.cta {
+  display: inline-block;
+  padding: 12px 18px;
+  /* TODO: Add background and text styles */
+}
+/* TODO: Add a :hover state */</code></pre></div></div>
+            <div class="tiers"><h3>Tiers</h3><p><b>Bronze:</b> Complete the must-haves.</p><p><b>Silver:</b> Style the product card and two supporting feature blocks.</p><p><b>Gold:</b> Invent a bundle or a mascot and add a clearly fictional “buy” button.</p></div>
+            <p class="peek-hint"><strong>Peek hint:</strong> The hover selector comes after the normal <code>.cta</code> block.</p>
+            <button class="web-done-button" type="button" data-web-done aria-pressed="false">Mark as done</button>
+          </article>
+
+          <article class="web-project" data-web-project="3" role="tabpanel" hidden>
+            <div class="project-heading"><span class="project-index">03</span><span class="project-type">CLUB · TEAMWORK</span></div>
+            <h2>School Club Hub</h2>
+            <p class="brief"><strong>Brief:</strong> Create a multi-section page that introduces a fictional club and the people who run it. Use fictional meeting places and never publish private schedules or addresses.</p>
+            <div class="concept-box"><strong>New concept · sections + anchor links</strong><p>Give a section an <code>id</code>, then link to it with <code>#meetings</code>.</p><pre><code>&lt;a href="#meetings"&gt;Meeting details&lt;/a&gt;
+&lt;section id="meetings"&gt;...&lt;/section&gt;</code></pre></div>
+            <h3>Must-have checklist</h3><ul class="checklist"><li>Includes club overview, team, and meeting sections</li><li>Navigation uses at least two <code>#anchor</code> links</li><li>Uses fictional member names and meeting details</li><li>Has clear headings and one consistent theme</li></ul>
+            <div class="starter-code"><h3>Starter code</h3><div><h4>index.html</h4><pre><code>&lt;nav&gt;
+  &lt;a href="#about"&gt;About&lt;/a&gt;
+  &lt;a href="#meetings"&gt;Meetings&lt;/a&gt;
+&lt;/nav&gt;
+&lt;section id="about"&gt;
+  &lt;h2&gt;About our club&lt;/h2&gt;
+&lt;/section&gt;
+&lt;!-- TODO: Add meetings and team sections --&gt;
+&lt;section id="meetings"&gt;...&lt;/section&gt;</code></pre></div><div><h4>styles.css</h4><pre><code>html { scroll-behavior: smooth; }
+section {
+  /* TODO: Add section spacing */
+}</code></pre></div></div>
+            <div class="tiers"><h3>Tiers</h3><p><b>Bronze:</b> Complete the must-haves.</p><p><b>Silver:</b> Make the navigation sticky or design a team card row.</p><p><b>Gold:</b> Add a “this month” challenge and a fictional club badge.</p></div>
+            <p class="peek-hint"><strong>Peek hint:</strong> The <code>href</code> text must match the section <code>id</code>, including the <code>#</code>.</p>
+            <button class="web-done-button" type="button" data-web-done aria-pressed="false">Mark as done</button>
+          </article>
+
+          <article class="web-project" data-web-project="4" role="tabpanel" hidden>
+            <div class="project-heading"><span class="project-index">04</span><span class="project-type">EVENT · INFORMATION</span></div>
+            <h2>Event Website</h2>
+            <p class="brief"><strong>Brief:</strong> Build a website for an imaginary event with a clear date, venue, and schedule. Use only fictional location and contact details.</p>
+            <div class="concept-box"><strong>New concept · tables or definition lists</strong><p>Use a table for aligned schedule columns, or a definition list for paired terms and details.</p><pre><code>&lt;table&gt;&lt;tr&gt;&lt;th&gt;Time&lt;/th&gt;&lt;th&gt;Activity&lt;/th&gt;&lt;/tr&gt;&lt;/table&gt;</code></pre></div>
+            <h3>Must-have checklist</h3><ul class="checklist"><li>Lists the fictional event, date, and place</li><li>Uses a table or <code>&lt;dl&gt;</code>/<code>&lt;dt&gt;</code>/<code>&lt;dd&gt;</code> schedule</li><li>Includes at least three schedule entries</li><li>Does not include real private contact information</li></ul>
+            <div class="starter-code"><h3>Starter code</h3><div><h4>index.html</h4><pre><code>&lt;h1&gt;Moonlight Maker Fair&lt;/h1&gt;
+&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Time&lt;/th&gt;&lt;th&gt;Activity&lt;/th&gt;&lt;/tr&gt;
+  &lt;!-- TODO: Add at least three rows --&gt;
+&lt;/table&gt;</code></pre></div><div><h4>styles.css</h4><pre><code>table {
+  width: 100%;
+  border-collapse: collapse;
+}
+/* TODO: Style th and td */</code></pre></div></div>
+            <div class="tiers"><h3>Tiers</h3><p><b>Bronze:</b> Complete the must-haves.</p><p><b>Silver:</b> Add a feature activity card and a colored schedule theme.</p><p><b>Gold:</b> Add a fictional speaker profile or an event “what to bring” section.</p></div>
+            <p class="peek-hint"><strong>Peek hint:</strong> Every table row should have matching cells beneath each heading.</p>
+            <button class="web-done-button" type="button" data-web-done aria-pressed="false">Mark as done</button>
+          </article>
+
+          <article class="web-project" data-web-project="5" role="tabpanel" hidden>
+            <div class="project-heading"><span class="project-index">05</span><span class="project-type">TRAVEL GUIDE · PLACES</span></div>
+            <h2>Local Travel Guide</h2>
+            <p class="brief"><strong>Brief:</strong> Create a guide to fictional or publicly known local places. Use a fictional map pin or a safe public map link, and never include a real home address.</p>
+            <div class="concept-box"><strong>New concept · multi-column Flex cards</strong><p>Place cards side by side with <code>display: flex</code>, <code>gap</code>, and wrapping.</p><pre><code>.places { display: flex; flex-wrap: wrap; gap: 16px; }
+.place { flex: 1 1 220px; }</code></pre></div>
+            <h3>Must-have checklist</h3><ul class="checklist"><li>Shows at least three places with images or colored previews</li><li>Uses Flexbox for a multi-column card layout</li><li>Includes a public map link or clearly fictional map image</li><li>Uses no real home address or private location</li></ul>
+            <div class="starter-code"><h3>Starter code</h3><div><h4>index.html</h4><pre><code>&lt;section class="places"&gt;
+  &lt;article class="place"&gt;
+    &lt;h2&gt;Rainbow Gardens&lt;/h2&gt;
+    &lt;!-- TODO: Add image and description --&gt;
+  &lt;/article&gt;
+  &lt;!-- TODO: Add two more places --&gt;
+&lt;/section&gt;</code></pre></div><div><h4>styles.css</h4><pre><code>.places { display: flex; flex-wrap: wrap; gap: 16px; }
+.place { flex: 1 1 220px; padding: 16px; }</code></pre></div></div>
+            <div class="tiers"><h3>Tiers</h3><p><b>Bronze:</b> Complete the must-haves.</p><p><b>Silver:</b> Add a warm color palette and a map button.</p><p><b>Gold:</b> Make a one-day route with an ordered set of places.</p></div>
+            <p class="peek-hint"><strong>Peek hint:</strong> <code>flex-wrap: wrap</code> moves cards to a new row when the page is narrow.</p>
+            <button class="web-done-button" type="button" data-web-done aria-pressed="false">Mark as done</button>
+          </article>
+
+          <article class="web-project" data-web-project="6" role="tabpanel" hidden>
+            <div class="project-heading"><span class="project-index">06</span><span class="project-type">MENU · CLEAR NAVIGATION</span></div>
+            <h2>Café Menu Site</h2>
+            <p class="brief"><strong>Brief:</strong> Build a multi-page café website with fictional menu items and fictional opening details. Never collect payments or share real personal information.</p>
+            <div class="concept-box"><strong>New concept · multiple HTML pages</strong><p>Create <code>index.html</code>, <code>menu.html</code>, and <code>visit.html</code>. Use relative links to move between them.</p><pre><code>&lt;a href="menu.html"&gt;Menu&lt;/a&gt;
+&lt;a href="visit.html"&gt;Visit us&lt;/a&gt;</code></pre></div>
+            <h3>Must-have checklist</h3><ul class="checklist"><li>Has <code>index.html</code>, <code>menu.html</code>, and <code>visit.html</code></li><li>Every page shares a consistent header and navigation</li><li>Menu contains fictional items and categories</li><li>Visit page uses fictional or public location information</li></ul>
+            <div class="starter-code"><h3>Starter code</h3><div><h4>index.html</h4><pre><code>&lt;header&gt;
+  &lt;h1&gt;The Pixel Café&lt;/h1&gt;
+  &lt;nav&gt;
+    &lt;a href="index.html"&gt;Home&lt;/a&gt;
+    &lt;a href="menu.html"&gt;Menu&lt;/a&gt;
+    &lt;a href="visit.html"&gt;Visit&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;!-- TODO: Add a welcome section --&gt;</code></pre></div><div><h4>menu.html</h4><pre><code>&lt;!-- TODO: Copy the header and nav --&gt;
+&lt;main&gt;
+  &lt;h1&gt;Menu&lt;/h1&gt;
+  &lt;!-- TODO: Add menu categories and items --&gt;
+&lt;/main&gt;</code></pre></div></div>
+            <div class="tiers"><h3>Tiers</h3><p><b>Bronze:</b> Complete the must-haves.</p><p><b>Silver:</b> Share one CSS file across all pages and add hover styles.</p><p><b>Gold:</b> Add a fourth “specials” page or an accessible icon-and-text legend.</p></div>
+            <p class="peek-hint"><strong>Peek hint:</strong> Relative links must include the filename, not the full folder address.</p>
+            <button class="web-done-button" type="button" data-web-done aria-pressed="false">Mark as done</button>
+          </article>
+
+          <article class="web-project" data-web-project="7" role="tabpanel" hidden>
+            <div class="project-heading"><span class="project-index">07</span><span class="project-type">INSTRUCTIONS · ILLUSTRATION</span></div>
+            <h2>How-To Learning Hub</h2>
+            <p class="brief"><strong>Brief:</strong> Explain how to complete a simple activity in clear steps. Use fictional examples and safety-friendly instructions with no real private details.</p>
+            <div class="concept-box"><strong>New concept · ordered steps, callouts, figures</strong><p><code>&lt;ol&gt;</code> numbers steps. A callout highlights advice, while <code>&lt;figure&gt;</code> can hold an image and caption.</p><pre><code>&lt;figure&gt;&lt;img src="..." alt="..." /&gt;
+&lt;figcaption&gt;Step preview&lt;/figcaption&gt;&lt;/figure&gt;</code></pre></div>
+            <h3>Must-have checklist</h3><ul class="checklist"><li>Uses an <code>&lt;ol&gt;</code> with at least four instruction steps</li><li>Includes at least one callout box</li><li>Includes <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code></li><li>Image text description is accurate</li></ul>
+            <div class="starter-code"><h3>Starter code</h3><div><h4>index.html</h4><pre><code>&lt;h1&gt;How to Fold a Paper Star&lt;/h1&gt;
+&lt;ol&gt;
+  &lt;li&gt;Gather one square piece of paper.&lt;/li&gt;
+  &lt;!-- TODO: Add steps 2–4 --&gt;
+&lt;/ol&gt;
+&lt;aside class="callout"&gt;Safety tip: Ask an adult for scissors.&lt;/aside&gt;</code></pre></div><div><h4>styles.css</h4><pre><code>.callout { padding: 14px; border-left: 6px solid #ffd166; }
+figure { margin: 20px 0; }</code></pre></div></div>
+            <div class="tiers"><h3>Tiers</h3><p><b>Bronze:</b> Complete the must-haves.</p><p><b>Silver:</b> Add numbered visual steps or a print-friendly style.</p><p><b>Gold:</b> Make a second related how-to and show the reader what to try next.</p></div>
+            <p class="peek-hint"><strong>Peek hint:</strong> Keep each <code>&lt;li&gt;</code> as one clear action.</p>
+            <button class="web-done-button" type="button" data-web-done aria-pressed="false">Mark as done</button>
+          </article>
+
+          <article class="web-project" data-web-project="8" role="tabpanel" hidden>
+            <div class="project-heading"><span class="project-index">08</span><span class="project-type">STORYTELLING · LOCAL HISTORY</span></div>
+            <h2>Local History Trail</h2>
+            <p class="brief"><strong>Brief:</strong> Tell the story of a real or imagined local landmark using alternating image-and-text rows. Use reliable public facts and cite your sources; do not share personal location details.</p>
+            <div class="concept-box"><strong>New concept · CSS variables + alternating rows</strong><p>Save repeated colors in <code>:root</code>, then use alternating direction with Flexbox.</p><pre><code>:root { --accent: #ff5ba7; }
+.story:nth-child(even) { flex-direction: row-reverse; }</code></pre></div>
+            <h3>Must-have checklist</h3><ul class="checklist"><li>Includes at least three historical story stops</li><li>Defines reusable colors in <code>:root</code></li><li>Alternates the image/text direction</li><li>Credits at least one reliable source</li></ul>
+            <div class="starter-code"><h3>Starter code</h3><div><h4>index.html</h4><pre><code>&lt;main&gt;
+  &lt;article class="story"&gt;
+    &lt;div&gt;&lt;h2&gt;The Old Library&lt;/h2&gt;&lt;p&gt;TODO: Tell this story.&lt;/p&gt;&lt;/div&gt;
+    &lt;img src="library.jpg" alt="Historical library described by the story" /&gt;
+  &lt;/article&gt;
+&lt;/main&gt;</code></pre></div><div><h4>styles.css</h4><pre><code>:root { --accent: #ff5ba7; }
+.story { display: flex; gap: 20px; align-items: center; }
+.story:nth-child(even) { flex-direction: row-reverse; }</code></pre></div></div>
+            <div class="tiers"><h3>Tiers</h3><p><b>Bronze:</b> Complete the must-haves.</p><p><b>Silver:</b> Add a timeline marker or custom variable palette.</p><p><b>Gold:</b> Include an oral-history-style fictional quote and a source note.</p></div>
+            <p class="peek-hint"><strong>Peek hint:</strong> CSS variables begin with <code>--</code> and are used with <code>var(--name)</code>.</p>
+            <button class="web-done-button" type="button" data-web-done aria-pressed="false">Mark as done</button>
+          </article>
+
+          <article class="web-project" data-web-project="9" role="tabpanel" hidden>
+            <div class="project-heading"><span class="project-index">09</span><span class="project-type">CAMPAIGN · AWARENESS</span></div>
+            <h2>Wildlife Conservation Campaign</h2>
+            <p class="brief"><strong>Brief:</strong> Build an awareness page for a threatened fictional or real animal. Use strong, readable contrast, useful alt text, and credited sources—never private or harmful information.</p>
+            <div class="concept-box"><strong>New concept · color contrast + accessibility</strong><p>Make text and background colors clearly different. Every meaningful image needs accurate <code>alt</code> text.</p><pre><code>.campaign { color: #1b1633; background: #fff5cf; }
+&lt;img src="turtle.jpg" alt="Sea turtle swimming near coral" /&gt;</code></pre></div>
+            <h3>Must-have checklist</h3><ul class="checklist"><li>Uses a high-contrast text and background combination</li><li>Every meaningful image has specific <code>alt</code> text</li><li>Includes two actions visitors can take</li><li>Credits reliable external sources</li></ul>
+            <div class="starter-code"><h3>Starter code</h3><div><h4>index.html</h4><pre><code>&lt;main class="campaign"&gt;
+  &lt;h1&gt;Protect the Coral Coast&lt;/h1&gt;
+  &lt;img src="turtle.jpg" alt="TODO: Describe the image clearly" /&gt;
+  &lt;h2&gt;How you can help&lt;/h2&gt;
+  &lt;!-- TODO: Add two actions and a source link --&gt;
+&lt;/main&gt;</code></pre></div><div><h4>styles.css</h4><pre><code>.campaign {
+  color: #1b1633;
+  background: #fff5cf;
+  padding: 24px;
+}</code></pre></div></div>
+            <div class="tiers"><h3>Tiers</h3><p><b>Bronze:</b> Complete the must-haves.</p><p><b>Silver:</b> Test your contrast and add a high-visibility action button.</p><p><b>Gold:</b> Add a facts vs. myths section or a source list with publication names.</p></div>
+            <p class="peek-hint"><strong>Peek hint:</strong> Don’t rely on color alone: use text, labels, or icons to explain meaning.</p>
+            <button class="web-done-button" type="button" data-web-done aria-pressed="false">Mark as done</button>
+          </article>
+
+          <article class="web-project" data-web-project="10" role="tabpanel" hidden>
+            <div class="project-heading"><span class="project-index">10</span><span class="project-type">NEWSLETTER · CONSISTENT SYSTEM</span></div>
+            <h2>Class Newsletter</h2>
+            <p class="brief"><strong>Brief:</strong> Publish a fictional class newsletter with updates, events, and student highlights. Use fictional names and details, and share only information approved for public viewing.</p>
+            <div class="concept-box"><strong>New concept · consistent shared layout</strong><p>Reuse the same header, footer, spacing, and CSS styles across every newsletter page or section.</p><pre><code>.newsletter-header,
+.newsletter-footer { border-radius: 14px; background: #151a34; }</code></pre></div>
+            <h3>Must-have checklist</h3><ul class="checklist"><li>Includes a newsletter title and at least three update sections</li><li>Uses the same header and footer style throughout</li><li>Reuses at least two CSS classes</li><li>Uses fictional names and no private contact information</li></ul>
+            <div class="starter-code"><h3>Starter code</h3><div><h4>index.html</h4><pre><code>&lt;header class="newsletter-header"&gt;
+  &lt;h1&gt;The Creative Class Chronicle&lt;/h1&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;section class="update"&gt;&lt;h2&gt;This Week&lt;/h2&gt;&lt;/section&gt;
+  &lt;!-- TODO: Add two more update sections --&gt;
+&lt;/main&gt;
+&lt;footer class="newsletter-footer"&gt;Fictional class newsletter&lt;/footer&gt;</code></pre></div><div><h4>styles.css</h4><pre><code>.newsletter-header, .newsletter-footer {
+  /* TODO: Add shared styling */
+}
+.update { padding: 18px; }</code></pre></div></div>
+            <div class="tiers"><h3>Tiers</h3><p><b>Bronze:</b> Complete the must-haves.</p><p><b>Silver:</b> Create reusable heading and card classes.</p><p><b>Gold:</b> Add a table of contents, issue number, and print stylesheet.</p></div>
+            <p class="peek-hint"><strong>Peek hint:</strong> A shared CSS class means you edit one place instead of repeating the same rules.</p>
+            <button class="web-done-button" type="button" data-web-done aria-pressed="false">Mark as done</button>
+          </article>
+        </section>
+
+        <section class="web-challenge" aria-labelledby="webQuizHeading">
+          <div class="web-challenge-heading">
+            <p class="eyebrow"><span aria-hidden="true"></span> Final challenge · 20 questions</p>
+            <h2 id="webQuizHeading">HTML &amp; CSS Mastery Quiz</h2>
+            <p>Mark all 11 projects done, then score at least 16/20 to pass.</p>
+            <p class="web-quiz-status" id="webQuizStatus" role="status" aria-live="polite">Mark all 11 projects done to unlock the quiz.</p>
+            <button class="quiz-start web-quiz-start" id="webQuizToggle" type="button" aria-controls="webQuiz" aria-expanded="false" disabled>Mark all 11 projects as done to unlock the quiz</button>
+          </div>
+          <form class="stage-quiz web-quiz" id="webQuiz" hidden>
+            <div class="quiz-heading">
+              <p class="eyebrow"><span aria-hidden="true"></span> HTML &amp; CSS · 20-question check</p>
+              <p>Answer every question. You need 16 correct answers to pass; review feedback and try again if needed.</p>
+            </div>
+            <button class="quiz-submit" type="submit">Check web answers</button>
+            <p class="quiz-result" data-quiz-result role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="web-certificate" aria-labelledby="webCertificateHeading">
+          <div class="web-certificate-builder">
+            <p class="eyebrow"><span aria-hidden="true"></span> Web builder achievement</p>
+            <h2 id="webCertificateHeading">Web Builder Certificate</h2>
+            <p id="webCertificateInstructions">Mark all 11 projects done and score at least 16/20 on the quiz to unlock your certificate.</p>
+            <label for="webCertificateName">Name on certificate</label>
+            <input id="webCertificateName" type="text" maxlength="60" autocomplete="name" placeholder="Enter your name" />
+            <button id="downloadWebCertificate" type="button" disabled>Download Web Builder Certificate</button>
+            <p class="web-certificate-status" id="webCertificateStatus" role="status" aria-live="polite">Complete all 11 projects and pass the quiz to unlock your certificate.</p>
+          </div>
+          <div class="web-certificate-preview" id="webCertificatePreview" aria-label="Locked Web Builder Certificate preview">
+            <p class="web-certificate-brand">BuildWithZayn · Web &amp; Creative Code</p>
+            <div class="web-certificate-seal" aria-hidden="true">&lt;/&gt;</div>
+            <h3>WEB BUILDER</h3>
+            <p class="web-certificate-awarded">Awarded to</p>
+            <p class="web-certificate-recipient" id="webCertificateRecipient">Your name</p>
+            <p class="web-certificate-copy">For creating 11 accessible, creative HTML and CSS projects.</p>
+            <time class="web-certificate-date" id="webCertificateDate"></time>
+          </div>
+        </section>
+        </section>
+        <section class="creative-track-panel" id="web-p5-paint" role="tabpanel" aria-labelledby="web-tool-p5-paint" hidden>
+          <p class="eyebrow"><span aria-hidden="true"></span> p5.js · paint, play &amp; animate</p>
+          <h2 id="p5StudioTitle">Start painting. Make it move.</h2>
+          <p>Use p5.js as a friendly, visual way to learn coding: begin with shapes, colors, text, and emojis, then add variables, functions, conditions, and animation. Use fictional ideas and never add private information to a public sketch.</p>
+          <p>Choose an activity number to open its project. Use Previous and Next to move through the activities.</p>
+          <div class="creative-track-progress" id="p5StudioProgress" role="status" aria-live="polite">0 of 10 activities complete · 0 quizzes passed.</div>
+          <p id="p5StudioLoadStatus" class="creative-track-help" role="status" aria-live="polite">Loading p5.js activities…</p>
+          <p class="creative-track-help">Every activity has a 20-question quiz—open it with the button in that activity. The Paint Master certificate preview and final check are below the activities.</p>
+          <p class="web-project-progress" id="p5StudioActivityLabel" aria-live="polite">01 / 10 · First Shapes</p>
+          <nav class="project-nav web-project-nav" id="p5StudioNav" aria-label="p5.js painting activities" role="tablist"></nav>
+          <div class="creative-track-projects" id="p5StudioProjects"></div>
+          <div class="creative-track-activity-actions">
+            <button type="button" id="p5StudioPrevious">← Previous</button>
+            <button type="button" id="p5StudioNext">Next →</button>
+          </div>
+          <section class="creative-track-finale" aria-labelledby="p5StudioFinalTitle">
+            <h3 id="p5StudioFinalTitle">p5.js Paint Mastery Check</h3>
+            <p>Complete all ten activities and pass their quizzes to unlock the 20-question check. You need 16/20 to pass.</p>
+            <button type="button" id="p5StudioFinalToggle" aria-controls="p5StudioFinalQuiz" aria-expanded="false" disabled>Complete all activities and quizzes to unlock</button>
+            <form class="creative-track-quiz" id="p5StudioFinalQuiz" hidden>
+              <button type="submit">Check p5.js answers</button>
+              <p id="p5StudioFinalResult" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+          <section class="creative-track-certificate" aria-labelledby="p5StudioCertificateTitle">
+            <div class="creative-track-certificate-builder">
+              <h3 id="p5StudioCertificateTitle">p5.js Paint Master Certificate</h3>
+              <p id="p5StudioCertificateInstructions">Finish all ten activities, pass each activity quiz, and pass the final check to unlock.</p>
+              <label for="p5StudioCertificateName">Name on certificate</label>
+              <input id="p5StudioCertificateName" maxlength="60" placeholder="Enter your name" />
+              <button id="p5StudioCertificateDownload" type="button" disabled>Download certificate</button>
+              <p id="p5StudioCertificateStatus" role="status" aria-live="polite">Complete activities, quizzes, and the final check to unlock.</p>
+            </div>
+            <div class="creative-track-certificate-preview" id="p5StudioCertificatePreview" aria-label="Locked p5.js Paint Master Certificate preview">
+              <p>BUILDWITHZAYN · p5.js PAINT STUDIO</p>
+              <div class="creative-track-certificate-seal" aria-hidden="true">✦</div>
+              <h4>PAINT MASTER</h4>
+              <span>Awarded to</span><strong id="p5StudioCertificateRecipient">Your name</strong>
+              <p class="creative-track-certificate-copy">For creating colorful p5.js paintings, scenes, and animations.</p>
+              <time id="p5StudioCertificateDate"></time>
+            </div>
+          </section>
+        </section>
+
+        <section class="git-tool-panel" id="web-git-github" role="tabpanel" aria-labelledby="web-tool-git-github" hidden>
+          <p class="eyebrow"><span aria-hidden="true"></span> Creative tool · browser-first GitHub</p>
+          <h2>Git &amp; GitHub Learning Lab</h2>
+          <p>Complete the activities in order. Each one opens on the same browser simulation, where you can practice a branch, diff, conflict, or GitHub Pages step before moving forward.</p>
+
+          <div class="git-learning-progress">
+            <p id="gitLearningProgress" role="status" aria-live="polite">0 of 10 levels complete.</p>
+            <progress id="gitLearningProgressBar" max="10" value="0" aria-label="Git and GitHub level progress"></progress>
+          </div>
+
+          <div class="git-learning-layout">
+            <nav class="git-activity-nav" id="gitActivityNav" aria-label="Git and GitHub activities"></nav>
+
+            <article class="git-side-simulator" aria-labelledby="gitSimulatorTitle">
+              <div class="github-window-bar">
+                <span class="github-dot dot-red"></span><span class="github-dot dot-yellow"></span><span class="github-dot dot-green"></span>
+                <strong>web-projects-template / GitHub simulation</strong>
+              </div>
+              <div class="github-repo-bar">
+                <span>⌂ web-projects-template</span>
+                <span id="gitBranchBadge" class="branch-badge">main</span>
+              </div>
+
+              <div class="git-simulation-content">
+                <div class="git-activity-instructions">
+                  <p class="git-activity-index" id="gitActivityIndex">01 / HELLO WORLD</p>
+                  <h3 id="gitSimulatorTitle">Create Hello World</h3>
+                  <p id="gitActivityGoal"></p>
+                  <ol id="gitActivitySteps"></ol>
+                  <div class="git-diff-check">
+                    <strong>Check before continuing</strong>
+                    <p id="gitActivityCheck"></p>
+                  </div>
+                  <section class="git-level-quiz" id="gitLevelQuiz" aria-labelledby="gitLevelQuizTitle">
+                    <h4 id="gitLevelQuizTitle">Level quiz</h4>
+                    <p id="gitLevelQuizIntro">20 questions · score 16/20 or better</p>
+                    <button type="button" id="gitLevelQuizToggle" aria-controls="gitLevelQuizForm" aria-expanded="false">Take level quiz</button>
+                    <form id="gitLevelQuizForm" hidden>
+                      <button type="submit" id="gitLevelQuizSubmit">Check level answers</button>
+                      <p id="gitLevelQuizResult" role="status" aria-live="polite"></p>
+                    </form>
+                  </section>
+                </div>
+
+                <div class="git-simulation-side">
+                  <section class="git-practice-task" aria-labelledby="gitPracticeTaskTitle">
+                    <h4 id="gitPracticeTaskTitle">Try it in the simulation</h4>
+                    <p id="gitPracticeTaskPrompt"></p>
+                    <label class="sr-only" for="gitPracticeTaskChoice">Choose your action</label>
+                    <select id="gitPracticeTaskChoice"></select>
+                    <button type="button" id="gitPracticeTaskCheck">Check my choice</button>
+                    <p id="gitPracticeTaskStatus" role="status" aria-live="polite"></p>
+                  </section>
+                  <div class="git-sim-tabs" aria-label="GitHub simulation views">
+                    <button type="button" class="is-active" data-git-view="repo">Repository</button>
+                    <button type="button" data-git-view="branch">Branch &amp; commit</button>
+                    <button type="button" data-git-view="diff">Files changed</button>
+                    <button type="button" data-git-view="pages">Pages</button>
+                  </div>
+                  <div class="git-sim-view" id="gitRepoView">
+                    <label for="gitRepoName">Repository name</label>
+                    <input id="gitRepoName" type="text" value="hello-world" maxlength="100" />
+                    <label><input type="checkbox" id="gitAddReadme" /> Add a README file</label>
+                    <label><input type="checkbox" id="gitPrivateDetailsCheck" /> I confirmed the repository uses fictional, public-safe information</label>
+                    <button type="button" id="gitCreateRepoButton">Create repository</button>
+                    <p class="git-sim-status" id="gitRepoStatus" role="status" aria-live="polite">A repository is not a commit: create it first.</p>
+                  </div>
+                  <div class="git-sim-view" id="gitBranchView" hidden>
+                    <label for="gitBranchSelect">Branch</label>
+                    <select id="gitBranchSelect">
+                      <option value="main">main</option>
+                      <option value="practice-note">practice-note</option>
+                      <option value="readme-edits">readme-edits</option>
+                      <option value="publish-project">publish-project</option>
+                    </select>
+                    <button type="button" id="gitCreateBranchButton">Create branch</button>
+                    <p class="git-sim-status" id="gitBranchStatus" role="status" aria-live="polite">Create a repository before creating a branch.</p>
+                    <label for="gitCommitMessage">Commit message</label>
+                    <input id="gitCommitMessage" type="text" value="Add intro to README" maxlength="80" />
+                    <label for="gitCommitLine">README line</label>
+                    <input id="gitCommitLine" type="text" value="This is my fictional practice project." maxlength="100" />
+                    <button type="button" id="gitCommitButton">Commit to branch</button>
+                    <p class="git-sim-status" id="gitCommitStatus" role="status" aria-live="polite">Choose a branch, then make a small commit.</p>
+                  </div>
+
+                  <div class="git-sim-view" id="gitDiffView" hidden>
+                    <p class="diff-file-name">README.md</p>
+                    <pre class="diff-preview"><span class="diff-add">+ This is my fictional practice project.</span>
+<span>- This line should not be removed.</span></pre>
+                    <label><input type="checkbox" id="gitDiffSafe" /> I checked the diff and found no private information.</label>
+                    <button type="button" id="gitOpenPrButton">Open Pull Request</button>
+                  </div>
+
+                  <div class="git-sim-view" id="gitPagesView" hidden>
+                    <label for="gitProjectPublishSelect">Project to publish</label>
+                    <select id="gitProjectPublishSelect">
+                      <option value="00-lost-cat-poster">00 · Lost Cat Poster</option>
+                      <option value="01-my-portfolio">01 · My Portfolio</option>
+                      <option value="02-sell-me-something">02 · Sell Me Something</option>
+                      <option value="03-school-club-hub">03 · School Club Hub</option>
+                      <option value="04-event-website">04 · Event Website</option>
+                      <option value="05-local-travel-guide">05 · Local Travel Guide</option>
+                      <option value="06-cafe-menu-site">06 · Café Menu Site</option>
+                      <option value="07-how-to-learning-hub">07 · How-To Learning Hub</option>
+                      <option value="08-local-history-trail">08 · Local History Trail</option>
+                      <option value="09-wildlife-conservation">09 · Wildlife Conservation</option>
+                      <option value="10-class-newsletter">10 · Class Newsletter</option>
+                    </select>
+                    <div class="publish-checklist">
+                      <label><input type="checkbox" data-publish-step /> index.html exists</label>
+                      <label><input type="checkbox" data-publish-step /> CSS and image links are relative</label>
+                      <label><input type="checkbox" data-publish-step /> fictional information only</label>
+                      <label><input type="checkbox" data-publish-step /> Settings → Pages: main / root</label>
+                    </div>
+                    <button type="button" id="gitPublishButton" disabled>Publish project</button>
+                    <p class="git-sim-status" id="gitPublishStatus" role="status" aria-live="polite">0 of 11 project websites published.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="git-activity-actions">
+                <button type="button" id="gitPreviousActivity">← Previous</button>
+                <button type="button" id="gitActivityDone" aria-pressed="false">Mark activity done</button>
+                <button type="button" id="gitNextActivity">Next →</button>
+              </div>
+            </article>
+          </div>
+
+          <section class="git-integrated-quiz" aria-labelledby="gitIntegratedQuizTitle">
+            <p class="eyebrow"><span aria-hidden="true"></span> Final Git &amp; GitHub quiz · 20 questions</p>
+            <h3 id="gitIntegratedQuizTitle">Git &amp; GitHub Mastery Check</h3>
+            <p>Complete all 10 activities, then score 16/20 or better.</p>
+            <button type="button" id="gitIntegratedQuizToggle" aria-controls="gitIntegratedQuiz" aria-expanded="false" disabled>Complete all 10 activities to unlock the quiz</button>
+            <form class="stage-quiz" id="gitIntegratedQuiz" hidden>
+              <div class="quiz-heading">
+                <p class="eyebrow"><span aria-hidden="true"></span> Git &amp; GitHub · 20-question check</p>
+              </div>
+              <button class="quiz-submit" type="submit">Check Git &amp; GitHub answers</button>
+              <p class="quiz-result" id="gitIntegratedQuizResult" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="git-integrated-certificate" aria-labelledby="gitIntegratedCertificateTitle">
+            <div class="git-integrated-certificate-builder">
+              <p class="eyebrow"><span aria-hidden="true"></span> Git &amp; GitHub achievement</p>
+              <h3 id="gitIntegratedCertificateTitle">Git Master Certificate</h3>
+              <p>Complete all 10 activities and quizzes, publish all 11 HTML/CSS projects, and pass the final quiz to unlock.</p>
+              <label for="gitIntegratedName">Name on certificate</label>
+              <input id="gitIntegratedName" type="text" maxlength="60" placeholder="Enter your name" />
+              <button type="button" id="downloadIntegratedGitCertificate" disabled>Download certificate</button>
+              <p id="gitIntegratedStatus" role="status" aria-live="polite">0 of 10 activities done · 0 of 11 projects published.</p>
+            </div>
+            <div class="git-certificate-preview" id="gitIntegratedCertificatePreview" aria-label="Locked Git Master Certificate preview">
+              <p class="git-certificate-brand">BUILDWITHZAYN · GIT &amp; GITHUB</p>
+              <div class="git-certificate-seal" aria-hidden="true">&lt;/&gt;</div>
+              <h4>GIT MASTER</h4>
+              <p class="git-certificate-awarded">Certificate awarded to</p>
+              <strong class="git-certificate-recipient" id="gitIntegratedRecipient">Your name</strong>
+              <p class="git-certificate-copy">For completing all 10 Git activities and publishing 11 websites.</p>
+              <time id="gitIntegratedDate"></time>
+            </div>
+        </section>
+
+      </main>
+
+      <footer class="journey-footer web-creative-footer">
+        <a href="curriculum.html">← Back to the learning path</a>
+        <span>Project progress stays in this browser.</span>
+      </footer>
+    </div>
+    <script src="../js/web-creative.js"></script>
+    <script src="../js/creative-code-tracks.js"></script>
+  </body>
+</html>
