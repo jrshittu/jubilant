@@ -695,7 +695,7 @@ function initializeP5PaintStudio() {
     const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = `buildwithzayn-p5-paint-master-${safeName || "learner"}.svg`;
+    link.download = `tinydevstudio-p5-paint-master-${safeName || "learner"}.svg`;
     document.body.append(link);
     link.click();
     link.remove();

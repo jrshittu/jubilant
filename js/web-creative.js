@@ -769,7 +769,7 @@ const gitPracticeTasks = [
       const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
       const link = document.createElement("a");
       link.href = url;
-      link.download = `buildwithzayn-git-master-${safeName || "learner"}.svg`;
+      link.download = `tinydevstudio-git-master-${safeName || "learner"}.svg`;
       document.body.append(link);
       link.click();
       link.remove();
@@ -1498,7 +1498,7 @@ downloadCertificate.addEventListener("click", () => {
   const link = document.createElement("a");
   const safeName = learnerName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   link.href = downloadUrl;
-  link.download = `buildwithzayn-web-builder-${safeName || "learner"}.svg`;
+  link.download = `tinydevstudio-web-builder-${safeName || "learner"}.svg`;
   document.body.append(link);
   link.click();
   link.remove();

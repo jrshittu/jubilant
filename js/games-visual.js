@@ -968,7 +968,7 @@ downloadScratchJrBadge.addEventListener("click", () => {
   const link = document.createElement("a");
   const safeName = learnerName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   link.href = downloadUrl;
-  link.download = `buildwithzayn-scratchjr-story-creator-${safeName || "learner"}.svg`;
+  link.download = `tinydevstudio-scratchjr-story-creator-${safeName || "learner"}.svg`;
   document.body.append(link);
   link.click();
   link.remove();
@@ -1249,7 +1249,7 @@ downloadCanvaBadge.addEventListener("click", () => {
   const link = document.createElement("a");
   const safeName = learnerName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   link.href = downloadUrl;
-  link.download = `buildwithzayn-super-creator-${safeName || "learner"}.svg`;
+  link.download = `tinydevstudio-super-creator-${safeName || "learner"}.svg`;
   document.body.append(link);
   link.click();
   link.remove();
@@ -1526,7 +1526,7 @@ downloadGoogleSitesCertificate.addEventListener("click", () => {
   const link = document.createElement("a");
   const safeName = learnerName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   link.href = downloadUrl;
-  link.download = `buildwithzayn-web-master-${safeName || "learner"}.svg`;
+  link.download = `tinydevstudio-web-master-${safeName || "learner"}.svg`;
   document.body.append(link);
   link.click();
   link.remove();
@@ -1803,7 +1803,7 @@ downloadKoduCertificate.addEventListener("click", () => {
   const link = document.createElement("a");
   const safeName = learnerName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   link.href = downloadUrl;
-  link.download = `buildwithzayn-game-master-${safeName || "learner"}.svg`;
+  link.download = `tinydevstudio-game-master-${safeName || "learner"}.svg`;
   document.body.append(link);
   link.click();
   link.remove();
@@ -1960,7 +1960,7 @@ downloadScratchBadge.addEventListener("click", () => {
   const link = document.createElement("a");
   const safeName = learnerName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   link.href = downloadUrl;
-  link.download = `buildwithzayn-scratch-champion-${safeName || "junior-coder"}.svg`;
+  link.download = `tinydevstudio-scratch-champion-${safeName || "junior-coder"}.svg`;
   document.body.append(link);
   link.click();
   link.remove();

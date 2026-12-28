@@ -640,3 +640,20 @@ html[data-ui-mode="pro"] .home-hero h1 { font-size: clamp(4rem, 7vw, 6.7rem); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+img.brand-mark {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 13px;
+  background: none;
+  box-shadow: 0 8px 24px rgba(255, 91, 167, 0.22), 0 0 0 1px rgba(87, 234, 219, 0.22);
+  object-fit: contain;
+  transform: none;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+.brand:hover img.brand-mark {
+  filter: brightness(1.08) saturate(1.12);
+  transform: translateY(-2px) rotate(-3deg);
+}
