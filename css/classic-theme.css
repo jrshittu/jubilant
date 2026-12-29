@@ -1719,6 +1719,134 @@ footer,
   color: var(--scene-error) !important;
 }
 
+/* High-visibility falling letter and number tokens */
+#unitGameBox .letter-rain {
+  border: 2px solid var(--scene-border) !important;
+  background: var(--scene-surface-alt) !important;
+  box-shadow: none;
+}
+
+#unitGameBox .letter-rain.character-rescue-arena {
+  background: var(--scene-surface-alt) !important;
+}
+
+#unitGameBox .rain-cloud {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border: 1px solid var(--scene-border);
+  border-radius: 999px;
+  background: var(--scene-surface);
+  color: var(--scene-text) !important;
+  font-family: "DM Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+#unitGameBox .falling-fruit,
+:root[data-theme="dark"] #unitGameBox .falling-fruit {
+  border: 3px solid #26324d !important;
+  background: #fffdf5 !important;
+  color: #26324d !important;
+  box-shadow: 4px 5px 0 #c95d43 !important;
+  filter: none;
+  text-shadow: none;
+  transform: rotate(-4deg);
+}
+
+#unitGameBox .falling-character,
+:root[data-theme="dark"] #unitGameBox .falling-character {
+  border: 3px solid #26324d !important;
+  background: #fffdf5 !important;
+  box-shadow: 4px 5px 0 #66b56f !important;
+  color: #26324d !important;
+}
+
+#unitGameBox .fruit-icon,
+:root[data-theme="dark"] #unitGameBox .fruit-icon {
+  color: #26324d !important;
+  filter: none;
+  font-size: 27px;
+  line-height: 1;
+  text-shadow: none;
+}
+
+#unitGameBox .character-rescue-arena .fruit-icon,
+:root[data-theme="dark"] #unitGameBox .character-rescue-arena .fruit-icon {
+  font-size: 39px;
+}
+
+#unitGameBox .fruit-key,
+:root[data-theme="dark"] #unitGameBox .fruit-key {
+  min-width: 28px;
+  min-height: 24px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #26324d;
+  border-radius: 6px;
+  background: #f2cb67 !important;
+  color: #26324d !important;
+  font: 900 0.82rem "DM Mono", monospace;
+  line-height: 1;
+  text-shadow: none;
+  box-shadow: 2px 2px 0 rgba(38, 50, 77, 0.22);
+}
+
+#unitGameBox .home-row,
+:root[data-theme="dark"] #unitGameBox .home-row {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+#unitGameBox .home-row button,
+#unitGameBox .full-keyboard .game-key-row button,
+:root[data-theme="dark"] #unitGameBox .home-row button,
+:root[data-theme="dark"] #unitGameBox .full-keyboard .game-key-row button {
+  border: 2px solid #26324d !important;
+  background: #fffdf5 !important;
+  color: #26324d !important;
+  box-shadow: 2px 3px 0 rgba(38, 50, 77, 0.18) !important;
+  font-weight: 900;
+  opacity: 1;
+  text-shadow: none;
+}
+
+#unitGameBox .home-row button.bump,
+:root[data-theme="dark"] #unitGameBox .home-row button.bump {
+  background: #f2cb67 !important;
+  color: #26324d !important;
+}
+
+#unitGameBox .home-row button.key-hit,
+:root[data-theme="dark"] #unitGameBox .home-row button.key-hit {
+  border-color: #285f3a !important;
+  background: #bde4c5 !important;
+  color: #26324d !important;
+}
+
+#unitGameBox .rain-start,
+:root[data-theme="dark"] #unitGameBox .rain-start {
+  color: var(--scene-text) !important;
+}
+
+#unitGameBox .rain-start strong,
+:root[data-theme="dark"] #unitGameBox .rain-start strong {
+  color: var(--scene-text) !important;
+  text-shadow: none;
+}
+
+#unitGameBox .rain-start small,
+:root[data-theme="dark"] #unitGameBox .rain-start small {
+  color: var(--scene-muted) !important;
+  opacity: 1;
+}
+
 /* Games & Visual project browser */
 .journey-shell {
   background: var(--canvas) !important;
@@ -5151,6 +5279,14 @@ body:has(.topbar) {
 /* Exact Foundations stage selector cleanup */
 #practiceStages {
   border: 0 !important;
+  border-width: 0 !important;
+  border-style: none !important;
+  border-color: transparent !important;
+  outline: 0 !important;
+  outline-width: 0 !important;
+  outline-style: none !important;
+  outline-color: transparent !important;
+  box-shadow: none !important;
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
@@ -5159,7 +5295,11 @@ body:has(.topbar) {
 
 #practiceStages button,
 :root[data-theme="dark"] #practiceStages button {
-  border: 1px solid var(--scene-border) !important;
+  border: 0 !important;
+  border-width: 0 !important;
+  border-style: none !important;
+  outline: 0 !important;
+  box-shadow: none !important;
   background: var(--scene-surface) !important;
   color: var(--scene-text) !important;
   box-shadow: none !important;
@@ -5180,7 +5320,7 @@ body:has(.topbar) {
 
 #practiceStages button > span,
 :root[data-theme="dark"] #practiceStages button > span {
-  border: 1px solid var(--scene-border) !important;
+  border: 0 !important;
   background: var(--scene-surface-alt) !important;
   color: var(--scene-text) !important;
   opacity: 1;
@@ -5188,7 +5328,7 @@ body:has(.topbar) {
 
 #practiceStages button.active,
 :root[data-theme="dark"] #practiceStages button.active {
-  border: 2px solid var(--accent) !important;
+  border: 0 !important;
   background: var(--scene-accent-soft) !important;
   color: var(--scene-text) !important;
 }
@@ -5212,7 +5352,7 @@ body:has(.topbar) {
 
 #practiceStages button.complete,
 :root[data-theme="dark"] #practiceStages button.complete {
-  border-color: var(--scene-success) !important;
+  border: 0 !important;
   background: var(--scene-accent-soft) !important;
   color: var(--scene-success) !important;
 }
