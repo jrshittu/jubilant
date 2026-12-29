@@ -4796,3 +4796,442 @@ body {
     animation: none !important;
   }
 }
+
+/* Foundations final theme cleanup */
+.pages-foundations,
+.pages-foundations body,
+body:has(.topbar) {
+  --foundation-border: var(--line);
+}
+
+.topbar,
+.practice-hero,
+.station-section,
+.roadmap-section,
+.certificate-section {
+  border-color: var(--line) !important;
+}
+
+/* Keep structural lines, remove decorative separators that add visual noise. */
+.practice-hero {
+  border-bottom: 0 !important;
+}
+.station-section,
+.roadmap-section {
+  border-top: 0 !important;
+}
+.journey-footer,
+.topbar {
+  border-bottom: 1px solid var(--line) !important;
+}
+
+/* Foundation text: readable in both themes, including generated scenes. */
+.topbar,
+.topbar a,
+.topbar nav,
+.topbar nav a,
+.practice-label,
+.practice-hero,
+.hero-copy,
+.hero-copy p,
+.hero-copy h1,
+.practice-hero .eyebrow,
+.roadmap-score,
+.roadmap-score p,
+.roadmap-score span,
+.score-lines,
+.score-lines span,
+.score-lines strong,
+.station-section,
+.station-section h2,
+.unit-game-panel,
+.unit-game-panel h2,
+.unit-game-panel h3,
+.unit-game-panel h4,
+.game-header,
+.game-header span,
+.game-header strong,
+.game-instruction,
+.game-feedback,
+.game-setting,
+.game-setting span,
+.game-best,
+.game-time,
+.roadmap-section,
+.roadmap-section h2,
+.roadmap-note,
+.roadmap-card,
+.roadmap-card h3,
+.roadmap-card p,
+.roadmap-card li,
+.roadmap-card small,
+.roadmap-card .hours,
+.certificate-section,
+.certificate-builder,
+.certificate-builder p,
+.certificate-builder h2,
+.certificate-builder label {
+  color: var(--ink) !important;
+}
+
+.hero-copy > p:not(.eyebrow),
+.game-instruction,
+.game-feedback,
+.game-setting,
+.game-setting span,
+.game-best,
+.roadmap-note,
+.roadmap-card p,
+.roadmap-card li,
+.roadmap-card small,
+.roadmap-card .hours,
+.score-lines span,
+.badge-ring span,
+.certificate-builder > p:not(.eyebrow) {
+  color: var(--muted) !important;
+}
+
+.practice-hero h1 em,
+.game-time,
+.game-best strong,
+.game-score strong,
+.roadmap-card strong,
+.roadmap-card .week,
+.roadmap-card .hours.ready {
+  color: var(--accent) !important;
+}
+
+.topbar nav {
+  border: 1px solid var(--line) !important;
+  background: var(--panel) !important;
+  box-shadow: none;
+}
+
+.topbar nav a {
+  color: var(--muted) !important;
+}
+
+.topbar nav a.active {
+  border: 1px solid var(--accent) !important;
+  background: var(--accent) !important;
+  color: #fffaf3 !important;
+}
+
+.practice-label,
+.roadmap-score,
+.unit-game-panel,
+.roadmap-card,
+.certificate-builder,
+.certificate-preview,
+.practice-stages,
+.game-control-bar {
+  border: 1px solid var(--line) !important;
+  background: var(--panel) !important;
+  box-shadow: none !important;
+}
+
+.practice-stages {
+  border-radius: 6px !important;
+}
+
+.practice-stages button {
+  border: 1px solid var(--line) !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none !important;
+}
+
+.practice-stages button strong,
+.practice-stages button small,
+.practice-stages button > span {
+  color: var(--scene-text) !important;
+}
+
+.practice-stages button.active {
+  border: 2px solid var(--accent) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-text) !important;
+}
+
+.practice-stages button.active > span {
+  border: 1px solid var(--accent) !important;
+  background: var(--accent) !important;
+  color: #fffaf3 !important;
+}
+
+.practice-stages button.complete {
+  border-color: var(--scene-success) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-success) !important;
+}
+
+.practice-stages button.complete strong,
+.practice-stages button.complete small {
+  color: var(--scene-success) !important;
+}
+
+.game-control-bar {
+  border-radius: 6px !important;
+}
+
+.game-setting select,
+.game-control-buttons button,
+.roadmap-play,
+.unit-quiz-answer,
+.unit-order-item,
+.shortcut-answer,
+.simulation-controls button,
+.simulation-key,
+.simulation-window,
+.word-buddy-choice,
+.drawing-project,
+.drawing-tool,
+.simulation-menu-dropdown,
+.simulation-desktop-file,
+.clipboard-source,
+.clipboard-destination,
+.bug-empty-slot,
+.bug-code-block,
+.drag-folder,
+.mouse-context-menu,
+.mouse-scroll-area,
+.mouse-scroll-row,
+.mouse-scroll-target {
+  border-color: var(--scene-border) !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none !important;
+}
+
+.unit-game-box,
+.game-overlay,
+.stage-play-area,
+.unit-target-arena,
+.unit-quiz,
+.shortcut-activity,
+.shortcut-visual,
+.simulation-window,
+.bug-repair-lab,
+.drag-activity,
+.mouse-quest-activity,
+.mouse-quest-scene,
+.storyboard-scene,
+.word-rocket-stage,
+.badge-canvas,
+.drawing-challenge {
+  border-color: var(--scene-border) !important;
+  background: var(--scene-bg) !important;
+  color: var(--scene-text) !important;
+}
+
+.unit-game-box p,
+.unit-game-box span,
+.unit-game-box small,
+.unit-game-box strong,
+.unit-game-box h1,
+.unit-game-box h2,
+.unit-game-box h3,
+.unit-game-box h4,
+.unit-game-box label,
+.unit-game-box legend,
+.unit-game-box li,
+.unit-game-box kbd,
+.unit-game-box b {
+  color: var(--scene-text) !important;
+}
+
+.unit-game-box .game-feedback.success,
+.unit-game-box .success,
+.unit-game-box .correct,
+.unit-game-box .complete {
+  color: var(--scene-success) !important;
+}
+
+.unit-game-box .game-feedback.error,
+.unit-game-box .error,
+.unit-game-box .wrong-answer,
+.unit-game-box .incorrect {
+  color: var(--scene-error) !important;
+}
+
+.game-overlay {
+  background: var(--scene-surface) !important;
+}
+
+.game-overlay strong {
+  color: var(--scene-text) !important;
+  background: var(--scene-surface) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+
+.game-overlay > span:last-child,
+.stage-prompt,
+.unit-quiz .stage-prompt,
+.shortcut-question,
+.drag-instruction,
+.mouse-action-hint,
+.word-buddy-speech span,
+.word-fuel-label {
+  color: var(--scene-muted) !important;
+}
+
+.roadmap-card.locked {
+  border: 1px dashed var(--line) !important;
+  background: var(--scene-surface-alt) !important;
+  color: var(--scene-muted) !important;
+  box-shadow: none !important;
+  opacity: 0.72;
+}
+
+.roadmap-card.complete {
+  border: 2px solid var(--scene-success) !important;
+  background: var(--scene-surface) !important;
+  box-shadow: none !important;
+}
+
+.roadmap-card.complete .hours {
+  color: var(--scene-success) !important;
+}
+
+.roadmap-card.locked .hours,
+.roadmap-card.locked p,
+.roadmap-card.locked h3,
+.roadmap-card.locked li,
+.roadmap-card.locked small {
+  color: var(--scene-muted) !important;
+}
+
+.game-control-buttons button:disabled,
+.roadmap-play:disabled,
+.certificate-builder button:disabled,
+#printCertificate:disabled {
+  border: 1px solid var(--line) !important;
+  background: var(--scene-surface-alt) !important;
+  color: var(--scene-muted) !important;
+  opacity: 0.58;
+  box-shadow: none !important;
+}
+
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .practice-hero,
+:root[data-theme="dark"] .station-section,
+:root[data-theme="dark"] .roadmap-section,
+:root[data-theme="dark"] .certificate-section,
+:root[data-theme="dark"] .unit-game-panel,
+:root[data-theme="dark"] .roadmap-card,
+:root[data-theme="dark"] .roadmap-score,
+:root[data-theme="dark"] .certificate-builder,
+:root[data-theme="dark"] .certificate-preview {
+  background: var(--panel) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+
+:root[data-theme="dark"] .unit-game-box,
+:root[data-theme="dark"] .game-overlay,
+:root[data-theme="dark"] .stage-play-area,
+:root[data-theme="dark"] .unit-target-arena,
+:root[data-theme="dark"] .unit-quiz,
+:root[data-theme="dark"] .shortcut-activity,
+:root[data-theme="dark"] .shortcut-visual,
+:root[data-theme="dark"] .simulation-window,
+:root[data-theme="dark"] .bug-repair-lab,
+:root[data-theme="dark"] .drag-activity,
+:root[data-theme="dark"] .mouse-quest-activity,
+:root[data-theme="dark"] .mouse-quest-scene,
+:root[data-theme="dark"] .storyboard-scene,
+:root[data-theme="dark"] .word-rocket-stage,
+:root[data-theme="dark"] .badge-canvas,
+:root[data-theme="dark"] .drawing-challenge {
+  background: var(--scene-bg) !important;
+  color: var(--scene-text) !important;
+}
+
+/* Exact Foundations stage selector cleanup */
+#practiceStages {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+#practiceStages button,
+:root[data-theme="dark"] #practiceStages button {
+  border: 1px solid var(--scene-border) !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none !important;
+  opacity: 1;
+}
+
+#practiceStages button strong,
+:root[data-theme="dark"] #practiceStages button strong {
+  color: var(--scene-text) !important;
+  opacity: 1;
+}
+
+#practiceStages button small,
+:root[data-theme="dark"] #practiceStages button small {
+  color: var(--scene-muted) !important;
+  opacity: 1;
+}
+
+#practiceStages button > span,
+:root[data-theme="dark"] #practiceStages button > span {
+  border: 1px solid var(--scene-border) !important;
+  background: var(--scene-surface-alt) !important;
+  color: var(--scene-text) !important;
+  opacity: 1;
+}
+
+#practiceStages button.active,
+:root[data-theme="dark"] #practiceStages button.active {
+  border: 2px solid var(--accent) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-text) !important;
+}
+
+#practiceStages button.active strong,
+:root[data-theme="dark"] #practiceStages button.active strong {
+  color: var(--scene-text) !important;
+}
+
+#practiceStages button.active small,
+:root[data-theme="dark"] #practiceStages button.active small {
+  color: var(--scene-muted) !important;
+}
+
+#practiceStages button.active > span,
+:root[data-theme="dark"] #practiceStages button.active > span {
+  border: 1px solid var(--accent) !important;
+  background: var(--accent) !important;
+  color: #fffaf3 !important;
+}
+
+#practiceStages button.complete,
+:root[data-theme="dark"] #practiceStages button.complete {
+  border-color: var(--scene-success) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-success) !important;
+}
+
+#practiceStages button.complete strong,
+#practiceStages button.complete small,
+:root[data-theme="dark"] #practiceStages button.complete strong,
+:root[data-theme="dark"] #practiceStages button.complete small {
+  color: var(--scene-success) !important;
+}
+
+#practiceStages button.complete > span,
+:root[data-theme="dark"] #practiceStages button.complete > span {
+  border: 1px solid var(--scene-success) !important;
+  background: var(--scene-success) !important;
+  color: #fffaf3 !important;
+}
+
+#practiceStages button:disabled,
+:root[data-theme="dark"] #practiceStages button:disabled {
+  opacity: 0.48;
+}
