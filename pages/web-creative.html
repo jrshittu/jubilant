@@ -23,6 +23,8 @@
     <link rel="stylesheet" href="../css/curriculum.css" />
     <link rel="stylesheet" href="../css/games-visual.css" />
     <link rel="stylesheet" href="../css/web-creative.css" />
+    <link rel="stylesheet" href="../css/classic-theme.css" />
+    <link rel="stylesheet" href="../css/award-system.css" />
   </head>
   <body>
     <div class="journey-shell">
@@ -361,7 +363,7 @@ figure { margin: 20px 0; }</code></pre></div></div>
           <p>Choose an activity number to open its project. Use Previous and Next to move through the activities.</p>
           <div class="creative-track-progress" id="p5StudioProgress" role="status" aria-live="polite">0 of 10 activities complete · 0 quizzes passed.</div>
           <p id="p5StudioLoadStatus" class="creative-track-help" role="status" aria-live="polite">Loading p5.js activities…</p>
-          <p class="creative-track-help">Every activity has a 20-question quiz—open it with the button in that activity. The Paint Master certificate preview and final check are below the activities.</p>
+          <p class="creative-track-help">Every activity has a 20-question quiz—open it with the button in that activity. The Creative Coder certificate preview and final check are below the activities.</p>
           <p class="web-project-progress" id="p5StudioActivityLabel" aria-live="polite">01 / 10 · First Shapes</p>
           <nav class="project-nav web-project-nav" id="p5StudioNav" aria-label="p5.js painting activities" role="tablist"></nav>
           <div class="creative-track-projects" id="p5StudioProjects"></div>
@@ -370,7 +372,7 @@ figure { margin: 20px 0; }</code></pre></div></div>
             <button type="button" id="p5StudioNext">Next →</button>
           </div>
           <section class="creative-track-finale" aria-labelledby="p5StudioFinalTitle">
-            <h3 id="p5StudioFinalTitle">p5.js Paint Mastery Check</h3>
+            <h3 id="p5StudioFinalTitle">Creative Coder Final Check</h3>
             <p>Complete all ten activities and pass their quizzes to unlock the 20-question check. You need 16/20 to pass.</p>
             <button type="button" id="p5StudioFinalToggle" aria-controls="p5StudioFinalQuiz" aria-expanded="false" disabled>Complete all activities and quizzes to unlock</button>
             <form class="creative-track-quiz" id="p5StudioFinalQuiz" hidden>
@@ -380,14 +382,14 @@ figure { margin: 20px 0; }</code></pre></div></div>
           </section>
           <section class="creative-track-certificate" aria-labelledby="p5StudioCertificateTitle">
             <div class="creative-track-certificate-builder">
-              <h3 id="p5StudioCertificateTitle">p5.js Paint Master Certificate</h3>
+              <h3 id="p5StudioCertificateTitle">Creative Coder Certificate</h3>
               <p id="p5StudioCertificateInstructions">Finish all ten activities, pass each activity quiz, and pass the final check to unlock.</p>
               <label for="p5StudioCertificateName">Name on certificate</label>
               <input id="p5StudioCertificateName" maxlength="60" placeholder="Enter your name" />
               <button id="p5StudioCertificateDownload" type="button" disabled>Download certificate</button>
               <p id="p5StudioCertificateStatus" role="status" aria-live="polite">Complete activities, quizzes, and the final check to unlock.</p>
             </div>
-            <div class="creative-track-certificate-preview" id="p5StudioCertificatePreview" aria-label="Locked p5.js Paint Master Certificate preview">
+            <div class="creative-track-certificate-preview" id="p5StudioCertificatePreview" data-track="p5" aria-label="Locked Creative Coder Certificate preview">
               <p>BUILDWITHZAYN · p5.js PAINT STUDIO</p>
               <div class="creative-track-certificate-seal" aria-hidden="true">✦</div>
               <h4>PAINT MASTER</h4>
@@ -568,6 +570,7 @@ figure { margin: 20px 0; }</code></pre></div></div>
         <span>Project progress stays in this browser.</span>
       </footer>
     </div>
+    <script src="../js/classic-theme.js"></script>
     <script src="../js/web-creative.js"></script>
     <script src="../js/creative-code-tracks.js"></script>
   </body>

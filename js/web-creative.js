@@ -724,6 +724,14 @@ const gitPracticeTasks = [
     }
     if (integratedGitPreview) {
       integratedGitPreview.classList.toggle("is-unlocked", unlocked);
+      integratedGitPreview.dataset.awardActivity = "git";
+      integratedGitPreview.dataset.awardTier = unlocked
+        ? "master"
+        : gitIntegratedCompleted.size >= 8
+          ? "gold"
+          : gitIntegratedCompleted.size >= 5
+            ? "silver"
+            : "bronze";
       integratedGitPreview.setAttribute(
         "aria-label",
         `${unlocked ? "Unlocked" : "Locked"} Git Master Certificate preview`
@@ -1398,6 +1406,14 @@ function renderProgress() {
     day: "numeric",
   });
   certificatePreview.classList.toggle("is-unlocked", certificateUnlocked);
+  certificatePreview.dataset.awardActivity = "web";
+  certificatePreview.dataset.awardTier = certificateUnlocked
+    ? "master"
+    : completedCount >= 9
+      ? "gold"
+      : completedCount >= 6
+        ? "silver"
+        : "bronze";
   certificatePreview.setAttribute(
     "aria-label",
     certificateUnlocked ? "Web Builder Certificate preview" : "Locked Web Builder Certificate preview"

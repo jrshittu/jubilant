@@ -1,0 +1,4798 @@
+:root {
+  --ink: #20231f;
+  --muted: #555a53;
+  --canvas: #f3efe6;
+  --panel: #fbfaf5;
+  --line: rgba(32, 35, 31, 0.14);
+  --pink: #b64d32;
+  --cyan: #9e4028;
+  --yellow: #b64d32;
+  --orange: #b64d32;
+  --accent: #b64d32;
+  --accent-dark: #7d321f;
+  --navy: #20231f;
+  --cream: #f3efe6;
+  --paper: #fbfaf5;
+  --coral: #b64d32;
+  --scroll-progress-width: 0%;
+  --hero-offset: 0px;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --ink: #f3efe6;
+  --muted: #c1c2bb;
+  --canvas: #171915;
+  --panel: #22241f;
+  --line: rgba(243, 239, 230, 0.16);
+  --pink: #df8064;
+  --cyan: #df8064;
+  --yellow: #df8064;
+  --orange: #df8064;
+  --accent: #df8064;
+  --accent-dark: #ef9b82;
+  --navy: #f3efe6;
+  --cream: #171915;
+  --paper: #22241f;
+  --coral: #df8064;
+  color-scheme: dark;
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+
+body {
+  color: var(--ink) !important;
+  background: var(--canvas) !important;
+  font-family: "DM Sans", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent) !important;
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+.families-copy h2,
+.final-cta h2,
+.practice-hero h1,
+.journey-intro h1,
+.projects-intro h1 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+h1 em,
+.families-copy h2 em,
+.journey-intro h1 em,
+.practice-hero h1 em,
+.projects-intro h1 em {
+  color: var(--accent) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+}
+
+.scroll-progress {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  width: var(--scroll-progress-width);
+  height: 3px;
+  background: var(--accent);
+  pointer-events: none;
+  transition: width 80ms linear;
+}
+
+.site-header,
+.topbar,
+.journey-header {
+  border-bottom: 1px solid var(--line) !important;
+  background: rgba(243, 239, 230, 0.96) !important;
+  backdrop-filter: blur(14px);
+}
+
+.brand,
+.brand-mark,
+.journey-header nav a,
+.topbar nav a,
+.practice-label,
+.journey-footer,
+.journey-footer a {
+  color: var(--ink) !important;
+}
+
+.brand-mark,
+.topbar .brand-mark {
+  border: 1px solid var(--line) !important;
+  border-radius: 50%;
+  background: var(--panel) !important;
+  box-shadow: none !important;
+  transform: none;
+}
+
+.brand:hover,
+.brand:hover span,
+.journey-header nav a:hover,
+.journey-footer a:hover,
+.topbar nav a:hover {
+  color: var(--accent) !important;
+}
+
+.topbar nav a.active {
+  color: var(--accent) !important;
+}
+.topbar nav a.active::after {
+  background: var(--accent);
+}
+
+.nav-cta,
+.primary-link,
+.primary-button,
+.action-button,
+.journey-header nav .nav-cta {
+  border: 1px solid var(--accent) !important;
+  border-radius: 4px !important;
+  background: var(--accent) !important;
+  color: #fffaf3 !important;
+  box-shadow: none !important;
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.nav-cta:hover,
+.primary-link:hover,
+.primary-button:hover,
+.action-button:hover,
+.journey-header nav .nav-cta:hover {
+  background: var(--accent-dark) !important;
+  color: #fffaf3 !important;
+  filter: none;
+  transform: translateY(-2px);
+}
+
+.nav-cta span,
+.primary-link span,
+.primary-button span {
+  color: inherit;
+}
+
+.secondary-link,
+.text-link,
+.level-link,
+.project-choice,
+.project-detail-back,
+.platform-nav button,
+.scratchjr-project-tab,
+.web-tool-nav button {
+  color: var(--ink);
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.secondary-link {
+  border: 1px solid var(--line) !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+}
+.secondary-link:hover,
+.text-link:hover,
+.level-link:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  background: transparent;
+  transform: translateY(-1px);
+}
+
+.eyebrow,
+.eyebrow > span,
+.eyebrow > span:first-child,
+.section-heading .eyebrow,
+.card-index,
+.project-count strong,
+.project-choice-index,
+.path-number {
+  color: var(--accent) !important;
+}
+.eyebrow > span,
+.eyebrow > span:first-child {
+  border-radius: 0;
+  background: var(--accent) !important;
+  box-shadow: none;
+}
+
+.hero-description,
+.hero-proof,
+.hero-copy > p:not(.eyebrow),
+.section-heading > p,
+.update-card p,
+.foundation-card p,
+.family-points p,
+.families-copy > p:not(.eyebrow),
+.level-card p,
+.level-label,
+.project-choice-type,
+.projects-intro > p:not(.eyebrow),
+.roadmap-note,
+.creative-track-help,
+.creative-track-card > p,
+.creative-track-finale > p,
+.creative-track-certificate-builder > p,
+.creative-track-project-status,
+.creative-track-quiz-result,
+.creative-track-feedback,
+.project-detail p {
+  color: var(--muted) !important;
+}
+
+.hero-proof strong,
+.update-meta time,
+.update-tag,
+.live-pill,
+.stage-number,
+.finish-note,
+.path-step b,
+.project-copy > span,
+.family-points article > span,
+.family-points article:nth-child(n) > span,
+.level-start .level-number,
+.level-start .level-label,
+.level-link,
+.tool-list li,
+.level-start .tool-list li {
+  color: var(--accent) !important;
+}
+
+.update-card,
+.foundation-card,
+.family-points article,
+.path-step,
+.student-project,
+.level-card,
+.roadmap-score,
+.unit-game-panel,
+.roadmap-card,
+.station-section,
+.project-card,
+.creative-track-panel,
+.creative-track-card,
+.creative-track-finale,
+.creative-track-certificate {
+  border: 1px solid var(--line) !important;
+  border-radius: 3px !important;
+  background: var(--panel) !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+}
+
+.update-featured,
+.foundation-main,
+.finale-card,
+.path-start,
+.level-start,
+.level-card:nth-child(n) {
+  border-color: rgba(182, 77, 50, 0.32) !important;
+  background: #f8f3e8 !important;
+}
+
+.update-card::after,
+.level-card::after,
+.journey-shell::before {
+  display: none;
+}
+
+.update-card h3,
+.foundation-card h3,
+.project-copy h3,
+.family-points h3,
+.path-step strong,
+.level-card h2,
+.roadmap-card h3,
+.station-section h2,
+.project-card h3,
+.creative-track-card h3,
+.creative-track-finale h3,
+.creative-track-certificate h3 {
+  color: var(--ink) !important;
+}
+
+.update-card a,
+.foundation-main a,
+.project-copy a,
+.scratch-link,
+.level-link,
+.text-link {
+  color: var(--accent) !important;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.update-card a:hover,
+.foundation-main a:hover,
+.project-copy a:hover,
+.scratch-link:hover,
+.level-link:hover,
+.text-link:hover {
+  color: var(--accent-dark) !important;
+}
+
+.update-card,
+.foundation-card,
+.path-step,
+.student-project,
+.level-card,
+.roadmap-card,
+.project-card {
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.update-card:hover,
+.foundation-card:hover,
+.path-step:hover,
+.student-project:hover,
+.level-card:hover,
+.roadmap-card:hover,
+.project-card:hover {
+  border-color: rgba(182, 77, 50, 0.5) !important;
+  box-shadow: 0 14px 34px rgba(54, 48, 38, 0.08) !important;
+  transform: translateY(-4px);
+}
+
+.update-tag,
+.live-pill,
+.stage-number,
+.level-number,
+.tool-list li,
+.level-start .tool-list li,
+.game-tag,
+.platform-nav button,
+.scratchjr-project-tab,
+.web-tool-nav button {
+  border: 1px solid var(--line) !important;
+  border-radius: 3px;
+  background: transparent !important;
+  color: var(--accent) !important;
+}
+
+.platform-nav,
+.scratchjr-project-nav,
+.web-tool-nav {
+  border: 1px solid var(--line) !important;
+  border-radius: 3px !important;
+  background: var(--panel) !important;
+}
+
+.platform-nav button:hover,
+.platform-nav button[aria-selected="true"],
+.scratchjr-project-tab:hover,
+.scratchjr-project-tab[aria-selected="true"],
+.web-tool-nav button:hover,
+.web-tool-nav button[aria-selected="true"] {
+  border-color: var(--accent) !important;
+  background: rgba(182, 77, 50, 0.08) !important;
+  color: var(--accent-dark) !important;
+}
+
+.project-choice:hover,
+.project-choice[aria-expanded="true"] {
+  border-color: var(--accent) !important;
+  background: rgba(182, 77, 50, 0.07) !important;
+  color: var(--ink) !important;
+  transform: translateY(-2px);
+}
+
+.project-detail {
+  border: 1px solid var(--line) !important;
+  border-radius: 3px !important;
+  background: var(--panel) !important;
+}
+
+.project-detail-back,
+.scratchjr-project-tab,
+.platform-nav button,
+.web-tool-nav button,
+.creative-track-panel button,
+.quiz-submit,
+.quiz-action,
+.game-control-buttons button,
+.practice-stages button,
+.roadmap-card button {
+  border: 1px solid var(--line) !important;
+  border-radius: 4px !important;
+  background: var(--panel) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+}
+
+.project-detail-back:hover,
+.creative-track-panel button:hover,
+.quiz-submit:hover,
+.quiz-action:hover,
+.game-control-buttons button:hover,
+.practice-stages button:hover,
+.practice-stages button.active,
+.roadmap-card button:hover {
+  border-color: var(--accent) !important;
+  background: rgba(182, 77, 50, 0.08) !important;
+  color: var(--accent-dark) !important;
+}
+
+.creative-track-panel .creative-track-quiz-toggle,
+.creative-track-panel #p5StudioFinalToggle,
+.creative-track-stage,
+.creative-track-concept,
+.creative-track-progress,
+.creative-track-card summary {
+  border-color: var(--accent) !important;
+  background: transparent !important;
+  color: var(--accent) !important;
+}
+
+.creative-track-card pre,
+.quiz-question,
+.git-code-block,
+.project-detail pre {
+  border: 1px solid var(--line) !important;
+  background: #ece7da !important;
+  color: var(--ink) !important;
+}
+
+.creative-track-certificate-preview,
+.completion-certificate,
+.google-sites-certificate-preview,
+.kodu-certificate-preview,
+.scratch-badge-preview,
+.scratchjr-badge-preview,
+.canva-badge-preview,
+.scratch-badge-certificate,
+.git-certificate-preview {
+  border: 1px solid var(--line) !important;
+  border-radius: 3px !important;
+  background: #fbfaf5 !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+}
+
+.creative-track-certificate-preview *,
+.completion-certificate *,
+.google-sites-certificate-preview *,
+.kodu-certificate-preview *,
+.scratch-badge-preview *,
+.scratchjr-badge-preview *,
+.canva-badge-preview *,
+.scratch-badge-certificate *,
+.git-certificate-preview * {
+  color: var(--ink) !important;
+  text-shadow: none !important;
+}
+
+.practice-hero,
+.projects-intro,
+.journey-intro {
+  background: transparent !important;
+  border-bottom: 1px solid var(--line);
+}
+
+.practice-hero {
+  min-height: 520px;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(182, 77, 50, 0.08), transparent 18rem),
+    var(--canvas) !important;
+}
+
+.practice-hero h1 {
+  color: var(--ink);
+  letter-spacing: -0.045em;
+}
+
+.practice-hero h1 em {
+  letter-spacing: -0.02em;
+}
+
+.roadmap-score,
+.badge-ring,
+.station-section,
+.roadmap-section,
+.certificate-section {
+  background: var(--panel) !important;
+}
+
+.roadmap-score {
+  box-shadow: 12px 12px 0 rgba(182, 77, 50, 0.08) !important;
+  transform: none;
+}
+
+.badge-ring,
+.finale-medal,
+.certificate-medal {
+  border: 1px solid var(--accent) !important;
+  background: transparent !important;
+  color: var(--accent) !important;
+  box-shadow: none !important;
+}
+
+.station-section,
+.roadmap-section,
+.certificate-section {
+  border-top: 1px solid var(--line);
+  color: var(--ink) !important;
+}
+
+.game-control-bar,
+.game-header,
+.practice-stages,
+.roadmap-card,
+.score-lines > div {
+  border-color: var(--line) !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+}
+
+.game-lives,
+.game-score,
+.game-time,
+.game-best,
+.game-instruction,
+.game-feedback,
+.roadmap-card p,
+.roadmap-card small {
+  color: var(--muted) !important;
+}
+
+.game-score strong,
+.game-lives strong,
+.game-time,
+.game-best strong,
+.roadmap-card strong {
+  color: var(--accent) !important;
+}
+
+.fadhil-project .project-art,
+.aqilah-project .project-art {
+  filter: saturate(0.65) contrast(0.92);
+}
+
+.fadhil-project .project-art { background: linear-gradient(145deg, #67766c, #9aa58c) !important; }
+.aqilah-project .project-art { background: linear-gradient(145deg, #8d5b48, #bc8b67) !important; }
+
+.project-art > i { color: #fffaf2 !important; }
+
+.final-cta {
+  border: 1px solid rgba(32, 35, 31, 0.15) !important;
+  border-radius: 3px !important;
+  background: #232620 !important;
+  color: #fffaf2 !important;
+}
+.final-cta > p,
+.final-cta h2 {
+  color: #fffaf2 !important;
+}
+.final-cta .primary-link {
+  border-color: #fffaf2 !important;
+  background: #fffaf2 !important;
+  color: #232620 !important;
+}
+.final-cta .primary-link:hover {
+  background: #e8dfcf !important;
+  color: #232620 !important;
+}
+
+footer,
+.journey-footer {
+  border-top: 1px solid var(--line) !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--reveal-index, 0) * 80ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.hero-art.reveal { transform: translateY(calc(var(--hero-offset) + 22px)); }
+.hero-art.reveal.is-visible { transform: translateY(var(--hero-offset)); }
+
+@media (max-width: 760px) {
+  .journey-header nav { gap: 12px; }
+  .journey-header nav a { font-size: 0.68rem; }
+  .practice-hero { min-height: auto; }
+  .roadmap-score { transform: none; }
+  .hero-art.reveal { transform: translateY(22px); }
+  .hero-art.reveal.is-visible { transform: translateY(0); }
+  .update-card,
+  .foundation-card,
+  .path-step,
+  .student-project,
+  .level-card {
+    transform: none;
+  }
+}
+
+/* Progressive, activity-specific classic achievement tiers */
+[data-award-tier="bronze"],
+[data-award-tier="silver"],
+[data-award-tier="gold"],
+[data-award-tier="master"] {
+  transition: border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+[data-award-tier="bronze"] {
+  border-color: #9a704f !important;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(154, 112, 79, 0.10), transparent 38%),
+    #fffdf7 !important;
+  box-shadow:
+    inset 0 0 0 5px #fffdf7,
+    inset 0 0 0 7px #b78b63,
+    5px 6px 0 rgba(39, 41, 74, 0.12) !important;
+}
+
+[data-award-tier="silver"] {
+  border-color: #65758b !important;
+  background:
+    linear-gradient(135deg, rgba(183, 193, 206, 0.22), transparent 38%),
+    radial-gradient(circle at 50% 20%, rgba(93, 112, 214, 0.10), transparent 42%),
+    #fffdf7 !important;
+  box-shadow:
+    inset 0 0 0 5px #fffdf7,
+    inset 0 0 0 7px #9caabd,
+    inset 0 0 0 11px #e8edf2,
+    6px 7px 0 rgba(39, 41, 74, 0.14) !important;
+}
+
+[data-award-tier="gold"] {
+  border-color: #9a7628 !important;
+  background:
+    linear-gradient(135deg, rgba(246, 200, 75, 0.28), transparent 42%),
+    radial-gradient(circle at 50% 18%, rgba(246, 200, 75, 0.18), transparent 34%),
+    #fffaf0 !important;
+  box-shadow:
+    inset 0 0 0 5px #fffaf0,
+    inset 0 0 0 7px #d1ad48,
+    inset 0 0 0 11px #f1df9d,
+    7px 8px 0 rgba(39, 41, 74, 0.16) !important;
+}
+
+[data-award-tier="master"] {
+  border-color: #27294a !important;
+  background:
+    radial-gradient(circle at 50% 8%, rgba(246, 200, 75, 0.30), transparent 28%),
+    linear-gradient(135deg, rgba(93, 112, 214, 0.08), transparent 48%),
+    #fffdf7 !important;
+  box-shadow:
+    inset 0 0 0 5px #fffdf7,
+    inset 0 0 0 7px #27294a,
+    inset 0 0 0 12px #d1ad48,
+    inset 0 0 0 14px #27294a,
+    9px 10px 0 rgba(39, 41, 74, 0.18) !important;
+}
+
+[data-award-tier="bronze"] .scratch-badge-medal,
+[data-award-tier="bronze"] .scratchjr-master-seal,
+[data-award-tier="bronze"] .canva-award-seal,
+[data-award-tier="bronze"] .google-sites-certificate-seal,
+[data-award-tier="bronze"] .kodu-certificate-seal,
+[data-award-tier="bronze"] .web-certificate-seal,
+[data-award-tier="bronze"] .git-certificate-seal,
+[data-award-tier="bronze"] .creative-track-certificate-seal,
+[data-award-tier="bronze"] .certificate-medal {
+  border-color: #9a704f !important;
+  background: linear-gradient(145deg, #d0a17a, #9a704f) !important;
+}
+
+[data-award-tier="silver"] .scratch-badge-medal,
+[data-award-tier="silver"] .scratchjr-master-seal,
+[data-award-tier="silver"] .canva-award-seal,
+[data-award-tier="silver"] .google-sites-certificate-seal,
+[data-award-tier="silver"] .kodu-certificate-seal,
+[data-award-tier="silver"] .web-certificate-seal,
+[data-award-tier="silver"] .git-certificate-seal,
+[data-award-tier="silver"] .creative-track-certificate-seal,
+[data-award-tier="silver"] .certificate-medal {
+  border-color: #65758b !important;
+  background: linear-gradient(145deg, #edf1f4, #9caabd 58%, #65758b) !important;
+}
+
+[data-award-tier="gold"] .scratch-badge-medal,
+[data-award-tier="gold"] .scratchjr-master-seal,
+[data-award-tier="gold"] .canva-award-seal,
+[data-award-tier="gold"] .google-sites-certificate-seal,
+[data-award-tier="gold"] .kodu-certificate-seal,
+[data-award-tier="gold"] .web-certificate-seal,
+[data-award-tier="gold"] .git-certificate-seal,
+[data-award-tier="gold"] .creative-track-certificate-seal,
+[data-award-tier="gold"] .certificate-medal {
+  border-color: #9a7628 !important;
+  background: linear-gradient(145deg, #fff1a8, #d4aa3a 58%, #9a7628) !important;
+}
+
+[data-award-tier="master"] .scratch-badge-medal,
+[data-award-tier="master"] .scratchjr-master-seal,
+[data-award-tier="master"] .canva-award-seal,
+[data-award-tier="master"] .google-sites-certificate-seal,
+[data-award-tier="master"] .kodu-certificate-seal,
+[data-award-tier="master"] .web-certificate-seal,
+[data-award-tier="master"] .git-certificate-seal,
+[data-award-tier="master"] .creative-track-certificate-seal,
+[data-award-tier="master"] .certificate-medal {
+  border-color: #27294a !important;
+  background:
+    radial-gradient(circle at 35% 28%, #fff4a6 0 7%, transparent 8%),
+    linear-gradient(145deg, #f6c84b 0 38%, #e66a50 39% 68%, #5d70d6 69%) !important;
+  box-shadow:
+    0 0 0 5px #fffdf7,
+    0 0 0 7px #27294a,
+    0 0 0 11px #d1ad48,
+    5px 6px 0 rgba(39, 41, 74, 0.16) !important;
+}
+
+[data-award-activity="scratchjr"] {
+  --activity-accent: #547b55;
+  --activity-soft: #e5ede1;
+}
+[data-award-activity="scratch"],
+[data-award-activity="foundations"] {
+  --activity-accent: #c05c3f;
+  --activity-soft: #f4dfd6;
+}
+[data-award-activity="canva"] {
+  --activity-accent: #8a4e78;
+  --activity-soft: #eee2ea;
+}
+[data-award-activity="google-sites"] {
+  --activity-accent: #4a7587;
+  --activity-soft: #dde9ed;
+}
+[data-award-activity="kodu"] {
+  --activity-accent: #5d7040;
+  --activity-soft: #e7eddd;
+}
+[data-award-activity="git"] {
+  --activity-accent: #4f6688;
+  --activity-soft: #e1e7ef;
+}
+[data-award-activity="web"] {
+  --activity-accent: #5d70d6;
+  --activity-soft: #e4e7f7;
+}
+
+[data-award-activity] .certificate-kicker,
+[data-award-activity] .scratch-badge-kicker,
+[data-award-activity] .scratchjr-badge-kicker,
+[data-award-activity] .canva-badge-kicker,
+[data-award-activity] .google-sites-certificate-kicker,
+[data-award-activity] .kodu-certificate-kicker,
+[data-award-activity] .git-certificate-kicker,
+[data-award-activity] .web-certificate-kicker {
+  color: var(--activity-accent) !important;
+}
+
+[data-award-activity] .certificate-recipient,
+[data-award-activity] .scratch-badge-recipient,
+[data-award-activity] .scratchjr-badge-recipient,
+[data-award-activity] .canva-badge-recipient,
+[data-award-activity] .google-sites-certificate-recipient,
+[data-award-activity] .kodu-certificate-recipient,
+[data-award-activity] .git-certificate-recipient,
+[data-award-activity] .web-certificate-recipient,
+[data-award-activity] .creative-track-certificate-preview strong {
+  border-bottom-color: var(--activity-accent) !important;
+  color: var(--activity-accent) !important;
+}
+
+/* Final polished award presentation */
+.certificate-preview,
+.scratch-badge-preview,
+.scratchjr-master-award,
+.canva-award,
+.google-sites-certificate,
+.kodu-certificate,
+.creative-track-certificate,
+.git-integrated-certificate,
+.web-certificate {
+  padding: 14px !important;
+  border: 1px solid #d8d1bd !important;
+  border-radius: 12px !important;
+  background: #efeadc !important;
+  box-shadow: 0 12px 30px rgba(39, 41, 74, 0.10) !important;
+}
+
+.completion-certificate,
+.junior-coder-badge,
+.scratchjr-master-preview,
+.canva-award-preview,
+.google-sites-certificate-preview,
+.kodu-certificate-preview,
+.creative-track-certificate-preview,
+.git-certificate-preview,
+.web-certificate-preview {
+  width: 100%;
+  min-height: 430px;
+  aspect-ratio: 1.42 / 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 38px 44px 34px !important;
+  overflow: hidden;
+  border: 10px solid #f2ead2 !important;
+  border-radius: 5px !important;
+  outline: 2px solid #26324d;
+  outline-offset: -18px;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(93, 112, 214, 0.10) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 14%, rgba(230, 106, 80, 0.10) 0 2px, transparent 3px),
+    linear-gradient(145deg, rgba(246, 200, 75, 0.08), transparent 38%),
+    #fffaf0 !important;
+  background-size: 28px 28px, 28px 28px, auto, auto !important;
+  color: #26324d !important;
+  text-align: center;
+  box-shadow: 0 12px 24px rgba(39, 41, 74, 0.16) !important;
+}
+
+.completion-certificate::before,
+.completion-certificate::after,
+.junior-coder-badge::before,
+.junior-coder-badge::after,
+.scratchjr-master-preview::before,
+.scratchjr-master-preview::after,
+.canva-award-preview::before,
+.canva-award-preview::after,
+.google-sites-certificate-preview::before,
+.google-sites-certificate-preview::after,
+.kodu-certificate-preview::before,
+.kodu-certificate-preview::after,
+.creative-track-certificate-preview::before,
+.creative-track-certificate-preview::after,
+.git-certificate-preview::before,
+.git-certificate-preview::after,
+.web-certificate-preview::before,
+.web-certificate-preview::after {
+  content: none !important;
+  display: none !important;
+}
+
+.completion-certificate *,
+.junior-coder-badge *,
+.scratchjr-master-preview *,
+.canva-award-preview *,
+.google-sites-certificate-preview *,
+.kodu-certificate-preview *,
+.creative-track-certificate-preview *,
+.git-certificate-preview *,
+.web-certificate-preview * {
+  text-shadow: none !important;
+}
+
+.certificate-frame {
+  width: 100%;
+  min-height: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 7px;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  text-align: center;
+}
+
+.certificate-brand,
+.scratch-badge-brand,
+.scratchjr-badge-brand,
+.canva-badge-brand,
+.google-sites-certificate-brand,
+.kodu-certificate-brand,
+.git-certificate-brand,
+.web-certificate-brand,
+.creative-track-certificate-preview p {
+  margin: 0 0 2px !important;
+  color: #26324d !important;
+  font: 900 0.64rem "DM Mono", monospace !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase;
+}
+
+.certificate-kicker,
+.scratch-badge-kicker,
+.scratchjr-badge-kicker,
+.canva-badge-kicker,
+.google-sites-certificate-kicker,
+.kodu-certificate-kicker,
+.git-certificate-kicker,
+.web-certificate-kicker {
+  margin: 2px 0 0 !important;
+  color: #6f5a32 !important;
+  font: 900 0.58rem "DM Mono", monospace !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase;
+}
+
+.completion-certificate h3,
+.junior-coder-badge h3,
+.scratchjr-master-preview h4,
+.canva-award-preview h4,
+.google-sites-certificate-preview h4,
+.kodu-certificate-preview h4,
+.creative-track-certificate-preview h4,
+.git-certificate-preview h4,
+.web-certificate-preview h3 {
+  max-width: 18ch;
+  margin: 0 0 2px !important;
+  color: #26324d !important;
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-size: clamp(2rem, 4vw, 3.15rem) !important;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+}
+
+.certificate-awarded,
+.scratch-badge-awarded,
+.scratchjr-badge-awarded,
+.canva-badge-awarded,
+.google-sites-certificate-awarded,
+.kodu-certificate-awarded,
+.git-certificate-awarded,
+.web-certificate-awarded,
+.creative-track-certificate-preview span {
+  margin: 5px 0 0 !important;
+  color: #696d66 !important;
+  font-size: 0.68rem !important;
+  font-weight: 700;
+}
+
+.certificate-recipient,
+.scratch-badge-recipient,
+.scratchjr-badge-recipient,
+.canva-badge-recipient,
+.google-sites-certificate-recipient,
+.kodu-certificate-recipient,
+.git-certificate-recipient,
+.web-certificate-recipient,
+.creative-track-certificate-preview strong {
+  min-width: min(72%, 420px);
+  margin: 0 !important;
+  padding: 3px 18px 7px;
+  border: 0;
+  border-bottom: 2px solid #26324d;
+  color: var(--activity-accent, #843821) !important;
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem) !important;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.certificate-copy,
+.scratch-badge-copy,
+.scratchjr-badge-copy,
+.canva-badge-copy,
+.google-sites-certificate-copy,
+.kodu-certificate-copy,
+.git-certificate-copy,
+.web-certificate-copy,
+.creative-track-certificate-copy {
+  max-width: 58ch;
+  margin: 4px auto 0 !important;
+  color: #4f544d !important;
+  font-size: 0.68rem !important;
+  line-height: 1.55 !important;
+}
+
+.certificate-footer,
+.scratch-badge-date,
+.scratchjr-badge-date,
+.canva-badge-date,
+.google-sites-certificate-date,
+.kodu-certificate-date,
+.git-certificate-preview time,
+.web-certificate-date,
+.creative-track-certificate-preview time {
+  width: min(82%, 480px);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid #cfc5a6;
+  color: #696d66 !important;
+  font: 700 0.58rem "DM Mono", monospace !important;
+}
+
+.certificate-medal,
+.scratch-badge-medal,
+.scratchjr-master-seal,
+.canva-award-seal,
+.google-sites-certificate-seal,
+.kodu-certificate-seal,
+.web-certificate-seal,
+.git-certificate-seal,
+.creative-track-certificate-seal {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  margin: 0 0 2px !important;
+  border: 3px solid #26324d !important;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f7d77a 0 42%, #d29a3a 43% 68%, #6e7eb5 69%) !important;
+  color: #26324d !important;
+  box-shadow:
+    0 0 0 5px #fffaf0,
+    0 0 0 7px #26324d,
+    5px 6px 0 rgba(39, 41, 74, 0.14) !important;
+  animation: none !important;
+}
+
+.certificate-medal::before,
+.certificate-medal::after,
+.scratch-badge-medal::before,
+.scratch-badge-medal::after {
+  content: none !important;
+  display: none !important;
+}
+
+.certificate-medal > span,
+.certificate-medal > strong,
+.certificate-medal > small,
+.scratch-badge-medal > span,
+.scratch-badge-medal > strong,
+.scratch-badge-medal > small {
+  color: #26324d !important;
+  text-shadow: none !important;
+}
+
+/* Distinct parchment tiers */
+[data-award-tier="bronze"] {
+  border-color: #a17a54 !important;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(161, 122, 84, 0.12), transparent 38%),
+    #fffaf0 !important;
+}
+
+[data-award-tier="silver"] {
+  border-color: #68768a !important;
+  background:
+    linear-gradient(135deg, rgba(163, 177, 194, 0.16), transparent 42%),
+    #fffaf5 !important;
+}
+
+[data-award-tier="gold"] {
+  border-color: #9a7628 !important;
+  background:
+    linear-gradient(135deg, rgba(218, 177, 82, 0.18), transparent 42%),
+    radial-gradient(circle at 50% 18%, rgba(246, 200, 75, 0.14), transparent 32%),
+    #fffaf0 !important;
+}
+
+[data-award-tier="master"] {
+  border-color: #26324d !important;
+  background:
+    radial-gradient(circle at 50% 14%, rgba(246, 200, 75, 0.20), transparent 28%),
+    linear-gradient(135deg, rgba(93, 112, 214, 0.08), transparent 46%),
+    #fffaf0 !important;
+  box-shadow:
+    0 0 0 5px #26324d,
+    0 0 0 7px #d2ad57,
+    0 16px 34px rgba(39, 41, 74, 0.18) !important;
+}
+
+[data-award-tier="bronze"] .certificate-medal,
+[data-award-tier="bronze"] .scratch-badge-medal,
+[data-award-tier="bronze"] .scratchjr-master-seal,
+[data-award-tier="bronze"] .canva-award-seal,
+[data-award-tier="bronze"] .google-sites-certificate-seal,
+[data-award-tier="bronze"] .kodu-certificate-seal,
+[data-award-tier="bronze"] .web-certificate-seal,
+[data-award-tier="bronze"] .git-certificate-seal,
+[data-award-tier="bronze"] .creative-track-certificate-seal {
+  background: linear-gradient(145deg, #d8b184, #9a704f) !important;
+  border-color: #7d5a3d !important;
+}
+
+[data-award-tier="silver"] .certificate-medal,
+[data-award-tier="silver"] .scratch-badge-medal,
+[data-award-tier="silver"] .scratchjr-master-seal,
+[data-award-tier="silver"] .canva-award-seal,
+[data-award-tier="silver"] .google-sites-certificate-seal,
+[data-award-tier="silver"] .kodu-certificate-seal,
+[data-award-tier="silver"] .web-certificate-seal,
+[data-award-tier="silver"] .git-certificate-seal,
+[data-award-tier="silver"] .creative-track-certificate-seal {
+  background: linear-gradient(145deg, #eef1f4, #9daabd 58%, #68768a) !important;
+  border-color: #68768a !important;
+}
+
+[data-award-tier="gold"] .certificate-medal,
+[data-award-tier="gold"] .scratch-badge-medal,
+[data-award-tier="gold"] .scratchjr-master-seal,
+[data-award-tier="gold"] .canva-award-seal,
+[data-award-tier="gold"] .google-sites-certificate-seal,
+[data-award-tier="gold"] .kodu-certificate-seal,
+[data-award-tier="gold"] .web-certificate-seal,
+[data-award-tier="gold"] .git-certificate-seal,
+[data-award-tier="gold"] .creative-track-certificate-seal {
+  background: linear-gradient(145deg, #fff1a6, #d2aa45 58%, #9a7628) !important;
+  border-color: #9a7628 !important;
+}
+
+[data-award-tier="master"] .certificate-medal,
+[data-award-tier="master"] .scratch-badge-medal,
+[data-award-tier="master"] .scratchjr-master-seal,
+[data-award-tier="master"] .canva-award-seal,
+[data-award-tier="master"] .google-sites-certificate-seal,
+[data-award-tier="master"] .kodu-certificate-seal,
+[data-award-tier="master"] .web-certificate-seal,
+[data-award-tier="master"] .git-certificate-seal,
+[data-award-tier="master"] .creative-track-certificate-seal {
+  background: linear-gradient(145deg, #26324d 0 42%, #5d70d6 43% 68%, #d2ad57 69%) !important;
+  border-color: #26324d !important;
+  color: #fffaf0 !important;
+  box-shadow:
+    0 0 0 5px #fffaf0,
+    0 0 0 7px #26324d,
+    0 0 0 11px #d2ad57,
+    5px 6px 0 rgba(39, 41, 74, 0.16) !important;
+}
+
+[data-award-tier="master"] .certificate-medal *,
+[data-award-tier="master"] .scratch-badge-medal *,
+[data-award-tier="master"] .scratchjr-master-seal,
+[data-award-tier="master"] .canva-award-seal,
+[data-award-tier="master"] .google-sites-certificate-seal,
+[data-award-tier="master"] .kodu-certificate-seal,
+[data-award-tier="master"] .web-certificate-seal,
+[data-award-tier="master"] .git-certificate-seal,
+[data-award-tier="master"] .creative-track-certificate-seal {
+  color: #fffaf0 !important;
+}
+
+@media (max-width: 760px) {
+  .completion-certificate,
+  .junior-coder-badge,
+  .scratchjr-master-preview,
+  .canva-award-preview,
+  .google-sites-certificate-preview,
+  .kodu-certificate-preview,
+  .creative-track-certificate-preview,
+  .git-certificate-preview,
+  .web-certificate-preview {
+    min-height: 390px;
+    aspect-ratio: auto;
+    padding: 28px 18px 24px !important;
+  }
+
+  .certificate-medal,
+  .scratch-badge-medal,
+  .scratchjr-master-seal,
+  .canva-award-seal,
+  .google-sites-certificate-seal,
+  .kodu-certificate-seal,
+  .web-certificate-seal,
+  .git-certificate-seal,
+  .creative-track-certificate-seal {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal,
+  .reveal.is-visible,
+  .hero-art.reveal,
+  .hero-art.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.theme-toggle {
+  min-width: 38px;
+  min-height: 38px;
+  display: inline-grid;
+  place-items: center;
+  margin: 0;
+  padding: 0 9px;
+  border: 1px solid var(--line) !important;
+  border-radius: 4px !important;
+  background: var(--panel) !important;
+  color: var(--ink) !important;
+  box-shadow: none;
+  cursor: pointer;
+  font-size: 0.82rem;
+  line-height: 1;
+}
+.theme-toggle:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  transform: translateY(-1px);
+}
+.theme-toggle:active { transform: translateY(0); }
+
+.site-header {
+  grid-template-columns: auto 1fr auto auto auto !important;
+}
+.topbar {
+  grid-template-columns: 1fr auto 1fr auto !important;
+}
+
+:root[data-theme="dark"] body {
+  background: #171915 !important;
+}
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .journey-header {
+  background: rgba(23, 25, 21, 0.96) !important;
+}
+:root[data-theme="dark"] .practice-hero,
+:root[data-theme="dark"] .projects-intro,
+:root[data-theme="dark"] .journey-intro {
+  background: #171915 !important;
+  background-image: none !important;
+}
+:root[data-theme="dark"] .update-featured,
+:root[data-theme="dark"] .foundation-main,
+:root[data-theme="dark"] .finale-card,
+:root[data-theme="dark"] .path-start,
+:root[data-theme="dark"] .level-start,
+:root[data-theme="dark"] .level-card:nth-child(n) {
+  background: #2a2924 !important;
+}
+:root[data-theme="dark"] .creative-track-card pre,
+:root[data-theme="dark"] .quiz-question,
+:root[data-theme="dark"] .git-code-block,
+:root[data-theme="dark"] .project-detail pre {
+  background: #171915 !important;
+  color: #f3efe6 !important;
+}
+:root[data-theme="dark"] .game-control-bar,
+:root[data-theme="dark"] .game-header,
+:root[data-theme="dark"] .practice-stages,
+:root[data-theme="dark"] .roadmap-card,
+:root[data-theme="dark"] .score-lines > div {
+  background: #22241f !important;
+}
+:root[data-theme="dark"] .mode-picker select,
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select {
+  border-color: var(--line) !important;
+  background: var(--panel) !important;
+  color: var(--ink) !important;
+}
+:root[data-theme="dark"] .mini-artwork,
+:root[data-theme="dark"] .project-art {
+  filter: saturate(0.55) brightness(0.72) contrast(1.05);
+}
+
+:root[data-theme="dark"] p,
+:root[data-theme="dark"] small,
+:root[data-theme="dark"] li,
+:root[data-theme="dark"] label,
+:root[data-theme="dark"] legend,
+:root[data-theme="dark"] time,
+:root[data-theme="dark"] summary {
+  color: var(--muted);
+}
+:root[data-theme="dark"] h1,
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] h4,
+:root[data-theme="dark"] strong,
+:root[data-theme="dark"] b {
+  color: var(--ink);
+}
+:root[data-theme="dark"] a {
+  color: var(--ink);
+}
+:root[data-theme="dark"] a:hover,
+:root[data-theme="dark"] a:focus-visible {
+  color: var(--accent);
+}
+:root[data-theme="dark"] .project-choice,
+:root[data-theme="dark"] .roadmap-card,
+:root[data-theme="dark"] .project-card,
+:root[data-theme="dark"] .creative-track-card,
+:root[data-theme="dark"] .creative-track-finale,
+:root[data-theme="dark"] .creative-track-certificate,
+:root[data-theme="dark"] .unit-game-panel,
+:root[data-theme="dark"] .roadmap-score {
+  color: var(--ink) !important;
+}
+
+/* Foundations and in-page game scenes */
+:root {
+  --scene-bg: #f7f3e8;
+  --scene-surface: #fffdf8;
+  --scene-surface-alt: #ece7da;
+  --scene-text: #20231f;
+  --scene-muted: #555a53;
+  --scene-border: #777a72;
+  --scene-accent: #b64d32;
+  --scene-accent-soft: #f2ddd4;
+  --scene-success: #285f3a;
+  --scene-error: #923827;
+}
+
+:root[data-theme="dark"] {
+  --scene-bg: #171915;
+  --scene-surface: #22241f;
+  --scene-surface-alt: #2c2f29;
+  --scene-text: #f3efe6;
+  --scene-muted: #c1c2bb;
+  --scene-border: #7a7d74;
+  --scene-accent: #df8064;
+  --scene-accent-soft: #4a332b;
+  --scene-success: #9bd0a8;
+  --scene-error: #f2a493;
+}
+
+.topbar,
+.journey-header,
+.site-header {
+  position: sticky;
+  isolation: isolate;
+}
+
+.topbar {
+  grid-template-columns: minmax(220px, 1fr) auto minmax(160px, 1fr) auto !important;
+  align-items: center;
+}
+
+.topbar .theme-toggle {
+  justify-self: end;
+}
+
+.practice-label,
+.topbar nav,
+.game-control-bar,
+.game-header,
+.practice-stages,
+.roadmap-stages,
+.roadmap-card,
+.unit-game-panel,
+.unit-game-box,
+.game-overlay,
+.score-lines,
+.certificate-section,
+.certificate-builder,
+.roadmap-section,
+.station-section {
+  background: var(--panel) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+
+.practice-label {
+  margin-right: 0;
+}
+
+.hero-copy > p:not(.eyebrow),
+.practice-hero > .hero-copy > p,
+.game-instruction,
+.game-feedback,
+.game-setting,
+.game-setting span,
+.game-best,
+.roadmap-card p,
+.roadmap-card li,
+.roadmap-card small,
+.roadmap-card .week,
+.practice-stages button,
+.practice-stages button small,
+.roadmap-note,
+.score-lines span,
+.badge-ring span {
+  color: var(--scene-muted) !important;
+}
+
+.practice-hero,
+.practice-hero .eyebrow,
+.practice-hero h1,
+.practice-hero h1 em,
+.practice-hero h1 + p,
+.game-header h3,
+.unit-game-panel h2,
+.unit-game-panel h3,
+.unit-game-panel h4,
+.roadmap-card h3,
+.station-section h2,
+.roadmap-section h2,
+.certificate-section h2,
+.certificate-section h3 {
+  color: var(--ink) !important;
+}
+
+.practice-hero {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(182, 77, 50, 0.08), transparent 18rem),
+    var(--canvas) !important;
+}
+
+:root[data-theme="dark"] .practice-hero {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(223, 128, 100, 0.09), transparent 18rem),
+    var(--canvas) !important;
+}
+
+.practice-hero .eyebrow,
+.practice-hero h1 em,
+.game-time,
+.game-best strong,
+.game-score strong,
+.roadmap-card .week,
+.roadmap-card strong {
+  color: var(--accent) !important;
+}
+
+.practice-stages button,
+.game-control-buttons button,
+.game-setting select,
+.roadmap-play,
+.unit-quiz-answer,
+.unit-order-item,
+.shortcut-answer,
+.simulation-controls button,
+.simulation-key,
+.simulation-window,
+.shortcut-keyboard kbd,
+.shortcut-desktop,
+.shortcut-menu-bar,
+.shortcut-menu-bar span,
+.clipboard-demo strong,
+.mouse-context-menu,
+.mouse-context-menu button,
+.mouse-scroll-area,
+.mouse-scroll-row,
+.mouse-scroll-target,
+.drag-item-card,
+.mouse-desktop-file,
+.drag-folder,
+.word-buddy-choice,
+.word-character,
+.word-fuel-progress,
+.drawing-project,
+.drawing-tool,
+.simulation-desktop-file,
+.simulation-draggable-text,
+.clipboard-source,
+.clipboard-destination,
+.bug-project-stage,
+.bug-empty-slot,
+.bug-code-block,
+.storyboard-setup,
+.storyboard-editor,
+.storyboard-project-heading,
+.storyboard-page-heading,
+.storyboard-route,
+.storyboard-choice,
+.storyboard-caption-input,
+.storyboard-title-input {
+  border-color: var(--scene-border) !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none !important;
+}
+
+.practice-stages button.active {
+  border: 2px solid var(--accent) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-text) !important;
+}
+
+.practice-stages button.complete {
+  border-color: var(--scene-success) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-success) !important;
+}
+
+.unit-game-box,
+.game-overlay,
+.stage-play-area,
+.unit-target-arena,
+.unit-quiz,
+.shortcut-activity,
+.shortcut-visual,
+.simulation-window,
+.bug-repair-lab,
+.drag-activity,
+.mouse-quest-activity,
+.mouse-quest-scene,
+.storyboard-scene,
+.word-buddy-stage,
+.word-rocket-stage,
+.badge-canvas,
+.memory-pattern,
+.drawing-challenge {
+  background: var(--scene-bg) !important;
+  color: var(--scene-text) !important;
+  border-color: var(--scene-border) !important;
+}
+
+.game-overlay {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
+    var(--scene-bg) !important;
+}
+:root[data-theme="dark"] .game-overlay {
+  background:
+    linear-gradient(rgba(34, 36, 31, 0.94), rgba(34, 36, 31, 0.94)),
+    var(--scene-bg) !important;
+}
+
+.game-overlay strong,
+.game-overlay > span:last-child,
+.stage-prompt,
+.unit-quiz h4,
+.unit-quiz .stage-prompt,
+.shortcut-question,
+.shortcut-mission-count,
+.shortcut-visual > span,
+.drag-instruction,
+.mouse-action-hint,
+.storyboard-editor-hint,
+.storyboard-place-hint,
+.word-buddy-speech strong,
+.word-buddy-speech span,
+.drawing-project-prompt,
+.word-fuel-label,
+.badge-canvas {
+  color: var(--scene-text) !important;
+}
+
+.game-overlay > span:last-child,
+.stage-prompt,
+.drag-instruction,
+.mouse-action-hint,
+.word-buddy-speech span,
+.word-fuel-label,
+.storyboard-editor-hint {
+  color: var(--scene-muted) !important;
+}
+
+.key-target strong,
+.word-card strong,
+.unit-target,
+.shortcut-key-target,
+.bug-code-block,
+.memory-button,
+.paint-swatch,
+.storyboard-backdrop-choice,
+.storyboard-character-choice {
+  border-color: var(--scene-border) !important;
+  color: var(--scene-text) !important;
+  background: var(--scene-accent-soft) !important;
+}
+
+.unit-quiz-answer:hover,
+.unit-order-item:hover,
+.shortcut-answer:hover,
+.mouse-context-menu button:hover,
+.drawing-project:hover,
+.drawing-tool:hover {
+  border-color: var(--accent) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-text) !important;
+}
+
+.unit-quiz-answer.wrong-answer,
+.shortcut-answer.wrong-answer,
+.bug-code-block.wrong-answer,
+.roadmap-card .locked {
+  border-color: var(--scene-error) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-error) !important;
+}
+
+.unit-order-item.order-correct,
+.bug-empty-slot.filled,
+.bug-code-block.placed,
+.quiz-option.correct,
+.roadmap-card.complete {
+  border-color: var(--scene-success) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-success) !important;
+}
+
+.game-feedback.success,
+.quiz-option.correct,
+.roadmap-stages span.complete {
+  color: var(--scene-success) !important;
+}
+.game-feedback.error,
+.quiz-option.incorrect,
+.roadmap-card.locked {
+  color: var(--scene-error) !important;
+}
+
+.letter-rain,
+.falling-frain,
+.falling-fruit,
+.character-rescue-arena,
+.falling-character,
+.home-row,
+.mouse-quest-scene,
+.drag-folder-grid,
+.bug-project-workspace,
+.simulation-window-page,
+.word-rocket-stage,
+.word-buddy-stage,
+.storyboard-scene {
+  color: var(--scene-text) !important;
+}
+
+:root[data-theme="dark"] .roadmap-card:nth-child(n),
+:root[data-theme="dark"] .game-tag.typing,
+:root[data-theme="dark"] .game-tag.mouse,
+:root[data-theme="dark"] .game-tag.sequence,
+:root[data-theme="dark"] .game-tag.computer,
+:root[data-theme="dark"] .game-tag.quiz,
+:root[data-theme="dark"] .skill-chip,
+:root[data-theme="dark"] .sequence-card,
+:root[data-theme="dark"] .drag-folder,
+:root[data-theme="dark"] .mouse-character-chip {
+  background: var(--scene-surface-alt) !important;
+  color: var(--scene-text) !important;
+  border-color: var(--scene-border) !important;
+}
+
+:root[data-theme="dark"] .completion-certificate,
+:root[data-theme="dark"] .certificate-preview,
+:root[data-theme="dark"] .completion-certificate *,
+:root[data-theme="dark"] .certificate-preview * {
+  background: #fbfaf5 !important;
+  color: #20231f !important;
+  text-shadow: none !important;
+  border-color: #777a72 !important;
+}
+
+@media (max-width: 980px) {
+  .topbar {
+    grid-template-columns: 1fr auto auto !important;
+  }
+  .topbar nav {
+    display: none;
+  }
+  .practice-label {
+    display: none;
+  }
+}
+
+:root[data-theme="dark"] .unit-game-box,
+:root[data-theme="dark"] .unit-game-box p,
+:root[data-theme="dark"] .unit-game-box small,
+:root[data-theme="dark"] .unit-game-box li,
+:root[data-theme="dark"] .unit-game-box label,
+:root[data-theme="dark"] .unit-game-box legend,
+:root[data-theme="dark"] .unit-game-box kbd,
+:root[data-theme="dark"] .unit-game-box strong,
+:root[data-theme="dark"] .unit-game-box h1,
+:root[data-theme="dark"] .unit-game-box h2,
+:root[data-theme="dark"] .unit-game-box h3,
+:root[data-theme="dark"] .unit-game-box h4,
+:root[data-theme="dark"] .unit-game-box b {
+  color: var(--scene-text) !important;
+}
+
+:root[data-theme="dark"] .unit-game-box button,
+:root[data-theme="dark"] .unit-game-box input,
+:root[data-theme="dark"] .unit-game-box select,
+:root[data-theme="dark"] .unit-game-box textarea {
+  border-color: var(--scene-border) !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+}
+
+:root[data-theme="dark"] .unit-game-box .game-feedback.success,
+:root[data-theme="dark"] .unit-game-box .success,
+:root[data-theme="dark"] .unit-game-box .complete,
+:root[data-theme="dark"] .unit-game-box .correct {
+  color: var(--scene-success) !important;
+}
+
+:root[data-theme="dark"] .unit-game-box .game-feedback.error,
+:root[data-theme="dark"] .unit-game-box .error,
+:root[data-theme="dark"] .unit-game-box .wrong-answer,
+:root[data-theme="dark"] .unit-game-box .incorrect {
+  color: var(--scene-error) !important;
+}
+
+/* Games & Visual project browser */
+.journey-shell {
+  background: var(--canvas) !important;
+  color: var(--ink) !important;
+}
+
+.projects-intro {
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--line);
+  background: transparent !important;
+}
+
+.projects-intro h1 {
+  color: var(--ink) !important;
+  letter-spacing: -0.04em;
+}
+
+.projects-intro h1 em {
+  color: var(--accent) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.projects-intro > p:not(.eyebrow),
+.project-count,
+.scratchjr-project-details p,
+.tool-coming-soon,
+.tool-coming-soon > p:not(.eyebrow),
+.project-card > p,
+.project-type {
+  color: var(--muted) !important;
+}
+
+.project-count strong,
+.project-index,
+.project-choice-index,
+.tool-status,
+.tool-coming-soon > p.scratchjr-project-progress,
+.tool-coming-soon > p.canva-project-progress,
+.tool-coming-soon > p.google-sites-project-progress,
+.tool-coming-soon > p.kodu-game-progress {
+  color: var(--accent) !important;
+}
+
+.platform-nav,
+.scratchjr-project-nav {
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+  background: var(--panel) !important;
+  box-shadow: none;
+}
+
+.platform-nav button,
+.scratchjr-project-tab {
+  border: 1px solid transparent !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  font-family: "DM Sans", "Helvetica Neue", sans-serif;
+  box-shadow: none;
+}
+
+.platform-nav button:hover,
+.platform-nav button:focus-visible,
+.platform-nav button[aria-selected="true"],
+.scratchjr-project-tab:hover,
+.scratchjr-project-tab:focus-visible,
+.scratchjr-project-tab[aria-selected="true"] {
+  border-color: var(--accent) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--accent-dark) !important;
+  outline-color: var(--accent) !important;
+}
+
+.project-browser {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel) !important;
+}
+
+.project-list {
+  gap: 10px;
+}
+
+.project-choice {
+  border: 1px solid var(--line) !important;
+  border-radius: 5px !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none;
+}
+
+.project-choice:hover {
+  border-color: var(--accent) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-text) !important;
+  transform: translateY(-2px);
+}
+
+.project-choice[aria-expanded="true"] {
+  border: 2px solid var(--accent) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-text) !important;
+}
+
+.project-choice-title {
+  color: var(--scene-text) !important;
+  font-weight: 800;
+}
+
+.project-choice-type {
+  color: var(--scene-muted) !important;
+}
+
+.project-detail {
+  padding: 18px;
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+  background: var(--scene-bg) !important;
+  box-shadow: none;
+}
+
+.project-detail-back {
+  border: 1px solid var(--line) !important;
+  border-radius: 4px !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none;
+}
+
+.project-detail-back:hover {
+  border-color: var(--accent) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--accent-dark) !important;
+}
+
+.project-card,
+.canva-project,
+.google-sites-project,
+.kodu-game,
+.scratchjr-project,
+.tool-coming-soon {
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none !important;
+}
+
+.project-card:hover,
+.canva-project:hover,
+.google-sites-project:hover,
+.kodu-game:hover {
+  border-color: rgba(182, 77, 50, 0.5) !important;
+  box-shadow: 0 12px 28px rgba(54, 48, 38, 0.08) !important;
+  transform: translateY(-3px);
+}
+
+:root[data-theme="dark"] .project-card:hover,
+:root[data-theme="dark"] .canva-project:hover,
+:root[data-theme="dark"] .google-sites-project:hover,
+:root[data-theme="dark"] .kodu-game:hover {
+  border-color: rgba(223, 128, 100, 0.55) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22) !important;
+}
+
+.project-card h3,
+.scratchjr-project-details h3,
+.canva-project h3,
+.google-sites-project h3,
+.kodu-game h3,
+.tool-coming-soon h2,
+.tool-coming-soon h3 {
+  color: var(--scene-text) !important;
+}
+
+.project-card > p,
+.canva-project > p,
+.google-sites-project > p,
+.kodu-game > p,
+.scratchjr-project-details p,
+.tool-coming-soon > p:not(.eyebrow) {
+  color: var(--scene-muted) !important;
+}
+
+.tool-status {
+  border: 1px solid var(--accent) !important;
+  border-radius: 4px;
+  background: var(--scene-accent-soft) !important;
+  color: var(--accent-dark) !important;
+}
+
+.scratchjr-project-preview,
+.project-embed,
+.canva-project-preview,
+.google-sites-project-preview,
+.kodu-game-preview {
+  border: 1px solid var(--line) !important;
+  border-radius: 5px !important;
+  background: var(--scene-bg) !important;
+  box-shadow: none;
+}
+
+.scratchjr-project-preview,
+.canva-project-preview,
+.google-sites-project-preview,
+.kodu-game-preview {
+  filter: none;
+}
+
+.project-detail .project-card {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--scene-surface) !important;
+}
+
+:root[data-theme="dark"] .project-browser,
+:root[data-theme="dark"] .project-detail,
+:root[data-theme="dark"] .project-choice,
+:root[data-theme="dark"] .project-card,
+:root[data-theme="dark"] .canva-project,
+:root[data-theme="dark"] .google-sites-project,
+:root[data-theme="dark"] .kodu-game,
+:root[data-theme="dark"] .scratchjr-project,
+:root[data-theme="dark"] .tool-coming-soon {
+  border-color: var(--line) !important;
+  background: var(--panel) !important;
+  color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] .project-choice:hover,
+:root[data-theme="dark"] .project-choice[aria-expanded="true"] {
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-text) !important;
+}
+
+:root[data-theme="dark"] .project-detail {
+  background: var(--scene-bg) !important;
+}
+
+/* Achievement and quiz controls */
+.scratchjr-done-button,
+.canva-done-button,
+.google-sites-done-button,
+.kodu-done-button,
+.quiz-start,
+.scratchjr-quiz-start,
+.canva-quiz-start,
+.google-sites-quiz-start,
+.kodu-quiz-start,
+.scratchjr-master-builder button,
+.canva-award-builder button,
+.google-sites-certificate-builder button,
+.kodu-certificate-builder button,
+#downloadScratchJrBadge,
+#downloadCanvaBadge,
+#downloadGoogleSitesCertificate,
+#downloadKoduCertificate {
+  min-height: 42px;
+  border: 1px solid var(--line) !important;
+  border-radius: 4px !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none !important;
+  font-family: "DM Sans", "Helvetica Neue", sans-serif;
+  line-height: 1.35;
+  text-align: center;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.scratchjr-done-button:hover,
+.canva-done-button:hover,
+.google-sites-done-button:hover,
+.kodu-done-button:hover,
+.quiz-start:hover:not(:disabled),
+.scratchjr-quiz-start:hover:not(:disabled),
+.canva-quiz-start:hover:not(:disabled),
+.google-sites-quiz-start:hover:not(:disabled),
+.kodu-quiz-start:hover:not(:disabled),
+.scratchjr-master-builder button:hover:not(:disabled),
+.canva-award-builder button:hover:not(:disabled),
+.google-sites-certificate-builder button:hover:not(:disabled),
+.kodu-certificate-builder button:hover:not(:disabled),
+#downloadScratchJrBadge:hover:not(:disabled),
+#downloadCanvaBadge:hover:not(:disabled),
+#downloadGoogleSitesCertificate:hover:not(:disabled),
+#downloadKoduCertificate:hover:not(:disabled) {
+  border-color: var(--accent) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--accent-dark) !important;
+  filter: none;
+  transform: translateY(-1px);
+}
+
+.scratchjr-done-button[aria-pressed="true"],
+.canva-done-button[aria-pressed="true"],
+.google-sites-done-button[aria-pressed="true"],
+.kodu-done-button[aria-pressed="true"] {
+  border: 1px solid var(--scene-success) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-success) !important;
+  opacity: 1;
+}
+
+.scratchjr-done-button[aria-pressed="true"]:hover,
+.canva-done-button[aria-pressed="true"]:hover,
+.google-sites-done-button[aria-pressed="true"]:hover,
+.kodu-done-button[aria-pressed="true"]:hover {
+  border-color: var(--accent) !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+}
+
+.quiz-start:not(:disabled),
+.scratchjr-quiz-start:not(:disabled),
+.canva-quiz-start:not(:disabled),
+.google-sites-quiz-start:not(:disabled),
+.kodu-quiz-start:not(:disabled),
+.scratchjr-master-builder button:not(:disabled),
+.canva-award-builder button:not(:disabled),
+.google-sites-certificate-builder button:not(:disabled),
+.kodu-certificate-builder button:not(:disabled),
+#downloadScratchJrBadge:not(:disabled),
+#downloadCanvaBadge:not(:disabled),
+#downloadGoogleSitesCertificate:not(:disabled),
+#downloadKoduCertificate:not(:disabled) {
+  border-color: var(--accent) !important;
+  background: var(--accent) !important;
+  color: #fffaf3 !important;
+  box-shadow: none !important;
+  opacity: 1;
+}
+
+.quiz-start:not(:disabled):hover,
+.scratchjr-quiz-start:not(:disabled):hover,
+.canva-quiz-start:not(:disabled):hover,
+.google-sites-quiz-start:not(:disabled):hover,
+.kodu-quiz-start:not(:disabled):hover,
+.scratchjr-master-builder button:not(:disabled):hover,
+.canva-award-builder button:not(:disabled):hover,
+.google-sites-certificate-builder button:not(:disabled):hover,
+.kodu-certificate-builder button:not(:disabled):hover,
+#downloadScratchJrBadge:not(:disabled):hover,
+#downloadCanvaBadge:not(:disabled):hover,
+#downloadGoogleSitesCertificate:not(:disabled):hover,
+#downloadKoduCertificate:not(:disabled):hover {
+  background: var(--accent-dark) !important;
+  color: #fffaf3 !important;
+}
+
+.quiz-start:disabled,
+.scratchjr-quiz-start:disabled,
+.canva-quiz-start:disabled,
+.google-sites-quiz-start:disabled,
+.kodu-quiz-start:disabled,
+.scratchjr-master-builder button:disabled,
+.canva-award-builder button:disabled,
+.google-sites-certificate-builder button:disabled,
+.kodu-certificate-builder button:disabled,
+#downloadScratchJrBadge:disabled,
+#downloadCanvaBadge:disabled,
+#downloadGoogleSitesCertificate:disabled,
+#downloadKoduCertificate:disabled {
+  border: 1px solid var(--line) !important;
+  background: var(--scene-surface-alt) !important;
+  color: var(--scene-muted) !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.scratchjr-challenge-heading,
+.canva-challenge-heading,
+.google-sites-challenge-heading,
+.kodu-challenge-heading,
+.scratchjr-challenge-heading h3,
+.scratchjr-challenge-heading p,
+.scratchjr-quiz-status,
+.scratchjr-master-builder,
+.scratchjr-master-builder h3,
+.scratchjr-master-builder label,
+.scratchjr-master-builder > p,
+.scratchjr-badge-status,
+.canva-badge-status,
+.google-sites-certificate-status,
+.kodu-certificate-status {
+  color: var(--scene-text) !important;
+}
+
+.scratchjr-challenge-heading > p:not(.eyebrow),
+.scratchjr-challenge-heading > p.scratchjr-quiz-status,
+.scratchjr-master-builder > p:not(.eyebrow),
+.scratchjr-master-builder > p.scratchjr-badge-status,
+.canva-award-builder > p:not(.eyebrow),
+.google-sites-certificate-builder > p:not(.eyebrow),
+.kodu-certificate-builder > p:not(.eyebrow) {
+  color: var(--scene-muted) !important;
+}
+
+.scratchjr-master-award,
+.canva-award,
+.google-sites-certificate,
+.kodu-certificate,
+.scratchjr-master-builder,
+.canva-award-builder,
+.google-sites-certificate-builder,
+.kodu-certificate-builder {
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none !important;
+}
+
+.scratchjr-master-builder input,
+.canva-award-builder input,
+.google-sites-certificate-builder input,
+.kodu-certificate-builder input {
+  border: 1px solid var(--line) !important;
+  border-radius: 4px !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none;
+}
+
+.scratchjr-master-builder input::placeholder,
+.canva-award-builder input::placeholder,
+.google-sites-certificate-builder input::placeholder,
+.kodu-certificate-builder input::placeholder {
+  color: var(--scene-muted);
+  opacity: 1;
+}
+
+.scratchjr-master-preview,
+.canva-award-preview,
+.google-sites-certificate-preview,
+.kodu-certificate-preview {
+  border: 2px solid var(--line) !important;
+  background: #fbfaf5 !important;
+  color: #20231f !important;
+  box-shadow: none !important;
+}
+
+.scratchjr-master-preview *,
+.canva-award-preview *,
+.google-sites-certificate-preview *,
+.kodu-certificate-preview * {
+  color: #20231f !important;
+  text-shadow: none !important;
+}
+
+/* Scratch Champion badge achievement */
+.scratch-badge-section {
+  border-top: 1px solid var(--line) !important;
+  color: var(--scene-text) !important;
+}
+
+.scratch-badge-builder {
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none !important;
+}
+
+.scratch-badge-builder .eyebrow,
+.scratch-badge-builder h2,
+.scratch-badge-builder label {
+  color: var(--scene-text) !important;
+}
+
+.scratch-badge-builder .eyebrow {
+  min-height: 30px;
+  align-items: center;
+  width: fit-content;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--scene-surface-alt);
+  color: var(--accent) !important;
+  font-family: "DM Sans", "Helvetica Neue", sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.scratch-badge-builder > p:not(.eyebrow),
+.scratch-badge-status,
+.scratch-badge-lock-note {
+  color: var(--scene-muted) !important;
+}
+
+.scratch-badge-status {
+  min-height: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--scene-surface-alt);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.scratch-badge-builder input {
+  border: 1px solid var(--line) !important;
+  border-radius: 4px !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none;
+  font-family: "DM Sans", "Helvetica Neue", sans-serif;
+}
+
+.scratch-badge-builder input::placeholder {
+  color: var(--scene-muted);
+  opacity: 1;
+}
+
+#downloadScratchBadge {
+  min-height: 44px;
+  border: 1px solid var(--accent) !important;
+  border-radius: 4px !important;
+  background: var(--accent) !important;
+  color: #fffaf3 !important;
+  box-shadow: none !important;
+  font-family: "DM Sans", "Helvetica Neue", sans-serif;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+#downloadScratchBadge:not(:disabled):hover {
+  background: var(--accent-dark) !important;
+  color: #fffaf3 !important;
+  filter: none;
+  transform: translateY(-1px);
+}
+
+#downloadScratchBadge:disabled {
+  border: 1px solid var(--line) !important;
+  background: var(--scene-surface-alt) !important;
+  color: var(--scene-muted) !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.scratch-badge-preview {
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+  background: var(--scene-bg) !important;
+  box-shadow: none !important;
+}
+
+.scratch-badge-lock-note {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--scene-surface-alt);
+  color: var(--scene-muted) !important;
+  font-family: "DM Sans", "Helvetica Neue", sans-serif;
+  font-size: 0.68rem;
+  text-align: center;
+  text-transform: none;
+}
+
+.junior-coder-badge {
+  border: 2px solid var(--line) !important;
+  border-radius: 6px !important;
+  background: #fbfaf5 !important;
+  color: #20231f !important;
+  box-shadow: none !important;
+}
+
+.junior-coder-badge * {
+  color: #20231f !important;
+  text-shadow: none !important;
+}
+
+.junior-coder-badge .scratch-badge-kicker,
+.junior-coder-badge .scratch-badge-recipient {
+  color: #843821 !important;
+}
+
+/* Kid-friendly coding and game motifs */
+.eyebrow {
+  position: relative;
+}
+
+.eyebrow::after {
+  content: "</>";
+  margin-left: auto;
+  color: var(--accent);
+  font: 800 0.62rem "DM Mono", monospace;
+  letter-spacing: -0.08em;
+  opacity: 0.72;
+}
+
+.update-icon,
+.card-emoji,
+.path-icon,
+.floating-note b,
+.finale-medal,
+.level-number,
+.stage-number,
+.practice-label,
+.game-tag,
+.project-choice-index,
+.path-number {
+  font-family: "DM Mono", monospace;
+}
+
+.update-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--scene-surface-alt);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  box-shadow: 4px 4px 0 rgba(182, 77, 50, 0.1);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.update-card:hover .update-icon,
+.path-step:hover .path-icon,
+.foundation-card:hover .card-emoji {
+  transform: rotate(-3deg) translateY(-2px);
+  box-shadow: 6px 6px 0 rgba(182, 77, 50, 0.12);
+}
+
+.card-emoji {
+  display: flex;
+  gap: 8px;
+  color: var(--accent);
+  font-size: 1.15rem;
+}
+
+.card-emoji b {
+  display: grid;
+  min-width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--scene-surface-alt);
+  font-weight: 800;
+  letter-spacing: -0.12em;
+}
+
+.path-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--scene-surface-alt);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.floating-note b {
+  min-width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--scene-surface-alt);
+  color: var(--accent);
+  font-size: 0.68rem;
+  letter-spacing: -0.12em;
+}
+
+.challenge-card::before {
+  position: absolute;
+  z-index: 4;
+  top: 9px;
+  right: 9px;
+  content: "1 0 1";
+  color: rgba(32, 35, 31, 0.38);
+  font: 800 0.48rem "DM Mono", monospace;
+  letter-spacing: 0.16em;
+  pointer-events: none;
+}
+
+.challenge-card {
+  position: relative;
+}
+
+:root[data-theme="dark"] .challenge-card::before {
+  color: rgba(243, 239, 230, 0.42);
+}
+
+.mini-artwork {
+  background-image:
+    linear-gradient(rgba(32, 35, 31, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(32, 35, 31, 0.06) 1px, transparent 1px),
+    linear-gradient(160deg, #d9d6c9, #e7d9be 72%, #c99c78);
+  background-size: 18px 18px, 18px 18px, auto;
+}
+
+.practice-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.practice-hero::after {
+  position: absolute;
+  right: 3%;
+  bottom: 18px;
+  content: "{ build }";
+  color: var(--accent);
+  font: 800 clamp(0.65rem, 1.2vw, 0.82rem) "DM Mono", monospace;
+  letter-spacing: 0.05em;
+  opacity: 0.38;
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+
+.projects-intro::after {
+  content: "01  10  11";
+  display: block;
+  margin-top: 18px;
+  color: var(--accent);
+  font: 800 0.64rem "DM Mono", monospace;
+  letter-spacing: 0.18em;
+  opacity: 0.42;
+}
+
+/* Web & Creative page */
+.web-tool-nav {
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+  background: var(--panel) !important;
+  box-shadow: none;
+}
+
+.web-tool-nav button,
+.web-project-nav button,
+.git-activity-nav button,
+.git-sim-tabs button {
+  border: 1px solid var(--line) !important;
+  border-radius: 4px !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-muted) !important;
+  box-shadow: none !important;
+  font-family: "DM Sans", "Helvetica Neue", sans-serif;
+}
+
+.web-tool-nav button:hover,
+.web-tool-nav button[aria-selected="true"],
+.web-project-nav button:hover,
+.web-project-nav button[aria-selected="true"],
+.git-activity-nav button:hover,
+.git-activity-nav button.is-active,
+.git-sim-tabs button:hover,
+.git-sim-tabs button.is-active {
+  border-color: var(--accent) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--accent-dark) !important;
+}
+
+.creative-track-panel,
+.git-tool-panel,
+.web-tool-panel,
+.creative-track-card,
+.creative-track-finale,
+.creative-track-certificate,
+.git-tool-summary article,
+.git-side-simulator,
+.git-activity-instructions,
+.git-simulation-side,
+.git-practice-task,
+.git-level-quiz,
+.git-integrated-certificate,
+.git-integrated-certificate-builder,
+.web-project-panel,
+.web-certificate-builder {
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none !important;
+}
+
+.creative-track-panel > h2,
+.git-tool-panel > h2,
+.creative-track-card h3,
+.creative-track-finale h3,
+.creative-track-certificate h3,
+.git-tool-summary strong,
+.git-activity-instructions h3,
+.git-level-quiz h4,
+.git-integrated-certificate-builder h3,
+.web-certificate-builder h3 {
+  color: var(--scene-text) !important;
+}
+
+.creative-track-panel > p:not(.eyebrow),
+.creative-track-help,
+.creative-track-card > p,
+.creative-track-finale > p,
+.creative-track-certificate-builder > p,
+.creative-track-project-status,
+.creative-track-quiz-result,
+.creative-track-feedback,
+.git-tool-panel > p:not(.eyebrow),
+.git-tool-summary p,
+.git-practice-task p,
+.git-activity-instructions > p,
+.git-diff-check p,
+.git-level-quiz p,
+.git-integrated-certificate-builder > p,
+.web-certificate-builder > p,
+.creative-track-question label,
+.git-sim-view label {
+  color: var(--scene-muted) !important;
+}
+
+.creative-track-progress,
+.creative-track-stage,
+.creative-track-concept,
+.creative-track-card summary,
+.git-learning-progress,
+.git-tool-summary span,
+.git-practice-task h4,
+.git-practice-task #gitPracticeTaskStatus,
+.git-diff-check strong,
+.git-sim-status,
+.git-integrated-certificate-builder #gitIntegratedStatus,
+.git-activity-index {
+  color: var(--accent) !important;
+}
+
+.creative-track-panel button,
+.git-tool-panel button,
+.git-practice-task button,
+.git-sim-view button,
+.git-activity-actions button,
+.git-integrated-certificate button,
+.git-level-quiz button,
+.web-done-button,
+.web-certificate-builder button {
+  border: 1px solid var(--line) !important;
+  border-radius: 4px !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none !important;
+  font-family: "DM Sans", "Helvetica Neue", sans-serif;
+  font-weight: 800;
+}
+
+.creative-track-panel button:hover:not(:disabled),
+.git-tool-panel button:hover:not(:disabled),
+.git-practice-task button:hover:not(:disabled),
+.git-sim-view button:hover:not(:disabled),
+.git-activity-actions button:hover:not(:disabled),
+.git-integrated-certificate button:hover:not(:disabled),
+.git-level-quiz button:hover:not(:disabled),
+.web-done-button:hover,
+.web-certificate-builder button:hover:not(:disabled) {
+  border-color: var(--accent) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--accent-dark) !important;
+  transform: translateY(-1px);
+}
+
+.creative-track-panel button:not(:disabled):not(.creative-track-quiz-toggle):not(#p5StudioFinalToggle),
+.git-practice-task button,
+.git-sim-view button:not(:disabled),
+.git-activity-actions button:not(:disabled),
+.git-integrated-certificate button:not(:disabled),
+.git-level-quiz form button:not(:disabled),
+.web-certificate-builder button:not(:disabled) {
+  border-color: var(--accent) !important;
+  background: var(--accent) !important;
+  color: #fffaf3 !important;
+}
+
+.creative-track-panel button:not(:disabled):hover,
+.git-practice-task button:hover,
+.git-sim-view button:not(:disabled):hover,
+.git-activity-actions button:not(:disabled):hover,
+.git-integrated-certificate button:not(:disabled):hover,
+.git-level-quiz form button:not(:disabled):hover,
+.web-certificate-builder button:not(:disabled):hover {
+  background: var(--accent-dark) !important;
+  color: #fffaf3 !important;
+}
+
+.creative-track-panel button:disabled,
+.git-tool-panel button:disabled,
+.git-level-quiz button:disabled,
+.git-integrated-certificate button:disabled,
+.web-certificate-builder button:disabled {
+  border: 1px solid var(--line) !important;
+  background: var(--scene-surface-alt) !important;
+  color: var(--scene-muted) !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.creative-track-card pre,
+.git-code-block,
+.git-diff-check,
+.git-sim-view input,
+.git-sim-view select,
+.git-practice-task select,
+.git-integrated-certificate-builder input,
+.creative-track-certificate-builder input,
+.web-certificate-builder input {
+  border: 1px solid var(--line) !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none;
+}
+
+.creative-track-card pre code {
+  color: var(--scene-text) !important;
+}
+
+.creative-track-question {
+  border: 1px solid var(--line) !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+}
+
+.creative-track-question legend,
+.creative-track-question label {
+  color: var(--scene-text) !important;
+}
+
+.creative-track-question.is-correct,
+.git-level-quiz .is-correct,
+.project-quiz-question.is-correct {
+  border-color: var(--scene-success) !important;
+  background: var(--scene-accent-soft) !important;
+}
+
+.creative-track-question.is-incorrect,
+.git-level-quiz .is-incorrect,
+.project-quiz-question.is-incorrect {
+  border-color: var(--scene-error) !important;
+  background: var(--scene-accent-soft) !important;
+}
+
+.creative-track-feedback.success,
+.git-sim-status.success,
+.project-feedback.success {
+  color: var(--scene-success) !important;
+}
+
+.creative-track-feedback.error,
+.git-sim-status.error,
+.project-feedback.error {
+  color: var(--scene-error) !important;
+}
+
+.creative-track-certificate-preview,
+.git-certificate-preview,
+.web-certificate-preview {
+  border: 2px solid var(--line) !important;
+  border-radius: 6px !important;
+  background: #fbfaf5 !important;
+  color: #20231f !important;
+  box-shadow: none !important;
+}
+
+.creative-track-certificate-preview *,
+.git-certificate-preview *,
+.web-certificate-preview * {
+  color: #20231f !important;
+  text-shadow: none !important;
+}
+
+.creative-track-certificate-preview strong,
+.git-certificate-recipient,
+.web-certificate-preview strong {
+  color: #843821 !important;
+}
+
+.git-side-simulator {
+  background: var(--scene-bg) !important;
+}
+
+.github-window-bar,
+.github-repo-bar,
+.git-simulation-content,
+.git-sim-tabs,
+.git-sim-view,
+.git-activity-nav,
+.git-activity-actions {
+  border-color: var(--line) !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+}
+
+.github-window-bar strong,
+.github-repo-bar,
+.git-sim-view label,
+.git-sim-tabs button,
+.git-activity-nav button {
+  color: var(--scene-text) !important;
+}
+
+.git-activity-nav button.is-done span,
+.git-activity-nav button.is-active {
+  border-color: var(--accent) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--accent-dark) !important;
+}
+
+.web-project-nav {
+  border: 1px solid var(--line) !important;
+  border-radius: 6px;
+  background: var(--panel) !important;
+}
+
+.web-done-button[aria-pressed="true"] {
+  border: 1px solid var(--scene-success) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-success) !important;
+}
+
+:root[data-theme="dark"] .creative-track-panel,
+:root[data-theme="dark"] .git-tool-panel,
+:root[data-theme="dark"] .creative-track-card,
+:root[data-theme="dark"] .creative-track-finale,
+:root[data-theme="dark"] .creative-track-certificate,
+:root[data-theme="dark"] .git-tool-summary article,
+:root[data-theme="dark"] .git-side-simulator,
+:root[data-theme="dark"] .git-activity-instructions,
+:root[data-theme="dark"] .git-simulation-side,
+:root[data-theme="dark"] .git-practice-task,
+:root[data-theme="dark"] .git-level-quiz,
+:root[data-theme="dark"] .git-integrated-certificate,
+:root[data-theme="dark"] .git-integrated-certificate-builder,
+:root[data-theme="dark"] .web-certificate-builder {
+  background: var(--panel) !important;
+  color: var(--ink) !important;
+}
+
+/* Web project and Git scene readability */
+.web-project,
+.web-project > h2,
+.web-project-nav,
+.web-project-progress,
+.brief,
+.concept-box,
+.starter-code,
+.starter-code > div,
+.starter-code pre,
+.checklist,
+.checklist li,
+.tiers,
+.peek-hint,
+.project-quiz,
+.project-quiz-question,
+.project-quiz-result,
+.web-challenge,
+.web-challenge-heading,
+.web-certificate,
+.web-certificate-preview,
+.git-side-simulator,
+.github-window-bar,
+.github-repo-bar,
+.git-simulation-content,
+.git-activity-instructions,
+.git-simulation-side,
+.git-practice-task,
+.git-diff-check,
+.diff-preview,
+.git-level-quiz,
+.git-integrated-certificate,
+.git-integrated-certificate-builder,
+.git-integrated-quiz,
+.git-certificate-preview,
+.git-certificate-preview *,
+.web-certificate-preview *,
+.safety-banner {
+  border-color: var(--line) !important;
+  box-shadow: none !important;
+}
+
+.web-project,
+.web-project > h2,
+.brief,
+.concept-box,
+.starter-code,
+.starter-code > div,
+.checklist li,
+.tiers,
+.peek-hint,
+.project-quiz,
+.project-quiz-question,
+.project-quiz-result,
+.web-challenge,
+.web-certificate {
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+}
+
+.web-project > h2,
+.starter-code h3,
+.starter-code h4,
+.project-quiz h3,
+.web-challenge-heading h2,
+.web-certificate-builder h2,
+.git-activity-instructions h3,
+.git-level-quiz h4,
+.git-integrated-certificate-builder h3,
+.git-integrated-quiz h3 {
+  color: var(--scene-text) !important;
+}
+
+.brief,
+.concept-box p,
+.tiers p,
+.peek-hint,
+.project-quiz-intro,
+.project-quiz-feedback,
+.project-quiz-result,
+.web-challenge-heading > p:not(.eyebrow),
+.web-certificate-builder > p:not(.eyebrow),
+.git-tool-panel > p,
+.git-practice-task p,
+.git-activity-instructions > p,
+.git-diff-check p,
+.git-level-quiz p,
+.git-integrated-certificate-builder > p,
+.git-integrated-quiz > p,
+.git-certificate-copy,
+.git-certificate-awarded,
+.git-certificate-preview time,
+.web-certificate-copy,
+.web-certificate-awarded,
+.web-certificate-date,
+.safety-banner p {
+  color: var(--scene-muted) !important;
+}
+
+.concept-box,
+.tiers,
+.git-practice-task,
+.git-diff-check,
+.git-level-quiz,
+.git-integrated-quiz,
+.safety-banner {
+  background: var(--scene-surface-alt) !important;
+}
+
+.concept-box > strong,
+.tiers b,
+.peek-hint strong,
+.git-tool-summary span,
+.git-practice-task h4,
+.git-diff-check strong,
+.git-activity-index,
+.git-sim-status,
+.git-integrated-certificate-builder #gitIntegratedStatus,
+.web-quiz-status,
+.web-certificate-status,
+.git-sim-tabs button.is-active {
+  color: var(--accent) !important;
+}
+
+.starter-code pre,
+.diff-preview,
+.git-sim-view input,
+.git-sim-view select,
+.git-practice-task select,
+.git-integrated-certificate-builder input,
+.web-certificate-builder input,
+.project-quiz-question,
+.project-quiz-question label,
+.git-level-quiz fieldset,
+.git-level-quiz label {
+  border: 1px solid var(--line) !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none;
+}
+
+.starter-code pre,
+.diff-preview {
+  background: #ece7da !important;
+  color: #20231f !important;
+}
+
+:root[data-theme="dark"] .starter-code pre,
+:root[data-theme="dark"] .diff-preview {
+  background: #171915 !important;
+  color: #f3efe6 !important;
+}
+
+.starter-code pre code,
+.diff-preview span,
+.diff-preview code {
+  color: inherit !important;
+}
+
+.checklist li {
+  border: 1px solid var(--line) !important;
+  background: var(--scene-surface-alt) !important;
+  color: var(--scene-text) !important;
+}
+
+.checklist li::before,
+.tiers h3,
+.starter-code h4 {
+  color: var(--accent) !important;
+}
+
+.project-quiz-question legend,
+.project-quiz-question label,
+.git-level-quiz legend,
+.git-level-quiz label,
+.git-sim-view label,
+.web-certificate-builder label,
+.git-integrated-certificate-builder label {
+  color: var(--scene-text) !important;
+}
+
+.project-quiz-question label {
+  border: 1px solid var(--line) !important;
+  background: var(--scene-surface-alt) !important;
+}
+
+.project-quiz-question label:hover,
+.git-level-quiz label:hover {
+  border-color: var(--accent) !important;
+  background: var(--scene-accent-soft) !important;
+}
+
+.project-quiz-question.is-correct,
+.git-level-quiz fieldset.is-correct {
+  border-color: var(--scene-success) !important;
+  background: var(--scene-accent-soft) !important;
+}
+
+.project-quiz-question.is-incorrect,
+.project-quiz-question.is-unanswered,
+.git-level-quiz fieldset.is-incorrect {
+  border-color: var(--scene-error) !important;
+  background: var(--scene-accent-soft) !important;
+}
+
+.project-quiz-question.is-correct .project-quiz-feedback,
+.git-level-quiz .question-feedback.correct,
+.git-level-quiz .question-feedback.is-correct {
+  color: var(--scene-success) !important;
+}
+
+.project-quiz-question.is-incorrect .project-quiz-feedback,
+.project-quiz-question.is-unanswered .project-quiz-feedback,
+.git-level-quiz .question-feedback.incorrect,
+.git-level-quiz .question-feedback.is-incorrect {
+  color: var(--scene-error) !important;
+}
+
+.web-project-nav,
+.web-project-nav button,
+.git-activity-nav,
+.git-activity-nav button,
+.git-sim-tabs,
+.git-sim-tabs button {
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+}
+
+.web-project-nav button:hover,
+.web-project-nav button[aria-selected="true"],
+.git-activity-nav button:hover,
+.git-activity-nav button.is-active,
+.git-sim-tabs button:hover,
+.git-sim-tabs button.is-active {
+  border-color: var(--accent) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--accent-dark) !important;
+}
+
+.git-activity-nav button.is-done span {
+  border: 1px solid var(--scene-success) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-success) !important;
+}
+
+.git-side-simulator,
+.github-window-bar,
+.github-repo-bar,
+.git-simulation-content,
+.git-sim-view,
+.git-sim-tabs,
+.git-activity-actions {
+  background: var(--scene-bg) !important;
+  color: var(--scene-text) !important;
+}
+
+.github-window-bar strong,
+.github-repo-bar,
+.branch-badge,
+.diff-file-name {
+  color: var(--scene-text) !important;
+}
+
+.branch-badge {
+  border: 1px solid var(--line) !important;
+  background: var(--scene-surface-alt) !important;
+}
+
+.git-certificate-preview,
+.web-certificate-preview,
+.creative-track-certificate-preview {
+  border: 2px solid var(--line) !important;
+  background: #fbfaf5 !important;
+  color: #20231f !important;
+}
+
+.git-certificate-preview *,
+.web-certificate-preview *,
+.creative-track-certificate-preview * {
+  color: #20231f !important;
+  text-shadow: none !important;
+}
+
+.git-certificate-recipient,
+.web-certificate-recipient,
+.creative-track-certificate-preview strong {
+  color: #843821 !important;
+}
+
+.git-certificate-seal,
+.web-certificate-seal,
+.creative-track-certificate-seal {
+  filter: saturate(0.8);
+}
+
+/* Git activity ordered instructions */
+.git-activity-instructions,
+.git-activity-instructions ol,
+.git-activity-instructions li,
+.git-activity-instructions p,
+.git-activity-instructions h3 {
+  color: var(--scene-text) !important;
+}
+
+.git-activity-instructions {
+  border: 1px solid var(--line) !important;
+  border-radius: 6px;
+  background: var(--scene-surface) !important;
+  box-shadow: none;
+}
+
+.git-activity-instructions ol {
+  margin: 10px 0 0;
+  padding: 10px 12px 10px 38px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--scene-surface-alt) !important;
+  color: var(--scene-text) !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.7;
+  list-style-position: outside;
+}
+
+.git-activity-instructions ol li {
+  margin: 4px 0;
+  padding-left: 3px;
+  color: var(--scene-text) !important;
+}
+
+.git-activity-instructions ol li::marker {
+  color: var(--accent) !important;
+  font-family: "DM Mono", monospace;
+  font-weight: 800;
+}
+
+.git-activity-instructions .git-activity-index {
+  color: var(--accent) !important;
+  font-weight: 800;
+}
+
+.git-activity-instructions > p:not(.git-activity-index),
+.git-diff-check p {
+  color: var(--scene-muted) !important;
+}
+
+.git-diff-check {
+  border: 1px solid var(--line) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-text) !important;
+}
+
+.git-diff-check strong {
+  color: var(--accent) !important;
+}
+
+/* Remaining Web Creative instruction and status surfaces */
+.safety-banner {
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none;
+}
+
+.safety-banner strong {
+  color: var(--accent) !important;
+}
+
+.safety-banner p,
+.safety-banner b {
+  color: var(--scene-text) !important;
+}
+
+.git-practice-task,
+.git-diff-check,
+.git-level-quiz,
+.git-integrated-quiz,
+.publish-checklist,
+.publish-checklist label,
+.git-sim-view,
+.git-sim-view label,
+.git-sim-view input,
+.git-sim-view select,
+.git-sim-status,
+.git-activity-instructions,
+.git-activity-instructions ol,
+.git-activity-instructions li,
+.git-activity-instructions p,
+.git-level-quiz legend,
+.git-level-quiz label,
+.git-level-quiz .question-feedback {
+  color: var(--scene-text) !important;
+}
+
+.git-practice-task p,
+.git-diff-check p,
+.git-sim-status,
+.git-level-quiz p,
+.git-level-quiz .question-feedback,
+.publish-checklist label,
+.git-activity-instructions > p:not(.git-activity-index) {
+  color: var(--scene-muted) !important;
+}
+
+.git-practice-task,
+.git-diff-check,
+.git-level-quiz,
+.git-integrated-quiz {
+  border: 1px solid var(--line) !important;
+  background: var(--scene-surface) !important;
+  box-shadow: none;
+}
+
+.git-sim-view input,
+.git-sim-view select,
+.git-practice-task select,
+.git-level-quiz input,
+.git-integrated-certificate-builder input {
+  border: 1px solid var(--line) !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none;
+}
+
+.git-sim-view label,
+.publish-checklist label,
+.git-level-quiz legend,
+.git-level-quiz label {
+  color: var(--scene-text) !important;
+  font-weight: 700;
+}
+
+.git-sim-status,
+.git-practice-task #gitPracticeTaskStatus,
+.git-level-quiz .question-feedback {
+  min-height: 18px;
+  line-height: 1.5;
+}
+
+.diff-preview {
+  border: 1px solid var(--line) !important;
+  background: var(--scene-surface-alt) !important;
+  color: var(--scene-text) !important;
+}
+
+:root[data-theme="dark"] .diff-preview {
+  background: #171915 !important;
+  color: #f3efe6 !important;
+}
+
+.diff-preview .diff-add,
+.diff-preview span.diff-add {
+  color: #285f3a !important;
+}
+
+.diff-preview span:last-child {
+  color: #923827 !important;
+}
+
+:root[data-theme="dark"] .diff-preview .diff-add,
+:root[data-theme="dark"] .diff-preview span.diff-add {
+  color: #9bd0a8 !important;
+}
+
+:root[data-theme="dark"] .diff-preview span:last-child {
+  color: #f2a493 !important;
+}
+
+.git-level-quiz fieldset,
+.git-level-quiz form,
+.project-quiz-form,
+.project-quiz-question,
+.project-quiz-question label,
+.web-project-nav,
+.web-project-nav button,
+.publish-checklist,
+.publish-checklist label {
+  border-color: var(--line) !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none;
+}
+
+.git-level-quiz fieldset {
+  border: 1px solid var(--line) !important;
+  border-radius: 5px;
+  background: var(--scene-surface-alt) !important;
+}
+
+.git-level-quiz fieldset legend,
+.git-level-quiz fieldset label {
+  color: var(--scene-text) !important;
+}
+
+.project-quiz-question label {
+  border: 1px solid var(--line) !important;
+  background: var(--scene-surface-alt) !important;
+  color: var(--scene-text) !important;
+}
+
+.project-quiz-question label:hover,
+.git-level-quiz fieldset label:hover {
+  border-color: var(--accent) !important;
+  background: var(--scene-accent-soft) !important;
+}
+
+.web-project-nav {
+  border: 1px solid var(--line) !important;
+  border-radius: 6px;
+  background: var(--panel) !important;
+  padding: 7px;
+}
+
+.web-project-nav button {
+  border: 1px solid var(--line) !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-muted) !important;
+  box-shadow: none;
+}
+
+.web-project-nav button:hover,
+.web-project-nav button[aria-selected="true"] {
+  border-color: var(--accent) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--accent-dark) !important;
+}
+
+.web-project-nav button.is-done::after {
+  color: var(--scene-success) !important;
+}
+
+/* Kid arcade makeover */
+:root {
+  --arcade-blue: #5d70d6;
+  --arcade-cyan: #57bfc7;
+  --arcade-yellow: #f6c84b;
+  --arcade-coral: #e66a50;
+  --arcade-green: #66b56f;
+  --arcade-ink: #27294a;
+  --game-shadow: rgba(39, 41, 74, 0.16);
+}
+
+:root[data-theme="dark"] {
+  --arcade-ink: #f3efe6;
+  --game-shadow: rgba(0, 0, 0, 0.38);
+}
+
+body {
+  background-image:
+    radial-gradient(circle, rgba(93, 112, 214, 0.11) 1px, transparent 1px),
+    radial-gradient(circle, rgba(230, 106, 80, 0.09) 1px, transparent 1px) !important;
+  background-position: 0 0, 12px 12px !important;
+  background-size: 24px 24px, 24px 24px !important;
+}
+
+:root[data-theme="dark"] body {
+  background-image:
+    radial-gradient(circle, rgba(223, 128, 100, 0.12) 1px, transparent 1px),
+    radial-gradient(circle, rgba(87, 191, 199, 0.08) 1px, transparent 1px) !important;
+}
+
+.home-hero,
+.practice-hero,
+.projects-intro,
+.journey-intro {
+  border-bottom: 3px solid var(--line) !important;
+}
+
+.challenge-card,
+.update-card,
+.foundation-card,
+.path-step,
+.student-project,
+.level-card,
+.roadmap-card,
+.project-card,
+.unit-game-panel,
+.roadmap-score,
+.creative-track-panel,
+.git-tool-panel,
+.web-project {
+  border: 2px solid var(--arcade-ink) !important;
+  border-radius: 10px !important;
+  box-shadow: 7px 7px 0 var(--game-shadow) !important;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+:root[data-theme="dark"] .challenge-card,
+:root[data-theme="dark"] .update-card,
+:root[data-theme="dark"] .foundation-card,
+:root[data-theme="dark"] .path-step,
+:root[data-theme="dark"] .student-project,
+:root[data-theme="dark"] .level-card,
+:root[data-theme="dark"] .roadmap-card,
+:root[data-theme="dark"] .project-card,
+:root[data-theme="dark"] .unit-game-panel,
+:root[data-theme="dark"] .roadmap-score,
+:root[data-theme="dark"] .creative-track-panel,
+:root[data-theme="dark"] .git-tool-panel,
+:root[data-theme="dark"] .web-project {
+  border-color: #aeb1a3 !important;
+}
+
+.challenge-card:hover,
+.update-card:hover,
+.foundation-card:hover,
+.path-step:hover,
+.student-project:hover,
+.level-card:hover,
+.roadmap-card:hover,
+.project-card:hover,
+.unit-game-panel:hover,
+.roadmap-score:hover,
+.creative-track-panel:hover,
+.git-tool-panel:hover,
+.web-project:hover {
+  transform: translateY(-5px) rotate(-0.25deg);
+  box-shadow: 10px 12px 0 var(--game-shadow) !important;
+}
+
+.update-icon,
+.card-emoji b,
+.path-icon,
+.level-number,
+.stage-number,
+.practice-stages button > span,
+.roadmap-stages span,
+.floating-note b {
+  border: 2px solid var(--arcade-ink) !important;
+  border-radius: 7px;
+  background: var(--arcade-yellow) !important;
+  color: var(--arcade-ink) !important;
+  box-shadow: 3px 3px 0 var(--game-shadow);
+}
+
+:root[data-theme="dark"] .update-icon,
+:root[data-theme="dark"] .card-emoji b,
+:root[data-theme="dark"] .path-icon,
+:root[data-theme="dark"] .level-number,
+:root[data-theme="dark"] .stage-number,
+:root[data-theme="dark"] .practice-stages button > span,
+:root[data-theme="dark"] .roadmap-stages span,
+:root[data-theme="dark"] .floating-note b {
+  border-color: #bfc2b6 !important;
+  color: #27294a !important;
+}
+
+.update-featured,
+.foundation-main,
+.path-start,
+.level-start,
+.roadmap-card.ready,
+.project-choice[aria-expanded="true"] {
+  background:
+    linear-gradient(135deg, rgba(246, 200, 75, 0.22), transparent 48%),
+    var(--panel) !important;
+}
+
+.nav-cta,
+.primary-link,
+.primary-button,
+.action-button,
+.journey-header nav .nav-cta,
+.theme-toggle,
+.scene-play-button,
+.roadmap-play,
+.game-control-buttons #gamePlay,
+.quiz-start:not(:disabled),
+.scratchjr-done-button[aria-pressed="true"],
+.web-done-button[aria-pressed="true"],
+#downloadScratchBadge,
+#downloadScratchJrBadge,
+#downloadCanvaBadge,
+#downloadGoogleSitesCertificate,
+#downloadKoduCertificate {
+  border: 2px solid var(--arcade-ink) !important;
+  border-radius: 7px !important;
+  box-shadow: 4px 4px 0 var(--game-shadow) !important;
+  text-transform: none;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    filter 120ms ease,
+    background 120ms ease;
+}
+
+.nav-cta:hover,
+.primary-link:hover,
+.primary-button:hover,
+.action-button:hover,
+.journey-header nav .nav-cta:hover,
+.scene-play-button:hover,
+.roadmap-play:hover,
+.game-control-buttons #gamePlay:hover,
+.quiz-start:not(:disabled):hover,
+#downloadScratchBadge:hover:not(:disabled),
+#downloadScratchJrBadge:hover:not(:disabled),
+#downloadCanvaBadge:hover:not(:disabled),
+#downloadGoogleSitesCertificate:hover:not(:disabled),
+#downloadKoduCertificate:hover:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 2px 2px 0 var(--game-shadow) !important;
+  filter: none;
+}
+
+.practice-stages {
+  border: 2px dashed var(--arcade-blue) !important;
+  background:
+    radial-gradient(circle at 12px 12px, rgba(93, 112, 214, 0.12) 2px, transparent 3px),
+    var(--scene-bg) !important;
+  background-size: 24px 24px;
+  border-radius: 10px !important;
+}
+
+.practice-stages button {
+  border: 2px solid var(--line) !important;
+  border-radius: 8px !important;
+  box-shadow: 3px 3px 0 var(--game-shadow);
+}
+
+.practice-stages button.active {
+  border: 3px solid var(--arcade-coral) !important;
+  background:
+    linear-gradient(135deg, rgba(246, 200, 75, 0.45), rgba(230, 106, 80, 0.12)),
+    var(--scene-surface) !important;
+  transform: translateY(-3px);
+  box-shadow: 5px 6px 0 var(--game-shadow) !important;
+}
+
+.practice-stages button.active > span {
+  border-color: var(--arcade-ink) !important;
+  background: var(--arcade-coral) !important;
+  color: #fff !important;
+  transform: rotate(-5deg);
+}
+
+.practice-stages button.complete {
+  border-color: var(--arcade-green) !important;
+  background: rgba(102, 181, 111, 0.16) !important;
+}
+
+.practice-stages button.complete > span {
+  border-color: var(--arcade-green) !important;
+  background: var(--arcade-green) !important;
+  color: #fff !important;
+}
+
+.unit-game-box,
+.game-overlay,
+.stage-play-area,
+.project-detail,
+.project-browser,
+.web-project,
+.git-side-simulator,
+.creative-track-panel,
+.scratch-badge-preview,
+.scratchjr-master-award,
+.canva-award,
+.google-sites-certificate,
+.kodu-certificate,
+.web-certificate,
+.git-integrated-certificate {
+  border: 2px solid var(--arcade-ink) !important;
+  border-radius: 12px !important;
+  box-shadow: 7px 7px 0 var(--game-shadow) !important;
+}
+
+:root[data-theme="dark"] .unit-game-box,
+:root[data-theme="dark"] .game-overlay,
+:root[data-theme="dark"] .stage-play-area,
+:root[data-theme="dark"] .project-detail,
+:root[data-theme="dark"] .project-browser,
+:root[data-theme="dark"] .web-project,
+:root[data-theme="dark"] .git-side-simulator,
+:root[data-theme="dark"] .creative-track-panel,
+:root[data-theme="dark"] .scratch-badge-preview,
+:root[data-theme="dark"] .scratchjr-master-award,
+:root[data-theme="dark"] .canva-award,
+:root[data-theme="dark"] .google-sites-certificate,
+:root[data-theme="dark"] .kodu-certificate,
+:root[data-theme="dark"] .web-certificate,
+:root[data-theme="dark"] .git-integrated-certificate {
+  border-color: #aeb1a3 !important;
+}
+
+.game-overlay {
+  background:
+    radial-gradient(circle, rgba(93, 112, 214, 0.15) 2px, transparent 3px),
+    var(--scene-surface) !important;
+  background-size: 22px 22px;
+}
+
+.game-overlay strong {
+  padding: 8px 12px;
+  border: 2px solid var(--arcade-ink);
+  border-radius: 8px;
+  background: var(--arcade-yellow);
+  color: var(--arcade-ink) !important;
+  box-shadow: 5px 5px 0 var(--game-shadow);
+  transform: rotate(-1deg);
+}
+
+.game-overlay-emoji {
+  filter: drop-shadow(4px 5px 0 rgba(39, 41, 74, 0.16));
+  animation: arcade-bounce 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes arcade-bounce {
+  from { transform: translateY(0) rotate(-3deg); }
+  to { transform: translateY(-8px) rotate(3deg); }
+}
+
+.key-target strong,
+.word-card strong,
+.unit-target,
+.memory-button,
+.badge-canvas,
+.scratch-badge-medal,
+.scratchjr-master-seal,
+.canva-award-seal,
+.google-sites-certificate-seal,
+.kodu-certificate-seal,
+.web-certificate-seal,
+.git-certificate-seal,
+.creative-track-certificate-seal,
+.finale-medal,
+.certificate-medal,
+.badge-ring {
+  border: 3px solid var(--arcade-ink) !important;
+  box-shadow:
+    4px 4px 0 var(--arcade-coral),
+    8px 8px 0 var(--game-shadow) !important;
+}
+
+.junior-coder-badge,
+.scratchjr-master-preview,
+.canva-award-preview,
+.google-sites-certificate-preview,
+.kodu-certificate-preview,
+.creative-track-certificate-preview,
+.git-certificate-preview,
+.web-certificate-preview,
+.completion-certificate {
+  position: relative;
+  overflow: hidden;
+  border: 4px solid var(--arcade-ink) !important;
+  border-radius: 14px !important;
+  background:
+    radial-gradient(circle at 12% 12%, var(--arcade-yellow) 0 3px, transparent 4px),
+    radial-gradient(circle at 88% 18%, var(--arcade-cyan) 0 3px, transparent 4px),
+    radial-gradient(circle at 50% 25%, #ffffff, #fff6d8 55%, #ffe2f2 100%) !important;
+  background-size: 26px 26px, 26px 26px, auto !important;
+  box-shadow:
+    inset 0 0 0 6px rgba(93, 112, 214, 0.18),
+    8px 8px 0 var(--game-shadow) !important;
+}
+
+.junior-coder-badge::before,
+.scratchjr-master-preview::before,
+.canva-award-preview::before,
+.google-sites-certificate-preview::before,
+.kodu-certificate-preview::before,
+.creative-track-certificate-preview::before,
+.git-certificate-preview::before,
+.web-certificate-preview::before,
+.completion-certificate::before {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  content: "</>";
+  color: var(--arcade-blue);
+  font: 900 0.68rem "DM Mono", monospace;
+  letter-spacing: -0.12em;
+  opacity: 0.9;
+}
+
+.junior-coder-badge::after,
+.scratchjr-master-preview::after,
+.canva-award-preview::after,
+.google-sites-certificate-preview::after,
+.kodu-certificate-preview::after,
+.creative-track-certificate-preview::after,
+.git-certificate-preview::after,
+.web-certificate-preview::after,
+.completion-certificate::after {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  content: "★ LVL UP";
+  color: var(--arcade-coral);
+  font: 900 0.55rem "DM Mono", monospace;
+  letter-spacing: 0.08em;
+}
+
+.scratch-badge-medal,
+.scratchjr-master-seal,
+.canva-award-seal,
+.google-sites-certificate-seal,
+.kodu-certificate-seal,
+.web-certificate-seal,
+.git-certificate-seal,
+.creative-track-certificate-seal,
+.finale-medal,
+.certificate-medal {
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55), transparent 20%),
+    linear-gradient(145deg, var(--arcade-yellow), var(--arcade-coral) 58%, var(--arcade-blue)) !important;
+  color: #27294a !important;
+  animation: badge-pop 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes badge-pop {
+  from { transform: rotate(-2deg) scale(1); }
+  to { transform: rotate(2deg) scale(1.035); }
+}
+
+.scratch-badge-medal::before,
+.scratch-badge-medal::after,
+.certificate-medal::before,
+.certificate-medal::after {
+  filter: saturate(1.15);
+}
+
+.scratch-badge-kicker,
+.scratchjr-badge-kicker,
+.canva-badge-kicker,
+.google-sites-certificate-kicker,
+.kodu-certificate-kicker,
+.creative-track-certificate-preview p,
+.git-certificate-kicker,
+.web-certificate-kicker {
+  color: #843821 !important;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.roadmap-card.complete,
+.roadmap-card.level-just-passed {
+  border: 3px solid var(--arcade-green) !important;
+  background:
+    linear-gradient(135deg, rgba(102, 181, 111, 0.22), transparent 55%),
+    var(--scene-surface) !important;
+  box-shadow: 7px 7px 0 rgba(102, 181, 111, 0.18) !important;
+}
+
+.roadmap-stages span.complete,
+.scratchjr-done-button[aria-pressed="true"],
+.canva-done-button[aria-pressed="true"],
+.google-sites-done-button[aria-pressed="true"],
+.kodu-done-button[aria-pressed="true"],
+.web-done-button[aria-pressed="true"] {
+  border: 2px solid var(--arcade-green) !important;
+  background: rgba(102, 181, 111, 0.18) !important;
+  color: #285f3a !important;
+  box-shadow: 3px 3px 0 rgba(102, 181, 111, 0.18);
+}
+
+:root[data-theme="dark"] .roadmap-stages span.complete,
+:root[data-theme="dark"] .scratchjr-done-button[aria-pressed="true"],
+:root[data-theme="dark"] .canva-done-button[aria-pressed="true"],
+:root[data-theme="dark"] .google-sites-done-button[aria-pressed="true"],
+:root[data-theme="dark"] .kodu-done-button[aria-pressed="true"],
+:root[data-theme="dark"] .web-done-button[aria-pressed="true"] {
+  color: #b8e8c1 !important;
+}
+
+.platform-nav,
+.scratchjr-project-nav,
+.web-tool-nav,
+.web-project-nav,
+.game-control-bar,
+.roadmap-stages,
+.score-lines {
+  border: 2px solid var(--arcade-ink) !important;
+  border-radius: 9px !important;
+  box-shadow: 4px 4px 0 var(--game-shadow);
+}
+
+:root[data-theme="dark"] .platform-nav,
+:root[data-theme="dark"] .scratchjr-project-nav,
+:root[data-theme="dark"] .web-tool-nav,
+:root[data-theme="dark"] .web-project-nav,
+:root[data-theme="dark"] .game-control-bar,
+:root[data-theme="dark"] .roadmap-stages,
+:root[data-theme="dark"] .score-lines {
+  border-color: #aeb1a3 !important;
+}
+
+.platform-nav button[aria-selected="true"],
+.scratchjr-project-tab[aria-selected="true"],
+.web-tool-nav button[aria-selected="true"],
+.web-project-nav button[aria-selected="true"],
+.git-activity-nav button.is-active,
+.git-sim-tabs button.is-active {
+  border: 2px solid var(--arcade-coral) !important;
+  background: var(--arcade-yellow) !important;
+  color: var(--arcade-ink) !important;
+  box-shadow: 3px 3px 0 var(--game-shadow);
+  transform: translateY(-2px);
+}
+
+.project-choice:hover,
+.project-card:hover,
+.canva-project:hover,
+.google-sites-project:hover,
+.kodu-game:hover,
+.creative-track-card:hover,
+.git-practice-task:hover,
+.roadmap-card:hover {
+  border-color: var(--arcade-blue) !important;
+  box-shadow: 8px 9px 0 var(--game-shadow) !important;
+}
+
+/* Clean achievement certificate frame */
+.certificate-preview,
+.scratch-badge-preview,
+.scratchjr-master-award,
+.canva-award,
+.google-sites-certificate,
+.kodu-certificate,
+.creative-track-certificate,
+.git-integrated-certificate,
+.web-certificate {
+  padding: 18px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 10px !important;
+  background: var(--scene-surface-alt) !important;
+  box-shadow: none !important;
+}
+
+.completion-certificate,
+.junior-coder-badge,
+.scratchjr-master-preview,
+.canva-award-preview,
+.google-sites-certificate-preview,
+.kodu-certificate-preview,
+.creative-track-certificate-preview,
+.git-certificate-preview,
+.web-certificate-preview {
+  position: relative;
+  min-height: 420px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 30px !important;
+  overflow: hidden;
+  border: 2px solid #27294a !important;
+  border-radius: 8px !important;
+  background:
+    linear-gradient(#27294a, #27294a) 18px 18px / 52px 2px no-repeat,
+    linear-gradient(#27294a, #27294a) 18px 18px / 2px 52px no-repeat,
+    linear-gradient(#27294a, #27294a) calc(100% - 70px) calc(100% - 18px) / 52px 2px no-repeat,
+    linear-gradient(#27294a, #27294a) calc(100% - 18px) calc(100% - 70px) / 2px 52px no-repeat,
+    #fffdf7 !important;
+  color: #27294a !important;
+  text-align: center;
+  box-shadow:
+    inset 0 0 0 7px #fffdf7,
+    inset 0 0 0 9px #d6c9a5,
+    6px 7px 0 rgba(39, 41, 74, 0.14) !important;
+}
+
+.completion-certificate::before,
+.junior-coder-badge::before,
+.scratchjr-master-preview::before,
+.canva-award-preview::before,
+.google-sites-certificate-preview::before,
+.kodu-certificate-preview::before,
+.creative-track-certificate-preview::before,
+.git-certificate-preview::before,
+.web-certificate-preview::before,
+.completion-certificate::after,
+.junior-coder-badge::after,
+.scratchjr-master-preview::after,
+.canva-award-preview::after,
+.google-sites-certificate-preview::after,
+.kodu-certificate-preview::after,
+.creative-track-certificate-preview::after,
+.git-certificate-preview::after,
+.web-certificate-preview::after {
+  content: none !important;
+  display: none !important;
+}
+
+.certificate-frame {
+  width: 100%;
+  min-height: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.certificate-brand,
+.scratch-badge-brand,
+.scratchjr-badge-brand,
+.canva-badge-brand,
+.google-sites-certificate-brand,
+.kodu-certificate-brand,
+.git-certificate-brand,
+.web-certificate-brand,
+.creative-track-certificate-preview p {
+  margin: 0 !important;
+  color: #27294a !important;
+  font: 900 0.68rem "DM Mono", monospace !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase;
+}
+
+.certificate-kicker,
+.scratch-badge-kicker,
+.scratchjr-badge-kicker,
+.canva-badge-kicker,
+.google-sites-certificate-kicker,
+.kodu-certificate-kicker,
+.git-certificate-kicker,
+.web-certificate-kicker {
+  margin: 0 !important;
+  color: #843821 !important;
+  font: 900 0.63rem "DM Mono", monospace !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+}
+
+.completion-certificate h3,
+.junior-coder-badge h3,
+.scratchjr-master-preview h4,
+.canva-award-preview h4,
+.google-sites-certificate-preview h4,
+.kodu-certificate-preview h4,
+.creative-track-certificate-preview h4,
+.git-certificate-preview h4,
+.web-certificate-preview h3 {
+  margin: 2px 0 4px !important;
+  color: #27294a !important;
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-size: clamp(1.8rem, 4vw, 2.8rem) !important;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.certificate-awarded,
+.scratch-badge-awarded,
+.scratchjr-badge-awarded,
+.canva-badge-awarded,
+.google-sites-certificate-awarded,
+.kodu-certificate-awarded,
+.git-certificate-awarded,
+.web-certificate-awarded,
+.creative-track-certificate-preview span {
+  margin: 8px 0 0 !important;
+  color: #62675f !important;
+  font-size: 0.72rem !important;
+  font-weight: 700;
+}
+
+.certificate-recipient,
+.scratch-badge-recipient,
+.scratchjr-badge-recipient,
+.canva-badge-recipient,
+.google-sites-certificate-recipient,
+.kodu-certificate-recipient,
+.git-certificate-recipient,
+.web-certificate-recipient,
+.creative-track-certificate-preview strong {
+  min-width: min(80%, 360px);
+  margin: 0 0 4px !important;
+  padding: 5px 14px 7px;
+  border-bottom: 2px solid #27294a;
+  color: #843821 !important;
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-size: clamp(1.45rem, 3vw, 2.25rem) !important;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.certificate-copy,
+.scratch-badge-copy,
+.scratchjr-badge-copy,
+.canva-badge-copy,
+.google-sites-certificate-copy,
+.kodu-certificate-copy,
+.git-certificate-copy,
+.web-certificate-copy,
+.creative-track-certificate-copy {
+  max-width: 48ch;
+  margin: 4px auto 0 !important;
+  color: #454941 !important;
+  font-size: 0.72rem !important;
+  line-height: 1.55 !important;
+}
+
+.certificate-footer,
+.scratch-badge-date,
+.scratchjr-badge-date,
+.canva-badge-date,
+.google-sites-certificate-date,
+.kodu-certificate-date,
+.git-certificate-preview time,
+.web-certificate-date,
+.creative-track-certificate-preview time {
+  width: min(82%, 430px);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #d6c9a5;
+  color: #62675f !important;
+  font: 700 0.62rem "DM Mono", monospace !important;
+}
+
+.certificate-medal,
+.scratch-badge-medal,
+.scratchjr-master-seal,
+.canva-award-seal,
+.google-sites-certificate-seal,
+.kodu-certificate-seal,
+.web-certificate-seal,
+.git-certificate-seal,
+.creative-track-certificate-seal {
+  width: 82px;
+  height: 82px;
+  margin: 0 0 4px !important;
+  border: 3px solid #27294a !important;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #fff4a6 0 8%, transparent 9%),
+    linear-gradient(145deg, #f6c84b 0 38%, #e66a50 39% 68%, #5d70d6 69%) !important;
+  color: #27294a !important;
+  box-shadow:
+    0 0 0 5px #fffdf7,
+    0 0 0 7px #27294a,
+    5px 6px 0 rgba(39, 41, 74, 0.16) !important;
+  animation: none !important;
+}
+
+.scratch-badge-medal::before,
+.scratch-badge-medal::after,
+.certificate-medal::before,
+.certificate-medal::after {
+  display: none !important;
+}
+
+.certificate-medal {
+  grid-template-rows: auto auto auto;
+  gap: 0;
+}
+
+.certificate-medal > span,
+.certificate-medal > strong,
+.certificate-medal > small,
+.scratch-badge-medal > span,
+.scratch-badge-medal > strong,
+.scratch-badge-medal > small {
+  color: #27294a !important;
+  text-shadow: none !important;
+}
+
+.completion-certificate *,
+.junior-coder-badge *,
+.scratchjr-master-preview *,
+.canva-award-preview *,
+.google-sites-certificate-preview *,
+.kodu-certificate-preview *,
+.creative-track-certificate-preview *,
+.git-certificate-preview *,
+.web-certificate-preview * {
+  text-shadow: none !important;
+}
+
+@media (max-width: 760px) {
+  .certificate-preview,
+  .scratch-badge-preview,
+  .scratchjr-master-award,
+  .canva-award,
+  .google-sites-certificate,
+  .kodu-certificate,
+  .creative-track-certificate,
+  .git-integrated-certificate,
+  .web-certificate {
+    padding: 10px !important;
+  }
+
+  .completion-certificate,
+  .junior-coder-badge,
+  .scratchjr-master-preview,
+  .canva-award-preview,
+  .google-sites-certificate-preview,
+  .kodu-certificate-preview,
+  .creative-track-certificate-preview,
+  .git-certificate-preview,
+  .web-certificate-preview {
+    min-height: 380px;
+    padding: 22px 16px !important;
+  }
+
+  .certificate-medal,
+  .scratch-badge-medal,
+  .scratchjr-master-seal,
+  .canva-award-seal,
+  .google-sites-certificate-seal,
+  .kodu-certificate-seal,
+  .web-certificate-seal,
+  .git-certificate-seal,
+  .creative-track-certificate-seal {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-overlay-emoji,
+  .scratch-badge-medal,
+  .scratchjr-master-seal,
+  .canva-award-seal,
+  .google-sites-certificate-seal,
+  .kodu-certificate-seal,
+  .web-certificate-seal,
+  .git-certificate-seal,
+  .creative-track-certificate-seal,
+  .finale-medal,
+  .certificate-medal,
+  .badge-ring {
+    animation: none !important;
+  }
+}
+
+/* Ready-to-play overlay and roadmap status */
+#unitGameBox .game-overlay,
+#unitGameBox .game-overlay strong,
+#unitGameBox .game-overlay > span,
+#unitGameBox .game-overlay-emoji {
+  color: var(--scene-text) !important;
+  text-shadow: none !important;
+}
+
+#unitGameBox .game-overlay {
+  border: 1px solid var(--scene-border);
+  background: var(--scene-surface) !important;
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] #unitGameBox .game-overlay {
+  background: var(--scene-surface) !important;
+}
+
+#unitGameBox .game-overlay > span:last-child {
+  color: var(--scene-muted) !important;
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+#unitGameBox .scene-play-button {
+  min-width: 168px;
+  min-height: 48px;
+  border: 1px solid var(--accent) !important;
+  border-radius: 4px;
+  background: var(--accent) !important;
+  color: #fffaf3 !important;
+  box-shadow: none !important;
+  font-size: 0.78rem;
+  font-weight: 800;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+#unitGameBox .scene-play-button:hover {
+  background: var(--accent-dark) !important;
+  color: #fffaf3 !important;
+  box-shadow: none !important;
+  transform: translateY(-2px);
+}
+
+#unitGameBox .scene-play-button:active {
+  transform: translateY(0);
+}
+
+.roadmap-card .hours {
+  border-top: 1px solid var(--line) !important;
+  color: var(--scene-muted) !important;
+}
+
+.roadmap-card:not(.locked) .hours {
+  color: var(--accent) !important;
+}
+
+:root[data-theme="dark"] .roadmap-card:not(.locked) .hours {
+  color: var(--accent) !important;
+}
+
+.roadmap-card.complete .hours {
+  color: var(--scene-success) !important;
+}
+
+:root[data-theme="dark"] .roadmap-card:not(.locked) .hours {
+  color: var(--accent) !important;
+}
+
+/* Foundations header and practice controls */
+.topbar nav {
+  min-height: 44px;
+  align-items: center;
+  padding: 4px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+  background: var(--panel) !important;
+  box-shadow: none;
+}
+
+.topbar nav a {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--muted) !important;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.topbar nav a:hover {
+  border-color: var(--line) !important;
+  background: var(--scene-surface-alt) !important;
+  color: var(--ink) !important;
+}
+
+.topbar nav a.active {
+  border-color: var(--accent) !important;
+  background: var(--accent) !important;
+  color: #fffaf3 !important;
+  box-shadow: none;
+}
+
+.topbar nav a.active:hover {
+  background: var(--accent-dark) !important;
+  color: #fffaf3 !important;
+}
+
+.practice-label {
+  min-height: 34px;
+  border: 1px solid var(--line) !important;
+  border-radius: 4px !important;
+  background: var(--panel) !important;
+  color: var(--muted) !important;
+  box-shadow: none;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.practice-label::before {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  box-shadow: none;
+}
+
+.practice-stages {
+  gap: 10px !important;
+  padding: 10px;
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+  background: var(--scene-bg) !important;
+}
+
+.practice-stages button {
+  min-height: 72px;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 4px 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--line) !important;
+  border-radius: 5px !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-muted) !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+.practice-stages button > span {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line) !important;
+  border-radius: 50%;
+  background: var(--scene-surface-alt) !important;
+  color: var(--scene-text) !important;
+  font-size: 0.72rem;
+}
+
+.practice-stages button strong {
+  color: var(--scene-text) !important;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.practice-stages button small {
+  color: var(--scene-muted) !important;
+  font-size: 0.66rem;
+}
+
+.practice-stages button:hover:not(:disabled) {
+  border-color: var(--accent) !important;
+  background: var(--scene-accent-soft) !important;
+  transform: translateY(-1px);
+}
+
+.practice-stages button.active {
+  border: 2px solid var(--accent) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-text) !important;
+}
+
+.practice-stages button.active > span {
+  border-color: var(--accent) !important;
+  background: var(--accent) !important;
+  color: #fffaf3 !important;
+}
+
+.practice-stages button.complete {
+  border-color: var(--scene-success) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-success) !important;
+}
+
+.practice-stages button.complete > span {
+  border-color: var(--scene-success) !important;
+  background: var(--scene-success) !important;
+  color: #fffaf3 !important;
+}
+
+.practice-stages button:disabled {
+  opacity: 0.48;
+  filter: none;
+}
+
+.game-control-bar {
+  padding: 12px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+  background: var(--scene-bg) !important;
+}
+
+.game-setting {
+  color: var(--scene-muted) !important;
+  font-size: 0.66rem;
+}
+
+.game-setting select {
+  min-height: 40px;
+  border: 1px solid var(--line) !important;
+  border-radius: 4px !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  font-size: 0.72rem;
+}
+
+.game-control-buttons button,
+.roadmap-play,
+.certificate-builder button,
+#printCertificate,
+#gamePlay,
+#gamePause,
+#gameFinish,
+#gameNext,
+#gameFullscreen {
+  min-height: 40px;
+  border: 1px solid var(--line) !important;
+  border-radius: 4px !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none !important;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.game-control-buttons button:hover:not(:disabled),
+.roadmap-play:hover:not(:disabled),
+.certificate-builder button:hover:not(:disabled),
+#printCertificate:hover:not(:disabled),
+#gamePause:hover:not(:disabled),
+#gameFinish:hover:not(:disabled),
+#gameNext:hover:not(:disabled),
+#gameFullscreen:hover:not(:disabled) {
+  border-color: var(--accent) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-text) !important;
+  transform: translateY(-1px);
+}
+
+.game-control-buttons #gamePlay,
+.roadmap-play:not(:disabled),
+.certificate-builder button:not(:disabled),
+#printCertificate:not(:disabled) {
+  border-color: var(--accent) !important;
+  background: var(--accent) !important;
+  color: #fffaf3 !important;
+}
+
+.game-control-buttons #gamePlay:hover,
+.roadmap-play:hover:not(:disabled),
+.certificate-builder button:hover:not(:disabled),
+#printCertificate:hover:not(:disabled) {
+  background: var(--accent-dark) !important;
+  color: #fffaf3 !important;
+}
+
+.game-control-buttons button:disabled,
+.roadmap-play:disabled,
+.certificate-builder button:disabled,
+#printCertificate:disabled {
+  border-color: var(--line) !important;
+  background: var(--scene-surface-alt) !important;
+  color: var(--scene-muted) !important;
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.roadmap-card {
+  border: 1px solid var(--line) !important;
+  background: var(--scene-surface) !important;
+  color: var(--scene-text) !important;
+  box-shadow: none !important;
+}
+
+.roadmap-card.locked {
+  background: var(--scene-surface-alt) !important;
+  color: var(--scene-muted) !important;
+  opacity: 0.72;
+}
+
+.roadmap-card.complete {
+  border: 2px solid var(--scene-success) !important;
+}
+
+.roadmap-stages span,
+.roadmap-stages span.complete {
+  border: 1px solid var(--line);
+  background: var(--scene-surface-alt) !important;
+  color: var(--scene-muted) !important;
+}
+
+.roadmap-stages span.complete {
+  border-color: var(--scene-success) !important;
+  background: var(--scene-accent-soft) !important;
+  color: var(--scene-success) !important;
+}
+
+.theme-toggle {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 4px !important;
+  font-size: 1rem;
+}
+
+/* Vibrant achievement certificate finish */
+.completion-certificate,
+.junior-coder-badge,
+.scratchjr-master-preview,
+.canva-award-preview,
+.google-sites-certificate-preview,
+.kodu-certificate-preview,
+.creative-track-certificate-preview,
+.git-certificate-preview,
+.web-certificate-preview {
+  position: relative;
+  min-height: 500px;
+  border: 9px solid #26324d !important;
+  border-radius: 18px !important;
+  outline: 3px solid #f2cb67;
+  outline-offset: -18px;
+  background:
+    radial-gradient(circle at 8% 20%, #f2cb67 0 5px, transparent 6px),
+    radial-gradient(circle at 92% 18%, #e66a50 0 5px, transparent 6px),
+    radial-gradient(circle at 12% 82%, #57bfc7 0 5px, transparent 6px),
+    radial-gradient(circle at 90% 78%, #5d70d6 0 5px, transparent 6px),
+    linear-gradient(135deg, rgba(93, 112, 214, 0.07), transparent 38%),
+    linear-gradient(155deg, #fffdf5 0%, #fff5cf 100%) !important;
+  background-size: 34px 34px, 34px 34px, 34px 34px, 34px 34px, auto, auto !important;
+  box-shadow:
+    inset 0 0 0 8px #fffaf0,
+    inset 0 0 0 11px #26324d,
+    12px 14px 0 rgba(93, 112, 214, 0.14),
+    0 18px 38px rgba(39, 41, 74, 0.16) !important;
+  color: #26324d !important;
+  isolation: isolate;
+}
+
+.completion-certificate::before,
+.junior-coder-badge::before,
+.scratchjr-master-preview::before,
+.canva-award-preview::before,
+.google-sites-certificate-preview::before,
+.kodu-certificate-preview::before,
+.creative-track-certificate-preview::before,
+.git-certificate-preview::before,
+.web-certificate-preview::before {
+  content: "★ OFFICIAL ACHIEVEMENT ★";
+  position: absolute;
+  z-index: 3;
+  top: 26px;
+  left: 50%;
+  min-width: 260px;
+  padding: 9px 18px;
+  border: 3px solid #26324d;
+  border-radius: 999px;
+  background: #f2cb67;
+  color: #26324d;
+  box-shadow: 5px 5px 0 rgba(230, 106, 80, 0.85);
+  font: 900 0.62rem "DM Mono", monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translateX(-50%) rotate(-1deg);
+  display: block !important;
+}
+
+.completion-certificate::after,
+.junior-coder-badge::after,
+.scratchjr-master-preview::after,
+.canva-award-preview::after,
+.google-sites-certificate-preview::after,
+.kodu-certificate-preview::after,
+.creative-track-certificate-preview::after,
+.git-certificate-preview::after,
+.web-certificate-preview::after {
+  content: "★ KEEP BUILDING  •  LEVEL UP  ★";
+  position: absolute;
+  z-index: 3;
+  right: 28px;
+  bottom: 22px;
+  left: 28px;
+  min-height: 29px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  border-top: 2px solid #26324d;
+  border-bottom: 2px solid #26324d;
+  background: rgba(255, 250, 240, 0.94);
+  color: #26324d;
+  font: 900 0.55rem "DM Mono", monospace;
+  letter-spacing: 0.12em;
+}
+
+.completion-certificate .certificate-frame,
+.junior-coder-badge,
+.scratchjr-master-preview,
+.canva-award-preview,
+.google-sites-certificate-preview,
+.kodu-certificate-preview,
+.creative-track-certificate-preview,
+.git-certificate-preview,
+.web-certificate-preview {
+  justify-content: center;
+  padding-top: 62px !important;
+  padding-bottom: 58px !important;
+}
+
+.certificate-medal,
+.scratch-badge-medal,
+.scratchjr-master-seal,
+.canva-award-seal,
+.google-sites-certificate-seal,
+.kodu-certificate-seal,
+.web-certificate-seal,
+.git-certificate-seal,
+.creative-track-certificate-seal {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 8px !important;
+  border: 4px solid #26324d !important;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 24%, #fffdf5 0 7%, transparent 8%),
+    conic-gradient(from -30deg, #f2cb67 0 25%, #e66a50 25% 50%, #57bfc7 50% 75%, #5d70d6 75%) !important;
+  color: #26324d !important;
+  box-shadow:
+    0 0 0 6px #fffaf0,
+    0 0 0 9px #26324d,
+    7px 8px 0 #e66a50,
+    12px 13px 0 rgba(93, 112, 214, 0.22) !important;
+  transform: rotate(-2deg);
+  animation: award-bob 2.4s ease-in-out infinite alternate;
+}
+
+.certificate-medal::before,
+.certificate-medal::after,
+.scratch-badge-medal::before,
+.scratch-badge-medal::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  display: block;
+  top: 58px;
+  width: 31px;
+  height: 58px;
+  border: 2px solid #26324d;
+  background: #e66a50;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+}
+
+.certificate-medal::before,
+.scratch-badge-medal::before {
+  left: 3px;
+  transform: rotate(8deg);
+}
+
+.certificate-medal::after,
+.scratch-badge-medal::after {
+  right: 3px;
+  background: #57bfc7;
+  transform: rotate(-8deg);
+}
+
+@keyframes award-bob {
+  from { transform: rotate(-3deg) translateY(0); }
+  to { transform: rotate(3deg) translateY(-4px); }
+}
+
+.completion-certificate h3,
+.junior-coder-badge h3,
+.scratchjr-master-preview h4,
+.canva-award-preview h4,
+.google-sites-certificate-preview h4,
+.kodu-certificate-preview h4,
+.creative-track-certificate-preview h4,
+.git-certificate-preview h4,
+.web-certificate-preview h3 {
+  position: relative;
+  max-width: 17ch;
+  margin: 2px 0 0 !important;
+  color: #26324d !important;
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-size: clamp(2.25rem, 5vw, 3.5rem) !important;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.certificate-recipient,
+.scratch-badge-recipient,
+.scratchjr-badge-recipient,
+.canva-badge-recipient,
+.google-sites-certificate-recipient,
+.kodu-certificate-recipient,
+.git-certificate-recipient,
+.web-certificate-recipient,
+.creative-track-certificate-preview strong {
+  min-width: min(72%, 380px);
+  margin: 2px 0 0 !important;
+  padding: 8px 20px 10px;
+  border: 3px solid #26324d;
+  border-radius: 999px;
+  background: #fffdf5;
+  color: var(--activity-accent, #843821) !important;
+  box-shadow: 5px 5px 0 rgba(242, 203, 103, 0.92);
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-size: clamp(1.6rem, 3.5vw, 2.5rem) !important;
+  line-height: 1;
+  text-align: center;
+}
+
+.certificate-copy,
+.scratch-badge-copy,
+.scratchjr-badge-copy,
+.canva-badge-copy,
+.google-sites-certificate-copy,
+.kodu-certificate-copy,
+.git-certificate-copy,
+.web-certificate-copy,
+.creative-track-certificate-copy {
+  max-width: 52ch;
+  margin: 4px auto 0 !important;
+  color: #4f544d !important;
+  font-size: 0.72rem !important;
+  line-height: 1.55 !important;
+  text-align: center;
+}
+
+.certificate-footer,
+.scratch-badge-date,
+.scratchjr-badge-date,
+.canva-badge-date,
+.google-sites-certificate-date,
+.kodu-certificate-date,
+.git-certificate-preview time,
+.web-certificate-date,
+.creative-track-certificate-preview time {
+  display: none;
+}
+
+[data-award-tier="master"] .completion-certificate,
+[data-award-tier="master"] .junior-coder-badge,
+[data-award-tier="master"] .scratchjr-master-preview,
+[data-award-tier="master"] .canva-award-preview,
+[data-award-tier="master"] .google-sites-certificate-preview,
+[data-award-tier="master"] .kodu-certificate-preview,
+[data-award-tier="master"] .creative-track-certificate-preview,
+[data-award-tier="master"] .git-certificate-preview,
+[data-award-tier="master"] .web-certificate-preview {
+  border-width: 11px !important;
+  box-shadow:
+    inset 0 0 0 8px #fffaf0,
+    inset 0 0 0 11px #26324d,
+    12px 14px 0 #5d70d6,
+    18px 20px 0 rgba(242, 203, 103, 0.65),
+    0 22px 42px rgba(39, 41, 74, 0.18) !important;
+}
+
+[data-award-tier="master"] .certificate-medal,
+[data-award-tier="master"] .scratch-badge-medal,
+[data-award-tier="master"] .scratchjr-master-seal,
+[data-award-tier="master"] .canva-award-seal,
+[data-award-tier="master"] .google-sites-certificate-seal,
+[data-award-tier="master"] .kodu-certificate-seal,
+[data-award-tier="master"] .web-certificate-seal,
+[data-award-tier="master"] .git-certificate-seal,
+[data-award-tier="master"] .creative-track-certificate-seal {
+  width: 104px;
+  height: 104px;
+  background:
+    radial-gradient(circle at 30% 24%, #fffdf5 0 7%, transparent 8%),
+    conic-gradient(from -30deg, #f2cb67 0 25%, #e66a50 25% 50%, #57bfc7 50% 75%, #5d70d6 75%) !important;
+  box-shadow:
+    0 0 0 6px #fffaf0,
+    0 0 0 10px #26324d,
+    8px 9px 0 #e66a50,
+    14px 15px 0 rgba(93, 112, 214, 0.30) !important;
+}
+
+[data-award-activity="scratchjr"] .completion-certificate,
+[data-award-activity="scratchjr"] .junior-coder-badge,
+[data-award-activity="scratchjr"] .scratchjr-master-preview {
+  --activity-accent: #547b55;
+}
+[data-award-activity="scratch"] .junior-coder-badge,
+[data-award-activity="scratch"] .scratch-badge-preview {
+  --activity-accent: #b44d3a;
+}
+[data-award-activity="canva"] .canva-award-preview {
+  --activity-accent: #8a4e78;
+}
+[data-award-activity="google-sites"] .google-sites-certificate-preview {
+  --activity-accent: #397184;
+}
+[data-award-activity="kodu"] .kodu-certificate-preview {
+  --activity-accent: #5d7040;
+}
+[data-award-activity="git"] .git-certificate-preview {
+  --activity-accent: #4f6688;
+}
+[data-award-activity="web"] .web-certificate-preview {
+  --activity-accent: #5d70d6;
+}
+
+@media (max-width: 760px) {
+  .completion-certificate,
+  .junior-coder-badge,
+  .scratchjr-master-preview,
+  .canva-award-preview,
+  .google-sites-certificate-preview,
+  .kodu-certificate-preview,
+  .creative-track-certificate-preview,
+  .git-certificate-preview,
+  .web-certificate-preview {
+    min-height: 430px;
+    padding: 58px 16px 52px !important;
+  }
+
+  .completion-certificate::before,
+  .junior-coder-badge::before,
+  .scratchjr-master-preview::before,
+  .canva-award-preview::before,
+  .google-sites-certificate-preview::before,
+  .kodu-certificate-preview::before,
+  .creative-track-certificate-preview::before,
+  .git-certificate-preview::before,
+  .web-certificate-preview::before {
+    min-width: 220px;
+    font-size: 0.52rem;
+  }
+
+  .certificate-medal,
+  .scratch-badge-medal,
+  .scratchjr-master-seal,
+  .canva-award-seal,
+  .google-sites-certificate-seal,
+  .kodu-certificate-seal,
+  .web-certificate-seal,
+  .git-certificate-seal,
+  .creative-track-certificate-seal,
+  [data-award-tier="master"] .certificate-medal,
+  [data-award-tier="master"] .scratch-badge-medal,
+  [data-award-tier="master"] .scratchjr-master-seal,
+  [data-award-tier="master"] .canva-award-seal,
+  [data-award-tier="master"] .google-sites-certificate-seal,
+  [data-award-tier="master"] .kodu-certificate-seal,
+  [data-award-tier="master"] .web-certificate-seal,
+  [data-award-tier="master"] .git-certificate-seal,
+  [data-award-tier="master"] .creative-track-certificate-seal {
+    width: 78px;
+    height: 78px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certificate-medal,
+  .scratch-badge-medal,
+  .scratchjr-master-seal,
+  .canva-award-seal,
+  .google-sites-certificate-seal,
+  .kodu-certificate-seal,
+  .web-certificate-seal,
+  .git-certificate-seal,
+  .creative-track-certificate-seal {
+    animation: none !important;
+  }
+}

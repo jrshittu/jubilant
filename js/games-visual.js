@@ -811,6 +811,14 @@ function renderScratchJrProgress() {
   const allProjectsDone = completedCount === scratchJrProjectCards.length;
   const badgeUnlocked = allProjectsDone && scratchJrQuizPassed;
   const learnerName = scratchJrBadgeName.value.trim();
+  scratchJrBadgePreview.dataset.awardActivity = "scratchjr";
+  scratchJrBadgePreview.dataset.awardTier = badgeUnlocked
+    ? "master"
+    : completedCount >= 5
+      ? "gold"
+      : completedCount >= 3
+        ? "silver"
+        : "bronze";
 
   scratchJrProjectProgress.textContent =
     `${completedCount} of ${scratchJrProjectCards.length} projects marked done.`;
@@ -1093,6 +1101,14 @@ function renderCanvaProgress() {
   const allProjectsDone = completedCount === canvaProjectCards.length;
   const badgeUnlocked = allProjectsDone && canvaQuizPassed;
   const learnerName = canvaBadgeName.value.trim();
+  canvaBadgePreview.dataset.awardActivity = "canva";
+  canvaBadgePreview.dataset.awardTier = badgeUnlocked
+    ? "master"
+    : completedCount >= 5
+      ? "gold"
+      : completedCount >= 3
+        ? "silver"
+        : "bronze";
 
   canvaProjectProgress.textContent =
     `${completedCount} of ${canvaProjectCards.length} projects marked done.`;
@@ -1367,6 +1383,14 @@ function renderGoogleSitesProgress() {
   const allProjectsDone = completedCount === googleSitesProjectCards.length;
   const certificateUnlocked = allProjectsDone && googleSitesQuizPassed;
   const learnerName = googleSitesCertificateName.value.trim();
+  googleSitesCertificatePreview.dataset.awardActivity = "google-sites";
+  googleSitesCertificatePreview.dataset.awardTier = certificateUnlocked
+    ? "master"
+    : completedCount >= 8
+      ? "gold"
+      : completedCount >= 5
+        ? "silver"
+        : "bronze";
 
   googleSitesProjectProgress.textContent =
     `${completedCount} of ${googleSitesProjectCards.length} sites marked done.`;
@@ -1644,6 +1668,14 @@ function renderKoduProgress() {
   const allGamesDone = completedCount === koduGameCards.length;
   const certificateUnlocked = allGamesDone && koduQuizPassed;
   const learnerName = koduCertificateName.value.trim();
+  koduCertificatePreview.dataset.awardActivity = "kodu";
+  koduCertificatePreview.dataset.awardTier = certificateUnlocked
+    ? "master"
+    : completedCount >= 8
+      ? "gold"
+      : completedCount >= 5
+        ? "silver"
+        : "bronze";
 
   koduGameProgress.textContent =
     `${completedCount} of ${koduGameCards.length} games marked done.`;
@@ -1869,6 +1901,14 @@ function renderScratchBadge() {
   const completedCount = completedScratchSteps.length;
   const badgeUnlocked = completedCount === 4;
   const learnerName = scratchBadgeName.value.trim();
+  scratchBadgePreview.dataset.awardActivity = "scratch";
+  scratchBadgePreview.dataset.awardTier = completedCount === 4
+    ? "master"
+    : completedCount === 3
+      ? "gold"
+      : completedCount === 2
+        ? "silver"
+        : "bronze";
   scratchBadgeProgress.textContent = badgeUnlocked
     ? "All four Scratch steps complete"
     : `Badge locked · ${completedCount} of 4 steps complete`;

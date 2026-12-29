@@ -1328,6 +1328,13 @@ function renderCertificate() {
   const learnerName = certificateNameInput.value.trim();
   certificateSection.hidden = !certificateUnlocked;
   certificateRecipient.textContent = learnerName || "Your name";
+  const completionCount = units.filter((_, index) => isUnitComplete(index)).length;
+  const certificate = document.querySelector(".completion-certificate");
+  if (certificate) {
+    certificate.dataset.awardTier = "master";
+    certificate.dataset.awardActivity = "foundations";
+    certificate.dataset.completedLevels = String(completionCount);
+  }
   certificateDate.textContent = new Date().toLocaleDateString(undefined, {
     year: "numeric",
     month: "long",

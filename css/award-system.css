@@ -1,0 +1,183 @@
+/* Restored clean image-based certificate */
+.certificate-preview,
+.scratch-badge-preview,
+.scratchjr-master-award,
+.canva-award,
+.google-sites-certificate,
+.kodu-certificate,
+.creative-track-certificate,
+.git-integrated-certificate,
+.web-certificate {
+  min-height: 470px;
+  padding: 18px !important;
+  border: 1px solid #d2cbb7 !important;
+  border-radius: 10px !important;
+  background: #ece6d7 !important;
+  box-shadow: 0 14px 34px rgba(39, 41, 74, 0.12) !important;
+}
+
+.completion-certificate,
+.junior-coder-badge,
+.scratchjr-master-preview,
+.canva-award-preview,
+.google-sites-certificate-preview,
+.kodu-certificate-preview,
+.creative-track-certificate-preview,
+.git-certificate-preview,
+.web-certificate-preview {
+  position: relative;
+  width: 100%;
+  min-height: 390px;
+  aspect-ratio: 1.5 / 1;
+  overflow: hidden;
+  border: 2px solid #26324d !important;
+  border-radius: 5px !important;
+  background:
+    rgba(255, 255, 248, 0.98)
+    url("../images.jpg")
+    center / 100% 100%
+    no-repeat !important;
+  box-shadow: 6px 7px 0 rgba(39, 41, 74, 0.12) !important;
+  color: #26324d !important;
+  text-align: center;
+}
+
+.completion-certificate.award-cleaned > :not(.award-sheet-overlay),
+.junior-coder-badge.award-cleaned > :not(.award-sheet-overlay),
+.scratchjr-master-preview.award-cleaned > :not(.award-sheet-overlay),
+.canva-award-preview.award-cleaned > :not(.award-sheet-overlay),
+.google-sites-certificate-preview.award-cleaned > :not(.award-sheet-overlay),
+.kodu-certificate-preview.award-cleaned > :not(.award-sheet-overlay),
+.creative-track-certificate-preview.award-cleaned > :not(.award-sheet-overlay),
+.git-certificate-preview.award-cleaned > :not(.award-sheet-overlay),
+.web-certificate-preview.award-cleaned > :not(.award-sheet-overlay) {
+  display: none !important;
+}
+
+.award-sheet-overlay {
+  position: absolute;
+  z-index: 5;
+  top: 26%;
+  left: 20%;
+  width: 60%;
+  height: 48%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 18px;
+  background: rgba(255, 255, 248, 0.97);
+  color: #26324d;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.award-sheet-title {
+  max-width: 20ch;
+  margin: 0;
+  color: #26324d;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(0.88rem, 1.9vw, 1.28rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.scratchjr-master-preview .award-sheet-title {
+  color: #c95d43;
+  font-size: clamp(0.98rem, 2.1vw, 1.38rem);
+}
+
+.creative-track-certificate-preview[data-track="p5"] .award-sheet-title {
+  color: #d84c32;
+  font-size: clamp(1.12rem, 2.45vw, 1.58rem);
+  font-weight: 900;
+  line-height: 0.92;
+  text-shadow: 0 1px 0 #fffdf7;
+}
+
+.award-sheet-presented {
+  margin: 4px 0 0;
+  color: #454941;
+  font-size: clamp(0.46rem, 0.82vw, 0.62rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.award-sheet-name {
+  min-width: 72%;
+  margin: 2px 0 0;
+  padding: 3px 8px 5px;
+  border-bottom: 2px solid #26324d;
+  color: #26324d;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(1rem, 2.4vw, 1.65rem);
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+}
+
+.award-sheet-achievement,
+.award-sheet-tier,
+.award-sheet-icons {
+  display: none;
+}
+
+:root[data-theme="dark"] .certificate-preview,
+:root[data-theme="dark"] .scratch-badge-preview,
+:root[data-theme="dark"] .scratchjr-master-award,
+:root[data-theme="dark"] .canva-award,
+:root[data-theme="dark"] .google-sites-certificate,
+:root[data-theme="dark"] .kodu-certificate,
+:root[data-theme="dark"] .creative-track-certificate,
+:root[data-theme="dark"] .git-integrated-certificate,
+:root[data-theme="dark"] .web-certificate {
+  border-color: #5f625a !important;
+  background: #292b25 !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28) !important;
+}
+
+@media (max-width: 760px) {
+  .certificate-preview,
+  .scratch-badge-preview,
+  .scratchjr-master-award,
+  .canva-award,
+  .google-sites-certificate,
+  .kodu-certificate,
+  .creative-track-certificate,
+  .git-integrated-certificate,
+  .web-certificate {
+    min-height: 340px;
+    padding: 8px !important;
+  }
+
+  .completion-certificate,
+  .junior-coder-badge,
+  .scratchjr-master-preview,
+  .canva-award-preview,
+  .google-sites-certificate-preview,
+  .kodu-certificate-preview,
+  .creative-track-certificate-preview,
+  .git-certificate-preview,
+  .web-certificate-preview {
+    min-height: 260px;
+  }
+
+  .award-sheet-overlay {
+    top: 25%;
+    left: 18%;
+    width: 64%;
+    height: 50%;
+    gap: 2px;
+    padding: 5px 7px;
+  }
+
+  .award-sheet-name {
+    min-width: 76%;
+    font-size: clamp(0.86rem, 4.5vw, 1.12rem);
+  }
+}

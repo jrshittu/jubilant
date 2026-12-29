@@ -283,9 +283,9 @@ const p5PaintReviewQuestions = [
 ];
 
 const p5PaintConfig = {
-  title: "p5.js Paint Master",
+  title: "Creative Coder",
   color: "#ff71b8",
-  certificateName: "p5.js Paint Master Certificate",
+  certificateName: "Creative Coder Certificate",
   projects: p5PaintProjects,
   review: p5PaintReviewQuestions,
 };
@@ -672,7 +672,7 @@ function initializeP5PaintStudio() {
     const safeName = learnerName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const awardDate = new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
     const svg = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-label="p5.js Paint Master Certificate">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-label="Creative Coder Certificate">
   <defs>
     <linearGradient id="paintBackground" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="${config.color}"/>
