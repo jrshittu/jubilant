@@ -136,6 +136,35 @@
 
   addThemeToggle();
 
+  const menuToggle = document.querySelector(".menu-toggle");
+  const mainNavigation = document.getElementById("main-navigation");
+  if (menuToggle && mainNavigation) {
+    const closeMenu = () => {
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.querySelector(".sr-only").textContent = "Open navigation";
+      mainNavigation.classList.remove("is-open");
+    };
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.querySelector(".sr-only").textContent = isOpen ? "Open navigation" : "Close navigation";
+      mainNavigation.classList.toggle("is-open", !isOpen);
+    });
+
+    mainNavigation.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 700) closeMenu();
+    });
+  }
+
   const progress = document.createElement("div");
   progress.className = "scroll-progress";
   progress.setAttribute("aria-hidden", "true");

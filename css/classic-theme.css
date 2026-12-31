@@ -610,6 +610,7 @@ footer,
 @media (max-width: 760px) {
   .journey-header nav { gap: 12px; }
   .journey-header nav a { font-size: 0.68rem; }
+  .site-header { grid-template-columns: auto 1fr auto auto !important; }
   .practice-hero { min-height: auto; }
   .roadmap-score { transform: none; }
   .hero-art.reveal { transform: translateY(22px); }
@@ -1231,6 +1232,20 @@ footer,
   transform: translateY(-1px);
 }
 .theme-toggle:active { transform: translateY(0); }
+
+.menu-toggle {
+  min-width: 42px;
+  min-height: 42px;
+  border: 1px solid var(--line) !important;
+  border-radius: 4px !important;
+  background: var(--panel) !important;
+  color: var(--ink) !important;
+  cursor: pointer;
+}
+.menu-toggle:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
 
 .site-header {
   grid-template-columns: auto 1fr auto auto auto !important;
